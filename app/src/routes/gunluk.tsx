@@ -4,8 +4,10 @@ import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, NumInput } from "@/components/ui/input";
 import { Kpi } from "@/components/kpi";
+import { LectureLinkDialog } from "@/components/lecture-link-dialog";
 import { useAppStore } from "@/lib/store";
 import { classifyDaily } from "@/lib/sessions";
+import { unresolvedLectures, type LinkReason } from "@/lib/topic-link";
 import { dailyTotals } from "@/lib/stats";
 import { addDaysISO, formatNet, todayISO } from "@/lib/utils";
 import { ALL_SUBJECTS, STUDY_TYPES } from "@/lib/types";
@@ -13,18 +15,41 @@ import { netOf } from "@/lib/calc";
 
 export const Route = createFileRoute("/gunluk")({ component: GunlukPage });
 
+const REASON_LABEL: Record<LinkReason, string> = {
+  missing: "ders/konu boş",
+  malformed: "kimlik bozuk",
+  mismatch: "kimlik çelişkili",
+  ambiguous: "TYT/AYT ortak konu — seçim gerekli",
+  unknown: "müfredatta bulunamadı",
+};
+
 function GunlukPage() {
   const daily = useAppStore((s) => s.daily);
   const topics = useAppStore((s) => s.topics);
   const archivedTopics = useAppStore((s) => s.archivedTopics);
   const addDaily = useAppStore((s) => s.addDaily);
   const updateDaily = useAppStore((s) => s.updateDaily);
+  const linkLectureTopic = useAppStore((s) => s.linkLectureTopic);
   const removeDaily = useAppStore((s) => s.removeDaily);
   const removeSession = useAppStore((s) => s.removeSession);
   const today = todayISO();
   const weekFrom = addDaysISO(today, -6);
   const d = dailyTotals(daily, today, today);
   const w = dailyTotals(daily, weekFrom, today);
+
+  // Konu anlatımı kayıtlarının sınav kimliği: çözülemeyenler yalnız KENDİ konu
+  // çifti için karantinaya alınır (bkz. lib/topic-link.ts). Program bloke edilmez.
+  const allTopics = [...topics, ...archivedTopics];
+  const issues = unresolvedLectures(daily, allTopics);
+  const issueById = new Map(issues.map((i) => [i.row.id, i]));
+  const heldCount = issues.filter((i) => i.gate.held).length;
+
+  const [linkRow, setLinkRow] = useState<{
+    id: string;
+    mode: "fix" | "kind";
+    subject: string;
+    topic: string;
+  } | null>(null);
 
   // Silme onayı: orphan/malformed (kümülatif DEĞİŞMEZ) ve arşivlenmiş konuya bağlı
   // oturum (kümülatif katkı arşivden GERİ ALINIR) için açık onay alınır.
@@ -54,6 +79,44 @@ function GunlukPage() {
         <Kpi label="Haftalık süre (dk)" value={w.minutes} />
         <Kpi label="Haftalık soru" value={w.questions} />
       </div>
+
+      {issues.length > 0 && (
+        <div className="rounded-[var(--radius-lg)] border border-amber-300 bg-amber-50 p-4 text-sm">
+          <p className="font-medium text-amber-900">
+            {heldCount > 0
+              ? `${heldCount} konu anlatımı kaydı sınav kimliği taşımıyor; planlamada tutuluyor.`
+              : `${issues.length} konu anlatımı kaydı gözden geçirilmeli.`}
+          </p>
+          <p className="mt-1 text-amber-800">
+            Karantina yalnız ilgili konu çiftini etkiler; programın tamamı bloke edilmez. Kayıtlar
+            değiştirilmez, yalnız bağlantı eklenir.
+          </p>
+          <ul className="mt-2 space-y-1">
+            {issues.slice(0, 5).map(({ row, gate }) => (
+              <li key={row.id} className="flex flex-wrap items-center gap-2 text-amber-900">
+                <span className="tabular-nums">{row.date}</span>
+                <span>{row.subject || "—"} · {row.topic || "—"}</span>
+                <span className="text-xs text-amber-700">
+                  {gate.reason ? REASON_LABEL[gate.reason] : "seçim gerekli"}
+                  {gate.held ? " · karantina" : ""}
+                </span>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() =>
+                    setLinkRow({ id: row.id, mode: "fix", subject: row.subject, topic: row.topic })
+                  }
+                >
+                  Bağla
+                </Button>
+              </li>
+            ))}
+          </ul>
+          {issues.length > 5 && (
+            <p className="mt-1 text-xs text-amber-700">... +{issues.length - 5} kayıt daha (tabloda işaretli)</p>
+          )}
+        </div>
+      )}
 
       <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-border bg-surface">
         <table className="min-w-[1000px] w-full text-sm">
@@ -115,7 +178,20 @@ function GunlukPage() {
                       {ro ? (
                         <span className="text-xs">{r.kind || "—"}</span>
                       ) : (
-                        <select className={cell} value={r.kind} onChange={(e) => updateDaily(r.id, { kind: e.target.value as typeof r.kind })}>
+                        <select
+                          className={cell}
+                          value={r.kind}
+                          onChange={(e) => {
+                            const next = e.target.value as typeof r.kind;
+                            // Tür "Konu anlatımı"ya çevrilirken açık bağ şart:
+                            // sınav/ders/konu seçimi olmadan kayıt oluşturulmaz.
+                            if (next === "Konu anlatımı" && !r.topicRefs?.length && !r.topicId) {
+                              setLinkRow({ id: r.id, mode: "kind", subject: r.subject, topic: r.topic });
+                              return;
+                            }
+                            updateDaily(r.id, { kind: next });
+                          }}
+                        >
                           <option value="">—</option>
                           {STUDY_TYPES.map((s) => <option key={s}>{s}</option>)}
                         </select>
@@ -135,6 +211,19 @@ function GunlukPage() {
                     <td className="px-1 py-1"><Input className="h-8" value={r.note} onChange={(e) => updateDaily(r.id, { note: e.target.value })} /></td>
                     <td>
                       <div className="flex items-center gap-1">
+                        {issueById.has(r.id) && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-amber-700"
+                            title="Bu konu anlatımı kaydının sınav kimliği çözülemedi."
+                            onClick={() =>
+                              setLinkRow({ id: r.id, mode: "fix", subject: r.subject, topic: r.topic })
+                            }
+                          >
+                            sınav?
+                          </Button>
+                        )}
                         {isBound && (
                           <span className="text-[10px] text-muted" title="Bağlı oturum: soru alanları kilitli, silme kümülatifi geri alır.">
                             bağlı
@@ -225,6 +314,29 @@ function GunlukPage() {
           </div>
         </div>
       )}
+
+      <LectureLinkDialog
+        open={!!linkRow}
+        topics={allTopics}
+        initial={{ subject: linkRow?.subject, topic: linkRow?.topic }}
+        onCancel={() => setLinkRow(null)}
+        onConfirm={(choice) => {
+          if (!linkRow) return;
+          if (linkRow.mode === "kind") {
+            // Tür değişimi ve bağ tek adımda yazılır (atomik): guard, bağsız
+            // "Konu anlatımı" satırına izin vermez.
+            updateDaily(linkRow.id, {
+              kind: "Konu anlatımı",
+              subject: choice.subject,
+              topic: choice.topic,
+              topicRefs: choice.refs,
+            });
+          } else {
+            linkLectureTopic(linkRow.id, choice.refs);
+          }
+          setLinkRow(null);
+        }}
+      />
     </div>
   );
 }

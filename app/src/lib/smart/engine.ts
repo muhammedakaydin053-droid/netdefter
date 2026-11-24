@@ -3,11 +3,13 @@ import { aytMockReady, aytUnlocks, isGaranti, tytMockReady } from "@/data/roadma
 import { buildTimeline, isCoreTopic, isOngoingTopic, orderAllowed, orderBoost, phaseFor } from "@/data/sequence";
 import { TARGETS } from "@/data/targets";
 import { countsIssue, n, pctOf, sanitizeCounts } from "@/lib/calc";
-import { MIN_QUESTIONS_FOR_MASTERED, MASTERY_RATIO, learningStage } from "@/lib/smart/progress";
+import { learningStage } from "@/lib/smart/progress";
 import { splitBudget, capacity, dailyCapacity, TOPIC_MINUTES, type DayLoad } from "@/lib/smart/budget";
 import { topicAggregates, aytNets, tytNets, dailyTotals } from "@/lib/stats";
+import { initialReviewDate, srsIntervalDays } from "@/lib/smart/srs";
 import { overallCoverage, pickBranchSubject } from "@/lib/smart/mock-plan";
 import { chooseMock } from "@/lib/smart/mock-model";
+import { gateKeys, lecturedKeys } from "@/lib/topic-link";
 import type { AytExam, DailyRow, TopicRow, TytExam, WrongRow } from "@/lib/types";
 import { addDaysISO, todayISO, uid } from "@/lib/utils";
 import type {
@@ -18,6 +20,30 @@ import type {
   ReviewRec,
   ScheduleSettings,
 } from "@/lib/smart/types";
+
+/** AYT kotası için TYT ilk-tur eşiği: en fazla bu kadar konu anlatılmamış olabilir. */
+export const AYT_ROUND_THRESHOLD = 3;
+/** Zaman emniyeti: bu tarihten itibaren eşik sağlanmasa da AYT kotası açılır. */
+export const AYT_GATE_SAFETY_DATE = "2027-02-08";
+
+/**
+ * AYT günlük kotasının açılma kuralı — TEK merkez.
+ *
+ *  - `threshold`: TYT'de anlatılmamış konu ≤ 3 → normal kota (en fazla 2/gün).
+ *  - `safety`: tarih ≥ 08.02.2027 → emniyet kotası (1/gün). TYT hâlâ geride
+ *    olabileceği için AYT'ye daha az pay verilir; AYT yine de donmaz.
+ *  - `closed`: aksi hâlde AYT yeni konu açmaz.
+ *
+ * TYT ilk turu hedefi 08.02.2027'dir; bu tarih aynı zamanda emniyet eşiğidir.
+ */
+export function aytRoundGate(
+  tytUnstarted: number,
+  today: string,
+): { open: boolean; reason: "threshold" | "safety" | "closed"; slots: number } {
+  if (tytUnstarted <= AYT_ROUND_THRESHOLD) return { open: true, reason: "threshold", slots: 2 };
+  if (today >= AYT_GATE_SAFETY_DATE) return { open: true, reason: "safety", slots: 1 };
+  return { open: false, reason: "closed", slots: 0 };
+}
 
 const PREREQ: Record<string, string[]> = {
   "AYT|Matematik|Türev": ["AYT|Matematik|Limit ve Süreklilik", "AYT|Matematik|Fonksiyonlar"],
@@ -86,26 +112,18 @@ export function fromMin(min: number) {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-export function srsIntervalDays(success: number | null, reviewCount: number) {
-  const base = [1, 3, 7, 14, 30, 45];
-  const idx = Math.min(reviewCount, base.length - 1);
-  let days = base[idx];
-  if (success == null) return days;
-  if (success >= 0.9) days = Math.round(days * 1.6);
-  else if (success < 0.5) days = 1;
-  else if (success < 0.7) days = Math.max(1, Math.round(days * 0.55));
-  return days;
-}
+/** SRS basamakları ve aralık hesabı tek yerde: `smart/srs.ts`. */
+export { SRS_STEPS, srsIntervalDays } from "@/lib/smart/srs";
 
+/**
+ * İlk tekrar tarihi (SRS 0. basamak = +1 gün). Basamak atlanmaz: sonraki
+ * tekrarlar `nextReviewDate` ile 3 → 7 → 14 → 30 → 45 ilerler.
+ * Durum (`Bitti`/`Çalışıyorum`) artık basamağı DEĞİŞTİRMEZ; yalnız başarı
+ * oranı aralığı ölçekler (bkz. `smart/srs.ts`).
+ */
 export function suggestedReviewDate(t: TopicRow, today = todayISO()) {
   if (!t.lastStudy && t.status === "Başlamadım") return "";
-  const success = pctOf(t.correct, t.total);
-  const count = t.status === "Bitti" || t.status === "Tekrar Gerekli" ? Math.max(1, success != null && success < 0.5 ? 0 : 1) : 1;
-  const anchor = t.lastStudy || today;
-  if (t.status === "Tekrar Gerekli" || (success != null && success < 0.5 && n(t.total) >= 8)) {
-    return addDaysISO(anchor, 1);
-  }
-  return addDaysISO(anchor, srsIntervalDays(success, count));
+  return initialReviewDate(t.lastStudy || today, pctOf(t.correct, t.total));
 }
 
 export function topicHealth(
@@ -199,6 +217,7 @@ export function rankTopics(topics: TopicRow[], daily: DailyRow[], wrongs: WrongR
   const finished = new Set(
     topics.filter((t) => t.status === "Bitti").map((t) => `${t.exam}|${t.subject}|${t.topic}`),
   );
+  const unlock = aytUnlocks(topics, { daily });
   return aggs.map((a) => {
     const health = aggregateHealth(topics, daily, a.exam, a.subject, a.topic);
     const freq = frequencyScore(a.exam, a.subject, a.topic);
@@ -222,7 +241,6 @@ export function rankTopics(topics: TopicRow[], daily: DailyRow[], wrongs: WrongR
     const ongoingBoost = ONGOING.some((o) => o.exam === a.exam && o.topic === a.topic) ? 0.22 : 0;
     const garantiBoost = isGaranti(a.exam, a.subject, a.topic) ? 0.12 : 0;
     const seqBoost = orderBoost(a.exam, a.subject, a.topic, finished);
-    const unlock = aytUnlocks(topics);
     let lockPenalty = 0;
     let aytOpen = true;
     if (a.exam === "AYT") {
@@ -326,7 +344,12 @@ function selectFairReviews(out: ReviewRec[], limit: number): ReviewRec[] {
   return picked;
 }
 
-export function dueReviews(topics: TopicRow[], daily: DailyRow[], today = todayISO()): ReviewRec[] {
+export function dueReviews(
+  topics: TopicRow[],
+  daily: DailyRow[],
+  today = todayISO(),
+  priorityKeys?: ReadonlySet<string>,
+): ReviewRec[] {
   const ranked = rankTopics(topics, daily, [], today);
   const out: ReviewRec[] = [];
   for (const r of ranked) {
@@ -334,7 +357,8 @@ export function dueReviews(topics: TopicRow[], daily: DailyRow[], today = todayI
     const dates = rows.map((t) => t.reviewDate).filter(Boolean);
     const last = r.lastStudy;
     const success = r.success;
-    const autoDue = last ? addDaysISO(last, srsIntervalDays(success, r.status === "Bitti" ? 2 : 1)) : "";
+    // `reviewDate` yoksa (eski/test kaydı) ilk tekrar tarihine düş: +1 gün.
+    const autoDue = last ? initialReviewDate(last, success) : "";
     const due = dates.sort()[0] || autoDue;
     if (!due) continue;
     const started = r.status !== "Başlamadım" || r.total > 0;
@@ -359,7 +383,45 @@ export function dueReviews(topics: TopicRow[], daily: DailyRow[], today = todayI
       due,
     });
   }
+  // Tekrar dengelemesi: az tekrar almış konu öne geçer; 5C'nin takılı konuları
+  // (`priorityKeys` = recoveryKeys) her zaman ilk sıradadır. Sıralama kararlıdır:
+  // eşitlikte `rankTopics` sırası korunur. Sayaç sınav kimliğiyle tutulur
+  // (`exam|subject|topic`), TYT ve AYT birbirinin sayacını etkilemez.
+  const past = pastReviewCounts(daily, topics);
+  const recKey = (r: ReviewRec) => `${r.exam}|${r.subject}|${r.topic}`;
+  const tier = (r: ReviewRec) => (priorityKeys?.has(recKey(r)) ? 0 : 1);
+  out.sort((a, b) => tier(a) - tier(b) || (past.get(recKey(a)) ?? 0) - (past.get(recKey(b)) ?? 0));
   return selectFairReviews(out, 8);
+}
+
+/**
+ * Konu başına YAPILMIŞ tekrar sayısı (sınav kimliğiyle).
+ *
+ * Anahtar `exam|subject|topic`: TYT ve AYT konuları birbirinin sayacını
+ * etkilemez. Eski kayıtlarda `topicRefs` yoksa sınav bilgisi güvenilir
+ * olmadığından kayıt SAYILMAZ; yanlış sınava yazmak dengeyi bozardı.
+ */
+function pastReviewCounts(daily: DailyRow[], topics: TopicRow[]): Map<string, number> {
+  const examsByTopic = new Map<string, Set<string>>();
+  for (const t of topics) {
+    const k = `${t.subject}|${t.topic}`;
+    const set = examsByTopic.get(k) ?? new Set<string>();
+    set.add(t.exam);
+    examsByTopic.set(k, set);
+  }
+  const counts = new Map<string, number>();
+  const bump = (k: string) => counts.set(k, (counts.get(k) ?? 0) + 1);
+  for (const d of daily) {
+    if (d.kind !== "Tekrar") continue;
+    const refs = (d.topicRefs ?? []).filter((r) => r.split("|").length >= 3);
+    if (refs.length) {
+      for (const r of refs) bump(r);
+      continue;
+    }
+    const exams = examsByTopic.get(`${d.subject}|${d.topic}`);
+    if (exams && exams.size === 1) bump(`${[...exams][0]}|${d.subject}|${d.topic}`);
+  }
+  return counts;
 }
 
 export function buildInsights(
@@ -582,12 +644,20 @@ export function freeWindowsForReplan(settings: ScheduleSettings, weekday: number
  * soru çözümü, tekrar ve eksik kapatma bu kümeyle engellenmez (bkz. `addTask`
  * içindeki `isNew && avoid.has(...)` koşulu).
  *
- * Kaynak iki tanedir ve ikisi de O(n) okunur:
- *  1) `topics.status !== "Başlamadım"` — konu bir kez anlatılınca "Çalışıyorum"
- *     olur; bu, ders/sınav bazında KESİN ve güncel kayıttır.
+ * Kaynak iki tanedir:
+ *  1) `topics.status !== "Başlamadım"` — ders/sınav bazında KESİN ve güncel kayıt.
  *  2) `daily` içindeki "Konu anlatımı" satırları — kullanıcı konu durumunu
- *     güncellemese bile anlatım yapıldığı burada görünür. `daily` satırında
- *     `exam` alanı olmadığından ders+konu eşleşmesi iki sınav için de korunur.
+ *     güncellemese bile anlatım yapıldığı burada görünür.
+ *
+ * İkinci kaynağın sınav kimliği `lib/topic-link.ts` ile çözülür. Eski davranış
+ * (her satırı TYT ve AYT'ye birlikte yazmak) çapraz bulaşma üretiyordu: bir TYT
+ * anlatımı, aynı adlı AYT konusunu da "anlatıldı" sayıp AYT konusunu dönem
+ * boyunca bloke edebiliyordu. Artık:
+ *  - geçerli `topicRefs`/`topicId` → yalnız kendi sınavı,
+ *  - kimliksiz + tek sınavlı çift → müfredattan o sınav (güvenli bağlama),
+ *  - kimliksiz + iki sınavda ortak çift → KARANTİNA: iki sınav da tutulur
+ *    (otomatik atama yok; yalnız bu çift etkilenir, program bloke olmaz),
+ *  - müfredatta yok → hiçbir anahtar (tahmin yok).
  *
  * ÖNEMLİ: Geçmiş planı BUGÜNKÜ konu durumuyla yeniden oynatmak (eski
  * `avoidEarlierThisWeek`) yanlıştı. Bugün başlamış konular geçmişte
@@ -597,19 +667,42 @@ export function freeWindowsForReplan(settings: ScheduleSettings, weekday: number
  * iniyor ve AYT kapıları hiç açılmıyordu. Üstelik maliyeti O(gün²) idi.
  */
 export function taughtTopics(topics: TopicRow[], daily: DailyRow[]): Set<string> {
-  const used = new Set<string>();
-  for (const t of topics) {
-    if (t.status !== "Başlamadım") used.add(`${t.exam}|${t.subject}|${t.topic}`);
-  }
-  for (const d of daily) {
-    if (d.kind !== "Konu anlatımı" || !d.subject || !d.topic) continue;
-    used.add(`TYT|${d.subject}|${d.topic}`);
-    used.add(`AYT|${d.subject}|${d.topic}`);
-  }
-  return used;
+  // Tek kaynak: `lib/topic-link.ts` `lecturedKeys`. AYT ön koşul kapısı da aynı
+  // kümeyi kullanır; iki ayrı "anlatıldı" tanımı zamanla ayrışmasın.
+  return lecturedKeys(topics, daily);
 }
 
-export function planPace(topics: TopicRow[], settings: ScheduleSettings, today = todayISO()) {
+/**
+ * Ders bazında SON KONU ANLATIMI tarihi (AYT bekleme kuralı için).
+ *
+ * Kaynak `daily` "Konu anlatımı" satırlarıdır; sınav kimliği `gateKeys` ile
+ * çözülür. Eski heuristik ("ders+konu TYT müfredatında varsa atla") ortak
+ * konularda GERÇEK AYT anlatımını da atlıyordu. Artık yalnız AYT anahtarları
+ * sayılır; TYT satırı AYT bekleme saatini sıfırlamaz.
+ */
+export function lastLectureBySubject(
+  topics: TopicRow[],
+  daily: DailyRow[],
+): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const d of daily) {
+    if (d.kind !== "Konu anlatımı") continue;
+    for (const key of gateKeys(d, topics).keys) {
+      if (!key.startsWith("AYT|")) continue;
+      const subject = key.split("|")[1];
+      const prev = out.get(subject);
+      if (!prev || d.date > prev) out.set(subject, d.date);
+    }
+  }
+  return out;
+}
+
+export function planPace(
+  topics: TopicRow[],
+  settings: ScheduleSettings,
+  today = todayISO(),
+  daily?: readonly DailyRow[],
+) {
   const start = settings.programStart || today;
   const from = start > today ? start : today;
   const exam = settings.examDate || from;
@@ -664,6 +757,18 @@ export function planPace(topics: TopicRow[], settings: ScheduleSettings, today =
     if (!rows.every((r) => r.status === "Bitti")) tytKeys.add(key);
   }
   const tytLeft = tytKeys.size;
+  // TYT İLK TUR: henüz anlatılmamış (hiç açılmamış) TYT konu çifti sayısı.
+  // Kotayı "ustalık" değil bu sayı belirler; pratik gecikmesi AYT'yi kilitlemez.
+  const tytUnstarted = new Set(
+    topics
+      .filter(
+        (t) =>
+          t.exam === "TYT" &&
+          t.status === "Başlamadım" &&
+          !isOngoingTopic(t.exam, t.subject, t.topic),
+      )
+      .map((t) => `${t.subject}|${t.topic}`),
+  ).size;
 
   // Hedef-farkındal tempo: TYT tur 1 hedefine (ilk fazın sonu) yetişmek için
   // TYT'nin günde kaç yeni konu alması gerektiği. AYT kapıları açılınca motor
@@ -708,7 +813,7 @@ export function planPace(topics: TopicRow[], settings: ScheduleSettings, today =
   const cadenceFloor = Math.min(cap.perDay, Math.max(1, Math.ceil(pendingTytSubjects / 10)));
   // AYT kapısı: en az bir AYT dersi hazır mı?
   const aytGateOpen = (() => {
-    const u = aytUnlocks(topics);
+    const u = aytUnlocks(topics, daily ? { daily } : undefined);
     return u.mat.ready || u.fiz.ready || u.kim.ready || u.bio.ready;
   })();
   const aytLeft = leftTopics - tytLeft;
@@ -724,13 +829,20 @@ export function planPace(topics: TopicRow[], settings: ScheduleSettings, today =
   // TYT sürerken AYT'ye EN AZ 1 slot; TYT bitince kalan kapasitenin tamamı
   // AYT'ye geçer. Kapı açıldığı andan itibaren AYT ilerler (kural: AYT başlayınca
   // TYT durmaz, ama AYT de donmaz).
+  // AYT günlük kotası: TYT ilk turu bitmeye yakınken (≤3 konu) veya zaman
+  // emniyeti devreye girdiğinde açılır. Kural TEK yerde: `aytRoundGate`.
+  const round = aytRoundGate(tytUnstarted, today);
   const aytPerDay =
-    aytGateOpen && aytLeft > 0
-      ? tytLeft > 0
-        ? Math.max(0, Math.min(2, perDay - tytPerDayTarget))
-        : Math.min(2, Math.max(1, perDay - 1))
+    aytGateOpen && aytLeft > 0 && round.open && perDay >= 2
+      ? Math.max(1, Math.min(round.slots, perDay - 1))
       : 0;
-  const tytPerDay = tytLeft > 0 ? Math.max(1, Math.min(perDay, perDay - aytPerDay)) : 0;
+  // TYT yeni konu kotası: hedef hızı (tytPerDayTarget) aşmaz. AYT kapalıyken
+  // boşalan slotlar pratiğe/tekrara kalır; aksi hâlde TYT anlatımı hızlanıp
+  // pratik kuyruğu şişiyordu.
+  const tytPerDay =
+    tytLeft > 0
+      ? Math.max(1, Math.min(tytPerDayTarget + (aytPerDay === 0 && tytLeft <= 20 ? 1 : 0), perDay - aytPerDay))
+      : 0;
   const tytStudyDays = perDay > 0 ? Math.ceil(tytLeft / perDay) : 0;
   const tytEta = tytStudyDays > 0 ? addDaysISO(from, Math.ceil((tytStudyDays * 7) / 6)) : from;
 
@@ -774,6 +886,7 @@ export function buildDailyPlan(
   avoidExternal?: Set<string>,
   analyzedWrongs?: Record<string, string>,
   branchHistory?: Record<string, string>,
+  opts?: { reviewReserve?: boolean },
 ): {
   slots: PlanSlot[];
   life: PlanSlot[];
@@ -815,7 +928,7 @@ export function buildDailyPlan(
     }));
     return { slots: [], life: lifeOnly, analyzedWrongIds: [], branchMockSubject: null };
   }
-  const pace = planPace(topics, settings, today);
+  const pace = planPace(topics, settings, today, daily);
   if (settings.programStart && today < settings.programStart) {
     const lifeOnly: PlanSlot[] = busyIntervals(settings, weekday).map((b) => ({
       id: uid(),
@@ -836,7 +949,26 @@ export function buildDailyPlan(
   const avoid = avoidExternal ?? taughtTopics(topics, daily);
   const phase = phaseFor(pace.timeline, today);
   const ranked = rankTopics(topics, daily, wrongs, today);
-  const reviews = dueReviews(topics, daily, today);
+  // Eksik kapatma (5C) kümesi: takılı konular tekrar dengelemesinde öncelik
+  // alır. Tek kaynak `recoveryRows`'tur; ham başarı hesabı burada TEKRAR
+  // yapılmaz. Blok, `dueReviews`'ten önce çalışır ki öncelik kümesi geçilebilsin.
+  //
+  // Pratik bekleyen konular EN ESKİDEN yeniye (FIFO) sıralanır; aksi hâlde
+  // düşük skorlu uzun konular haftalarca pratik alamıyordu (ölçüm: 3 konu 16 gün).
+  // Eksik kapatma sırası: EN UZUN SÜREDİR dokunulmayan takılı konu önce
+  // (eşitlikte düşük başarı); salt başarı sırası tek konuyu sürekli öne alıyordu.
+  const startedRows = ranked.filter((r) => r.status !== "Başlamadım");
+  const awaitingPractice = startedRows
+    .filter((r) => (r.total ?? 0) === 0)
+    .sort((a, b) => (a.lastStudy || "").localeCompare(b.lastStudy || ""));
+  const recoveryRows = startedRows
+    .filter((r) => (r.total ?? 0) > 0 && r.success != null && r.success < 0.7)
+    .sort(
+      (a, b) =>
+        (a.lastStudy || "").localeCompare(b.lastStudy || "") || (a.success ?? 0) - (b.success ?? 0),
+    );
+  const recoveryKeys = new Set(recoveryRows.map((r) => `${r.exam}|${r.subject}|${r.topic}`));
+  const reviews = dueReviews(topics, daily, today, recoveryKeys);
   const extra = Math.min(45, Math.round(carry.reduce((a, c) => a + c.minutes, 0) / 3));
   // Dönemsel kapasite eğrisi (330/390/480); varsayılan 240'ı geçersiz kılar.
   let budget = dailyCapacity(today, settings.studyMinutes) + extra;
@@ -972,6 +1104,7 @@ export function buildDailyPlan(
       minutes: 50,
       priority: "orta",
       reason: "Paragraf bitmez; günlük pratik korunur",
+      tier: 0,
     });
     fixedMinutes += 50;
   }
@@ -986,6 +1119,7 @@ export function buildDailyPlan(
       minutes: 50,
       priority: "orta",
       reason: "Problemler sürekli pratik ister",
+      tier: 0,
     });
     fixedMinutes += 50;
   }
@@ -1044,6 +1178,7 @@ export function buildDailyPlan(
       priority: "orta",
       reason: `Son 7 günde ${list.length} yanlış — ${subject}/${topic}${detail ? ` (${detail})` : ""}`,
       wrongIds: list.map((w) => w.id),
+      tier: 0,
     });
     analyzedTopics.push({ exam, subject, topic });
     fixedMinutes += 40;
@@ -1092,15 +1227,15 @@ export function buildDailyPlan(
       minutes: 40,
       priority: "orta",
       reason: `Yanlış analizi sonrası hedefli soru çözümü: ${t.subject}/${t.topic}`,
-      tier: 1,
+      tier: 0,
     });
   }
 
-  // Yerleştirme sırası önemli: görevler listedeki sırayla saat dilimlerine
-  // oturur ve bütçe bitince kalanlar düşer. Bu yüzden sıra:
-  //   1) yeni konu anlatımı (programın ilerlemesi buna bağlı)
-  //   2) tekrar (bütçede kalan pay kadar)
-  //   3) başlanmış konuların soru çözümü
+  // Yerleştirme sırası önemli: görevler tier'a göre saat dilimlerine oturur ve
+  // bütçe bitince kalanlar düşer. Sıra:
+  //   0) yeni konu anlatımı + pratik (programın ilerlemesi buna bağlı)
+  //   1) eksik kapatma (takılı konu, ustalık eşiği korunur)
+  //   2) tekrar (SRS, bütçede kalan pay kadar)
   // Yeni konu en sona bırakılırsa sabit görevler bütçeyi doldurup program durur.
   // Yeni konu rezervi YALNIZCA gerçekten açılacak yeni konu varsa ayrılır.
   // İlk tur bittikten sonra `pace.perDay` hâlâ dolu görünür (tüm müfredat hesabı);
@@ -1132,28 +1267,21 @@ export function buildDailyPlan(
     practiceSlots: mockFull ? 2 : hasNewTopics ? Math.max(1, Math.min(2, perDayReserve - 1)) : 0,
   });
   const used2 = new Set<string>();
-  // İlerleme kapısı (sert sıra) için "öğrenilmiş" küme.
+  // İlerleme kapısı (sert sıra) için "BAŞLANMIŞ" küme.
   //
-  // Kullanıcı kuralı: aynı derste sonraki YENİ konuya geçmek için önceki konunun
-  // ÖĞRENİLMİŞ olması gerekir. Öğrenilmiş = "Bitti" + en az 15 soru + en az %70
-  // doğru (bkz. progress.ts). Eşik DEĞİŞMEZ; başarı sağlanmadan konu Bitti
-  // yapılmaz, dolayısıyla sıradaki konu açılmaz.
+  // Faz 5C: sıra kuralı ustalık değil BAŞLAMA ister. Konu anlatımı yapılmış bir
+  // konu, pratiği gecikse bile sıradaki konuyu bloke etmez. Ustalık eşiği
+  // ("Bitti" + ≥15 soru + ≥%70) DEĞİŞMEDİ; yalnızca sıra kapısının ölçütü
+  // değişti. Ustalık `learningStage`/`progress.ts` üzerinden aynen hesaplanır.
   //
-  // Kilit GLOBAL DEĞİL, DERS BAZINDADIR: bir derste takılı kalan konu yalnızca O
-  // dersin yeni konusunu durdurur; bağımsız dersler ilerlemeye devam eder. Bu
-  // yüzden tek bir dersin başarısızlığı tüm programı dondurmaz. Takılı konu ise
-  // görünür kalır ve eksik kapatma rotasyonunda (3. geçiş) çalışmaya devam eder.
-  const progressionReady = new Set<string>(
-    topics
-      .filter(
-        (t) =>
-          t.status === "Bitti" &&
-          (t.total ?? 0) >= MIN_QUESTIONS_FOR_MASTERED &&
-          (t.total ?? 0) > 0 &&
-          ((t.correct ?? 0) / (t.total ?? 1)) >= MASTERY_RATIO,
-      )
-      .map((t) => `${t.exam}|${t.subject}|${t.topic}`),
-  );
+  // Kaynak `taughtTopics` (status + günlük anlatım kimliği). Bugün ÜRETİLEN ama
+  // bütçeye sığmayıp düşen bir görev buraya EKLENMEZ: eklenirse sıradaki konu
+  // aynı gün açılıp, önceki konu hiç anlatılmadan sıra atlanıyordu (ölçüm:
+  // Maddenin Halleri atlanıp Doğa ve Kimya anlatıldı).
+  //
+  // Kilit GLOBAL DEĞİL, DERS BAZINDADIR: bir dersin başlamamış konusu yalnızca O
+  // dersin yeni konusunu durdurur; bağımsız dersler ilerlemeye devam eder.
+  const chainStarted = new Set<string>(taughtTopics(topics, daily));
   // Eksik kapatma rotasyonu: takılı bir konu için sırayla uygulanan görev
   // türleri. Aynı görevi (ör. her gün 18 soru) tekrar üretmek yerine
   // soru çözümü → tekrar → konu anlatımı → yanlış analizi döner. Tur seçimi
@@ -1190,7 +1318,9 @@ export function buildDailyPlan(
     kindOverride?: string,
     opts?: { targetQ?: number; minutes?: number; reason?: string; tier?: number },
   ): boolean => {
-    if (tasks.length > (sunday ? 5 : 8)) return false;
+    // Günlük görev tavanı KESİN: 8 (pazar 5). `>` yerine `>=` kullanılır;
+    // aksi hâlde 8 görev varken 9. görev eklenebiliyordu.
+    if (tasks.length >= (sunday ? 5 : 8)) return false;
     if (tasks.some((t) => t.topic === r.topic && t.subject === r.subject)) return false;
     const isNew = r.status === "Başlamadım";
     // `avoid` yalnızca AYNI konunun anlatımını tekrar açmayı engeller.
@@ -1202,12 +1332,15 @@ export function buildDailyPlan(
     if (isNew && (sunday || !phase.newTopics)) return false;
     // Sert ön koşul: AYT kapısı kapalıysa konu hiç açılmaz (yumuşak ceza yeterli değil).
     if (isNew && !r.aytOpen) return false;
-    // Sert sıra: ders içinde önceki konular başlamadan bu konu açılmaz.
-    if (isNew && !orderAllowed(r.exam, r.subject, r.topic, progressionReady)) return false;
+    // Sert sıra: ders içinde önceki konular BAŞLAMADAN bu konu açılmaz.
+    if (isNew && !orderAllowed(r.exam, r.subject, r.topic, chainStarted)) return false;
     // Tamamlanmış konuya yeni "Soru çözümü" görevi yazılmaz. Bitmiş konunun
     // bakımı tekrar (SRS) görevleriyle yapılır; yoksa aynı konu her gün
     // tekrar tekrar soru görevi alıp yeni konuların önünü kesiyordu.
-    if (!isNew && r.status === "Bitti" && !kindOverride) return false;
+    // "Bitti" işaretli ama HİÇ soru girilmemiş konu ustalık kazanmamıştır;
+    // pratik planlanabilmeli. Aksi hâlde konu kalıcı kilitlenir ve sert sıra
+    // kuralı yüzünden aynı dersin sonraki konuları da açılamaz.
+    if (!isNew && r.status === "Bitti" && !kindOverride && (r.total ?? 0) > 0) return false;
     tasks.push({
       exam: r.exam,
       subject: r.subject,
@@ -1245,18 +1378,10 @@ export function buildDailyPlan(
   // görevleri saati sıfırlayıp anlatım boşluğunu gizlerdi).
   //
   // Ölçüm iki kaynaktan birleşir:
-  //  - `daily` "Konu anlatımı" satırları (kesin sinyal). Yalnızca TYT'de
-  //    KARŞILIĞI OLMAYAN konular sayılır; Mat/Geo adları TYT ile örtüştüğü ve
-  //    `daily` satırı exam taşımadığı için onlar atlanır.
+  //  - `daily` "Konu anlatımı" satırları: sınav kimliği `gateKeys` ile çözülür,
+  //    yalnız AYT anahtarları sayılır (bkz. `lastLectureBySubject`).
   //  - Günlük kayıt yoksa `topics[].lastStudy` (AYT satırları) yedeği.
-  const lastLectureOf = new Map<string, string>();
-  const tytTopicKeys = new Set(topics.filter((t) => t.exam === "TYT").map((t) => `${t.subject}|${t.topic}`));
-  for (const d of daily) {
-    if (d.kind !== "Konu anlatımı" || !d.subject || !d.topic) continue;
-    if (tytTopicKeys.has(`${d.subject}|${d.topic}`)) continue;
-    const prev = lastLectureOf.get(d.subject);
-    if (!prev || d.date > prev) lastLectureOf.set(d.subject, d.date);
-  }
+  const lastLectureOf = lastLectureBySubject(topics, daily);
   for (const subject of aytBySubject.keys()) {
     const rows = topics.filter((t) => t.exam === "AYT" && t.subject === subject);
     progressOf.set(subject, rows.length ? rows.filter((t) => t.status !== "Başlamadım").length / rows.length : 1);
@@ -1319,7 +1444,7 @@ export function buildDailyPlan(
   // seçilir; aksi hâlde ders aylarca başlamıyordu.
   const aytQueues = orderedSubjects.map((subject) => {
     const list = aytBySubject.get(subject)!;
-    const first = list.find((r) => orderAllowed(r.exam, r.subject, r.topic, progressionReady));
+    const first = list.find((r) => orderAllowed(r.exam, r.subject, r.topic, chainStarted));
     return first ? [first, ...list.filter((r) => r !== first)] : list;
   });
   const aytInterleaved: (typeof ranked)[number][] = [];
@@ -1353,7 +1478,7 @@ export function buildDailyPlan(
   const tytQueues = new Map<string, (typeof ranked)[number][]>();
   for (const subject of tytBySubject.keys()) {
     const list = tytBySubject.get(subject)!;
-    const first = list.find((r) => orderAllowed(r.exam, r.subject, r.topic, progressionReady));
+    const first = list.find((r) => orderAllowed(r.exam, r.subject, r.topic, chainStarted));
     tytQueues.set(subject, first ? [first, ...list.filter((r) => r !== first)] : list);
   }
   const tytOrdered: (typeof ranked)[number][] = [];
@@ -1394,21 +1519,6 @@ export function buildDailyPlan(
     }
   }
   const newCandidates = [...tytOrdered, ...aytInterleaved];
-  // Pratik bekleyen (anlatımı verilmiş, hiç soru çözülmemiş) konular. Hem yeni
-  // konu kısıtlaması (aşağıda) hem 1.5 geçişi bu listeyi kullanır. EN ESKİDEN
-  // yeniye (FIFO) sıralanır; aksi hâlde düşük skorlu uzun konular haftalarca
-  // pratik alamıyordu (ölçüm: 3 konu 16 gün bekledi).
-  const startedRows = ranked.filter((r) => r.status !== "Başlamadım");
-  const awaitingPractice = startedRows
-    .filter((r) => (r.total ?? 0) === 0)
-    .sort((a, b) => (a.lastStudy || "").localeCompare(b.lastStudy || ""));
-  // Eksik kapatma hedefi: başlamış ama HENÜZ öğrenilmemiş (başarı < %70)
-  // konular. Bu konulara her gün AYNI görev yazılmaz; tür rotasyona bağlanır.
-  const recoveryRows = startedRows
-    .filter((r) => (r.total ?? 0) > 0 && r.success != null && r.success < 0.7)
-    .sort((a, b) => (a.success ?? 0) - (b.success ?? 0));
-  const recoveryKeys = new Set(recoveryRows.map((r) => `${r.exam}|${r.subject}|${r.topic}`));
-
   let newCount = 0;
   let tytNew = 0;
   let aytNew = 0;
@@ -1444,6 +1554,8 @@ export function buildDailyPlan(
     const k = `${r.exam}|${r.subject}`;
     awaitingBySubject.set(k, (awaitingBySubject.get(k) ?? 0) + 1);
   }
+  /** Bugün açılan yeni konu sayısı (ders bazında) — pratik birikimi kısıtı için. */
+  const newBySubject = new Map<string, number>();
 
   // SON DERS SERPİŞTİRME (son dönem dengesi).
   //
@@ -1478,10 +1590,14 @@ export function buildDailyPlan(
     const isTyt = r.exam === "TYT";
     if (isTyt && tytNew >= effTytPerDay) continue;
     if (!isTyt && aytNew >= effAytPerDay) continue;
-    // Ders kendi pratiğini biriktirdiyse (>=2 bekleyen) yeni konusunu açmaz.
-    if ((awaitingBySubject.get(`${r.exam}|${r.subject}`) ?? 0) >= 2) continue;
+    // Ders kendi pratiğini biriktirdiyse (>=2 bekleyen) yeni konusunu KISAR:
+    // günde en fazla 1 yeni konu. Eski hâli tamamen durduruyordu; pratiği birkaç
+    // gün geciktiren öğrencide ders zinciri kilitleniyordu (Faz 5C / R2).
+    const subjKey = `${r.exam}|${r.subject}`;
+    if ((awaitingBySubject.get(subjKey) ?? 0) >= 2 && (newBySubject.get(subjKey) ?? 0) >= 1) continue;
     if (addTask(r)) {
       newCount += 1;
+      newBySubject.set(subjKey, (newBySubject.get(subjKey) ?? 0) + 1);
       if (isTyt) tytNew += 1;
       else aytNew += 1;
     }
@@ -1496,7 +1612,23 @@ export function buildDailyPlan(
   // yapıldı (54 gün). Sıra FIFO'dur (en eski bekleyen önce); dersler arasında
   // dönüşümlü dağıtılır ki bir dersin birikimi günü doldurmasın. Katman 0'dır
   // (yeni konuyla aynı): başlanmış işi bitirmek, yeni konu açmak kadar önceliklidir.
-  for (const r of interleaveBySubject(awaitingPractice)) addTask(r, undefined, { tier: 0 });
+  // Faz 6.12 (R3-15-ALT): yalnız dondurulmuş plan üretiminde (`reviewReserve`)
+  // ve yalnız tekrar adayı + birikmiş pratik kuyruğu varken, iki günde bir bir
+  // görev slotu tekrara ayrılır. Canlı akışta `opts` verilmediği için davranış
+  // birebir aynıdır. `reviewCap` artırılmaz: bütçe kontrolü burada yapılır.
+  const reviewReserve =
+    opts?.reviewReserve === true &&
+    reviews.length > 0 &&
+    awaitingPractice.length >= 15 &&
+    Math.abs(daysBetween(settings.programStart || today, today)) % 2 === 0
+      ? 1
+      : 0;
+  const taskCap = (sunday ? 5 : 8) - reviewReserve;
+  for (const r of interleaveBySubject(awaitingPractice)) {
+    if (tasks.length >= taskCap) break;
+    if (reviewReserve && tasks.reduce((a, t) => a + t.minutes, 0) + TOPIC_MINUTES > budget) break;
+    addTask(r, undefined, { tier: 0 });
+  }
 
   // 1.25 geçiş: KISA konuların pratiğini aynı gün tamamla.
   //
@@ -1541,6 +1673,8 @@ export function buildDailyPlan(
     if (budget - committedMinutes >= TOPIC_MINUTES) split.reviewCap += TOPIC_MINUTES;
   }
   for (const r of reviews) {
+    // Tavan burada da geçerli: 2. geçiş görevleri doğrudan `tasks`'a ekler.
+    if (tasks.length >= (sunday ? 5 : 8)) break;
     const mins = r.health === "kritik" ? 70 : 55;
     if (tasks.filter((t) => t.kind === "Tekrar").length >= 3) break;
     if (reviewMinutes + mins > split.reviewCap) break;
@@ -1564,7 +1698,9 @@ export function buildDailyPlan(
       reason: isRecovery
         ? `Eksik kapatma turu: ${kind} (akıllı durum: ${r.health}).`
         : r.reason,
-      tier: 2,
+      // Eksik kapatma bakım tekrarından ÖNCE yerleşir (tier 1); aksi hâlde
+      // bütçe dolunca takılı konu düşüyordu.
+      tier: isRecovery ? 1 : 2,
     });
     reviewMinutes += mins;
   }
@@ -1582,7 +1718,7 @@ export function buildDailyPlan(
       targetQ: RECOVERY_TARGET[kind],
       minutes: kind === "Konu anlatımı" ? 55 : kind === "Yanlış analizi" ? 40 : 55,
       reason: `Eksik kapatma turu: ${kind} (başarı %${Math.round((r.success ?? 0) * 100)}).${detail}`,
-      tier: 3,
+      tier: 1,
     });
   }
 
@@ -1644,8 +1780,18 @@ export function buildDailyPlan(
 
   // Diğer görevler öncelik sırasına göre yerleşir; her biri kendi TAM süresiyle
   // sığan en erken boş aralığa konur. Sonra ders bloğu olarak yeniden sıralanır.
-  const rest = tasks.filter((t) => t.kind !== "Deneme");
+  // Tier sırası KARARLIDIR (0 yeni konu/pratik, 1 eksik kapatma, 2 tekrar,
+  // 3 yedek). Önceden `tier` yalnızca taşınıyor, yerleştirme ekleme sırasını
+  // kullanıyordu; bu yüzden bütçe dolunca eksik kapatma (en son eklenen) hep
+  // düşüyordu (ölçüm: takılı konu 9 gün görevsiz).
+  const rest = tasks
+    .filter((t) => t.kind !== "Deneme")
+    .map((t, i) => ({ t, i }))
+    .sort((a, b) => (a.t.tier ?? 2) - (b.t.tier ?? 2) || a.i - b.i)
+    .map((x) => x.t);
   for (const task of rest) {
+    // Yerleşen görev sayısı da tavanı aşmaz (deneme dahil).
+    if (slots.length >= (sunday ? 5 : 8)) break;
     const need = task.minutes;
     if (used + need > budget) break;
     const ranges = freeRanges();
@@ -1675,6 +1821,7 @@ export function buildDailyPlan(
       let extraReviewMinutes = placedReviews.reduce((a, s) => a + s.minutes, 0);
       const placedReviewSubjects = new Set(placedReviews.map((s) => `${s.exam}|${s.subject}`));
       for (const r of reviews) {
+        if (slots.length >= (sunday ? 5 : 8)) break;
         if (slots.filter((s) => s.kind === "Tekrar").length >= 3) break;
         const mins = r.health === "kritik" ? 70 : 55;
         if (extraReviewMinutes + mins > reviewCapLimit) break;
@@ -1842,7 +1989,7 @@ export function buildWeekGrid(
   carry: CarryItem[],
   today = todayISO(),
 ) {
-  const pace = planPace(topics, settings, today);
+  const pace = planPace(topics, settings, today, daily);
   // Hafta ızgarası: konu anlatımı tekrarını engellemek için anlatılmış konular
   // okunur; geçmişi yeniden oynatmaya gerek yok (bkz. `taughtTopics`).
   const used = taughtTopics(topics, daily);

@@ -22,6 +22,7 @@ import {
   ROADMAP_PHASES,
   tytMockReady,
 } from "@/data/roadmap";
+import { lecturedKeys } from "@/lib/topic-link";
 import { buildDailyPlan, planPace, weeklyBlueprint } from "@/lib/smart/engine";
 import { frozenTimeline, frozenWeekGrid } from "@/lib/smart/frozen";
 import { phaseFor } from "@/data/sequence";
@@ -112,14 +113,16 @@ function ProgramPage() {
   // Görünüm DONDURULMUŞ pencereden gelir; canlı motordan değil. Böylece
   // konu/soru kaydı bugünün ve önümüzdeki günlerin görevlerini kaydırmaz.
   const timeline = frozenTimeline(frozenPlan[todayISO()]);
-  const unlock = aytUnlocks(topics);
+  const unlock = aytUnlocks(topics, { daily });
+  // Kapı paneli ile motor aynı "anlatıldı" kümesini kullanır.
+  const lectured = lecturedKeys(topics, daily);
   const gateNames = Object.fromEntries(GATE_DEFS.map((g) => [g.subject, g.names]));
   const MAT_NAMES = gateNames["Matematik"];
   const FIZ_NAMES = gateNames["Fizik"];
   const KIM_NAMES = gateNames["Kimya"];
   const nets = lastExamNet(tytExams, aytExams);
   const tytReady = tytMockReady(topics, tytExams);
-  const aytReady = aytMockReady(topics, tytExams, aytExams);
+  const aytReady = aytMockReady(topics, tytExams, aytExams, daily);
   const weekGrid = frozenWeekGrid(frozenPlan, pace.from, pace.start);
   const phaseId = phaseFor(pace.timeline, todayISO()).id;
   const sunday = new Date().getDay() === 0;
@@ -209,8 +212,9 @@ function ProgramPage() {
         <p className="mt-3 text-sm text-muted">
           Gerçekçi beklenti: konu anlatımı + soru çözümü + tekrar aynı güne sığdığı için günde 1–2
           konu en sürdürülebilir tempodur. Günde 3 konu kısa vadede hızlıdır ama tekrar yükü
-          birikir. AYT'ye geçmek için TYT'yi bitirmek şart değildir; matematik, fizik ve kimya
-          kapıları açılınca AYT başlar.
+          birikir. AYT kapısı, ilgili TYT konuları ANLATILINCA açılır (soru çözümü beklenmez).
+          AYT günlük kotası ise TYT ilk turu bitmeye yakınken (en fazla 3 konu kaldığında) ya da
+          08.02.2027 emniyet tarihinde devreye girer.
         </p>
       </section>
 
@@ -220,30 +224,30 @@ function ProgramPage() {
           <Gate
             title="AYT Mat / Geo"
             ready={unlock.mat.ready}
-            detail={`${unlock.mat.done}/${unlock.mat.total} TYT sayı çekirdeği`}
-            blockers={gateBlockers(topics, "Matematik", MAT_NAMES)}
+            detail={`${unlock.mat.done}/${unlock.mat.total} TYT sayı çekirdeği anlatıldı`}
+            blockers={gateBlockers(topics, "Matematik", MAT_NAMES, lectured)}
           />
           <Gate
             title="AYT Fizik"
             ready={unlock.fiz.ready}
-            detail={`${unlock.fiz.done}/${unlock.fiz.total} TYT fizik kapısı`}
-            blockers={gateBlockers(topics, "Fizik", FIZ_NAMES)}
+            detail={`${unlock.fiz.done}/${unlock.fiz.total} TYT fizik konusu anlatıldı`}
+            blockers={gateBlockers(topics, "Fizik", FIZ_NAMES, lectured)}
           />
           <Gate
             title="AYT Kimya"
             ready={unlock.kim.ready}
-            detail={`${unlock.kim.done}/${unlock.kim.total} TYT kimya kapısı`}
-            blockers={gateBlockers(topics, "Kimya", KIM_NAMES)}
+            detail={`${unlock.kim.done}/${unlock.kim.total} TYT kimya konusu anlatıldı`}
+            blockers={gateBlockers(topics, "Kimya", KIM_NAMES, lectured)}
           />
           <Gate
             title="AYT Biyoloji"
             ready={unlock.bio.ready}
             detail={
               unlock.bio.allDone
-                ? "TYT biyoloji bitti"
+                ? "TYT biyoloji tamamlandı"
                 : unlock.bio.fast
                   ? "Hızlı geçiş (kalıtım bekleyebilir)"
-                  : "TYT biyolojiyi bitirmek daha iyi"
+                  : "TYT biyoloji konuları anlatılınca açılır"
             }
           />
         </div>

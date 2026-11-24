@@ -23,7 +23,7 @@
  *    ALTINDA kalan öğrenci denemeden mahrum bırakılmaz.
  */
 
-import type { AytExam, TopicRow, TytExam, WrongRow } from "@/lib/types";
+import type { AytExam, DailyRow, TopicRow, TytExam, WrongRow } from "@/lib/types";
 import { aytNets, tytNets } from "@/lib/stats";
 import { aytUnlocks } from "@/data/roadmap";
 import { learningStage } from "@/lib/smart/progress";
@@ -90,7 +90,12 @@ export function overallCoverage(topics: TopicRow[], exam: "TYT" | "AYT"): number
  * Kapsam %50'yi geçince branş denemesi anlamlı (Saruhan: konuların anlamlı bir
  * bölümü öğrenilmişse yeterli). Kapı kapalıysa (ör. AYT Fizik) hiç başlamaz.
  */
-export function branchMockDecision(topics: TopicRow[], exam: "TYT" | "AYT", subject: string): MockDecision | null {
+export function branchMockDecision(
+  topics: TopicRow[],
+  exam: "TYT" | "AYT",
+  subject: string,
+  daily?: readonly DailyRow[],
+): MockDecision | null {
   const coverage = subjectCoverage(topics, exam, subject);
   const stages = exam === "TYT" ? TYT_MOCK_STAGES : AYT_MOCK_STAGES;
   const stage = stageFor(stages, coverage);
@@ -110,7 +115,7 @@ export function branchMockDecision(topics: TopicRow[], exam: "TYT" | "AYT", subj
   }
   // Kapı kontrolü: AYT dersi açık mı?
   if (exam === "AYT") {
-    const u = aytUnlocks(topics);
+    const u = aytUnlocks(topics, daily ? { daily } : undefined);
     const open =
       subject === "Matematik" || subject === "Geometri"
         ? u.mat.ready
@@ -285,16 +290,21 @@ export function pickBranchSubject(opts: {
 }
 
 /** Öğrenciye gösterilecek deneme takvimi özeti. */
-export function mockPlanSummary(topics: TopicRow[], tytExams: TytExam[], aytExams: AytExam[]) {
+export function mockPlanSummary(
+  topics: TopicRow[],
+  tytExams: TytExam[],
+  aytExams: AytExam[],
+  daily?: readonly DailyRow[],
+) {
   const tyt = generalMockDecision(topics, tytExams, aytExams, "TYT");
   const ayt = generalMockDecision(topics, tytExams, aytExams, "AYT");
   const branches: MockDecision[] = [];
   for (const subject of ["Türkçe", "Matematik", "Fizik", "Kimya", "Biyoloji"]) {
-    const d = branchMockDecision(topics, "TYT", subject);
+    const d = branchMockDecision(topics, "TYT", subject, daily);
     if (d) branches.push(d);
   }
   for (const subject of ["Matematik", "Fizik", "Kimya", "Biyoloji"]) {
-    const d = branchMockDecision(topics, "AYT", subject);
+    const d = branchMockDecision(topics, "AYT", subject, daily);
     if (d) branches.push(d);
   }
   return { tyt, ayt, branches };

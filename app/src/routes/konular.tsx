@@ -219,12 +219,35 @@ function KonularPage() {
                     />
                   </td>
                   <td className="px-1 py-1.5">
-                    <input
-                      type="date"
-                      className={dateCls}
-                      value={t.reviewDate}
-                      onChange={(e) => updateTopic(t.id, { reviewDate: e.target.value })}
-                    />
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="date"
+                        className={dateCls}
+                        value={t.reviewDate}
+                        onChange={(e) => updateTopic(t.id, { reviewDate: e.target.value })}
+                      />
+                      {t.reviewSource === "manual" ? (
+                        <button
+                          type="button"
+                          className="rounded-[var(--radius-xs)] border border-amber-300 bg-amber-50 px-1 py-0.5 text-[10px] font-medium text-amber-700"
+                          title="Manuel tarih: otomatik SRS hesabı bu tarihi ezmez. Otomatiğe dönmek için tıkla."
+                          onClick={() => updateTopic(t.id, { reviewSource: "auto" })}
+                        >
+                          Manuel
+                        </button>
+                      ) : (
+                        <span
+                          className="rounded-[var(--radius-xs)] border border-border px-1 py-0.5 text-[10px] text-muted"
+                          title={
+                            t.reviewSource === "auto"
+                              ? "Otomatik SRS tarihi (1 → 3 → 7 → 14 → 30 → 45 gün). Tarihi elle değiştirirsen manuel olur."
+                              : "Kaynak kayıtlı değil (eski kayıt): varsayılan otomatik davranır."
+                          }
+                        >
+                          {t.reviewSource === "auto" ? "Oto" : "Oto*"}
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="px-1 py-1.5">
                     <input

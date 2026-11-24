@@ -158,19 +158,20 @@ describe("gateBlockers — kapıyı kapatan konular", () => {
     assert.equal(blockers.length, 0, `beklenmeyen engel: ${blockers.map((b: any) => b.topic).join(", ")}`);
   });
 
-  it("eksik konuları adlarıyla ve gerekçesiyle listeler", () => {
+  it("anlatılmamış konuları adlarıyla ve gerekçesiyle listeler", () => {
     const rows = [
       { exam: "TYT", subject: "Matematik", topic: "Temel Kavramlar", subtopic: "alt", status: "Bitti", total: 20, correct: 18, wrong: 2 },
-      { exam: "TYT", subject: "Matematik", topic: "Sayı Basamakları", subtopic: "alt", status: "Bitti", total: 14, correct: 14, wrong: 0 },
+      { exam: "TYT", subject: "Matematik", topic: "Sayı Basamakları", subtopic: "alt", status: "Başlamadım", total: null, correct: null, wrong: null },
+      { exam: "TYT", subject: "Matematik", topic: "Bölme – Bölünebilme", subtopic: "alt", status: "Çalışıyorum", total: 14, correct: 14, wrong: 0 },
     ];
     const blockers = R.gateBlockers(rows, "Matematik", R.MAT_AYT_GATE);
-    // 1 konu tamam, 1 konu soru sayısı yetersiz, kalanı hiç yok.
+    // Faz 5B: kapı "anlatıldı" ölçütüyle çalışır; soru sayısı engel değildir.
     const names = blockers.map((b: any) => b.topic);
-    assert.ok(!names.includes("Temel Kavramlar"), "tamamlanan konu engel olmamalı");
-    assert.ok(names.includes("Sayı Basamakları"), "yetersiz konu engel olmalı");
+    assert.ok(!names.includes("Temel Kavramlar"), "anlatılan konu engel olmamalı");
+    assert.ok(!names.includes("Bölme – Bölünebilme"), "anlatılan konu (soru az olsa da) engel olmamalı");
+    assert.ok(names.includes("Sayı Basamakları"), "anlatılmayan konu engel olmalı");
     const sb = blockers.find((b: any) => b.topic === "Sayı Basamakları");
-    assert.match(sb.reason, /yeterli soru verisi yok/);
-    assert.equal(sb.total, 14);
+    assert.match(sb.reason, /başlanmadı|anlatılmadı/);
   });
 
   it("engel sayısı aytUnlocks eksik sayısıyla tutarlı", () => {

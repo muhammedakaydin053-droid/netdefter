@@ -23,6 +23,8 @@ import {
   type ScheduleSettings,
 } from "@/lib/smart/types";
 import { suggestedReviewDate, toMin } from "@/lib/smart/engine";
+import { reviewDateFromSessions } from "@/lib/smart/srs";
+import { resolveTopicKeys } from "@/lib/topic-link";
 import {
   ensureFrozen,
   frozenWindowStart,
@@ -31,6 +33,10 @@ import {
   type PlanInputs,
 } from "@/lib/smart/frozen";
 import type { BackupData } from "@/lib/backup";
+
+/** Kümülatif başarı oranı; veri yoksa `null`. */
+const successOf = (t: { total: number | null; correct: number | null }) =>
+  t.total && t.total > 0 ? (t.correct ?? 0) / t.total : null;
 
 type TopicJson = { exam: "TYT" | "AYT"; subject: string; topic: string; subtopic: string };
 
@@ -122,6 +128,26 @@ export function sanitizeSettings(
   return { ...DEFAULT_SETTINGS, ...settings, examDate: EXAM_TARGETS.tyt };
 }
 
+/**
+ * Konu anlatımı kaydı AÇIK sınav kimliği taşıyor mu?
+ *
+ * Müfredat tahmini (`source: "curriculum"`) burada YETMEZ: yeni kayıtlar
+ * `topicRefs` veya `topicId` ile açıkça bağlanmalıdır. Eski kayıtlar için
+ * planlama tarafındaki güvenli bağlama `lib/topic-link.ts` `gateKeys` ile yapılır.
+ */
+function hasExplicitLectureLink(
+  row: {
+    subject?: string | null;
+    topic?: string | null;
+    topicId?: string | null;
+    topicRefs?: readonly string[] | null;
+  },
+  s: { topics: TopicRow[]; archivedTopics: TopicRow[] },
+): boolean {
+  const res = resolveTopicKeys(row, [...s.topics, ...s.archivedTopics]);
+  return res.source === "topicRefs" || res.source === "topicId";
+}
+
 export interface DataSnapshot {
   at: string;
   topics: TopicRow[];
@@ -177,8 +203,14 @@ export interface AppState {
   addAytExam: (row?: Partial<AytExam>) => void;
   updateAytExam: (id: string, patch: Partial<AytExam>) => void;
   removeAytExam: (id: string) => void;
-  addDaily: (row?: Partial<DailyRow>) => void;
-  updateDaily: (id: string, patch: Partial<DailyRow>) => void;
+  addDaily: (row?: Partial<DailyRow>) => boolean;
+  updateDaily: (id: string, patch: Partial<DailyRow>) => boolean;
+  /**
+   * Konu anlatımı kaydının sınav kimliğini (`topicRefs`) yazar. Kayıt VERİSİ
+   * silinmez/değiştirilmez; yalnız referans eklenir. Mevcut `topicId` seçimle
+   * çelişiyorsa işlem reddedilir (sessiz düzeltme yok). Reddedilirse `false`.
+   */
+  linkLectureTopic: (id: string, refs: string[]) => boolean;
   /**
    * Günlük kaydını siler. Bağlı oturumda `applied` çıkarılır (negatifse reddedilir);
    * orphan/malformed kayıt yalnız `confirm: true` ile ve kümülatife dokunmadan silinir.
@@ -423,6 +455,31 @@ export function migratePersistedState(persisted: unknown, fromVersion: number): 
  * Dönüş: `{ ok, reason }`. `reason`, UI'nin kullanıcıya göstereceği kısa nedendir.
  * Reddedilen işlemde `daily` ve `topics` HİÇ değişmez.
  */
+/**
+ * Bir konunun KALAN günlük kayıtlarındaki en son çalışma tarihi.
+ *
+ * Kapsam: kaydın muhasebe bağı (`topicId === konu`) ya da bağı çözülmüş/legacy
+ * kayıtta çözümlenebilen konu anahtarı (`topicRefs` / müfredat). Hiç kayıt
+ * kalmazsa `""` döner — veri modelinin "hiç çalışılmadı" varsayılanı; eski
+ * tarih KORUNMAZ (Faz 5E.2).
+ */
+export function lastStudyFromDaily(
+  topic: TopicRow,
+  daily: DailyRow[],
+  all: readonly TopicRow[],
+): string {
+  const key = `${topic.exam}|${topic.subject}|${topic.topic}`;
+  let last = "";
+  for (const d of daily) {
+    if (!d.date) continue;
+    const belongs =
+      d.topicId === topic.id ||
+      (d.topicId == null && (resolveTopicKeys(d, all).keys as string[]).includes(key));
+    if (belongs && d.date > last) last = d.date;
+  }
+  return last;
+}
+
 export function removeDailyEntry(
   s: Pick<AppState, "topics" | "daily" | "archivedTopics">,
   id: string,
@@ -466,13 +523,27 @@ export function removeDailyEntry(
         reason: "Bu oturumun katkısı mevcut toplamdan büyük; silme toplamı negatife düşürürdü.",
       };
     }
-    const dec = (t: TopicRow): TopicRow => ({
-      ...t,
-      total: addCounts(t.total, -a.total),
-      correct: addCounts(t.correct, -a.correct),
-      wrong: addCounts(t.wrong, -a.wrong),
-      // `lastStudy` silmede GERİ ALINMAZ (elle girilmiş olabilir).
-    });
+    const remaining = s.daily.filter((d) => d.id !== id);
+    const all = [...s.topics, ...s.archivedTopics];
+    const dec = (t: TopicRow): TopicRow => {
+      const next: TopicRow = {
+        ...t,
+        total: addCounts(t.total, -a.total),
+        correct: addCounts(t.correct, -a.correct),
+        wrong: addCounts(t.wrong, -a.wrong),
+        // `lastStudy` KALAN kayıtlardan yeniden hesaplanır; silinen son kayıt
+        // eski tarihi bırakmaz (Faz 5E.2). Kayıt kalmadıysa `""`.
+        lastStudy: lastStudyFromDaily(t, remaining, all),
+      };
+      // Manuel tarih hiçbir koşulda ezilmez.
+      if (next.reviewSource === "manual") return next;
+      const rd = reviewDateFromSessions(remaining, next.id, successOf(next));
+      return {
+        ...next,
+        reviewDate: rd || (next.lastStudy ? suggestedReviewDate(next) : ""),
+        reviewSource: "auto",
+      };
+    };
     return {
       ok: true,
       daily: s.daily.filter((d) => d.id !== id),
@@ -556,7 +627,17 @@ export const useAppStore = create<AppState>()(
             // mevcut kaydı sessizce değiştirmez.
             const counts = clampTopicPatch(t, safePatch);
             const next = { ...t, ...safePatch, ...counts };
+            // Arayüzden gelen tarih MANUELdir: otomatik hesap ezmez. Tarihi
+            // temizlemek (`""`) konuyu yeniden otomatiğe bırakır.
+            const explicitReview = "reviewDate" in safePatch;
+            if (explicitReview) next.reviewSource = safePatch.reviewDate ? "manual" : "auto";
+            // Arayüz "Otomatiğe döndür": manuel kilidi kaldır, tarihi yeniden üret.
+            if (!explicitReview && safePatch.reviewSource === "auto") {
+              next.reviewDate = suggestedReviewDate(next);
+              next.reviewSource = "auto";
+            }
             if (
+              !explicitReview &&
               (safePatch.lastStudy ||
                 safePatch.total != null ||
                 safePatch.correct != null ||
@@ -564,6 +645,7 @@ export const useAppStore = create<AppState>()(
               !next.reviewDate
             ) {
               next.reviewDate = suggestedReviewDate(next);
+              next.reviewSource = "auto";
             }
             return next;
           }),
@@ -640,43 +722,102 @@ export const useAppStore = create<AppState>()(
       updateAytExam: (id, patch) =>
         set({ aytExams: get().aytExams.map((t) => (t.id === id ? { ...t, ...patch } : t)) }),
       removeAytExam: (id) => set({ aytExams: get().aytExams.filter((t) => t.id !== id) }),
-      addDaily: (row) =>
-        set({
-          daily: [
-            {
-              id: uid(),
-              date: todayISO(),
-              subject: "",
-              topic: "",
-              kind: "Soru çözümü",
-              minutes: null,
-              questions: null,
-              correct: null,
-              wrong: null,
-              note: "",
-              ...row,
-            },
-            ...get().daily,
-          ],
-        }),
-      updateDaily: (id, patch) =>
-        set((s) => {
-          const row = s.daily.find((t) => t.id === id);
-          if (!row) return {};
+      addDaily: (row) => {
+        const s = get();
+        const next: DailyRow = {
+          id: uid(),
+          date: todayISO(),
+          subject: "",
+          topic: "",
+          kind: "Soru çözümü",
+          minutes: null,
+          questions: null,
+          correct: null,
+          wrong: null,
+          note: "",
+          ...row,
+        };
+        // Yeni konu anlatımı kaydı SINAV kimliği taşımalıdır; aksi hâlde planlama
+        // hangi sınavın konusu olduğunu bilemez. Müfredat tahmini burada YETMEZ:
+        // açık bağ (`topicRefs`/`topicId`) aranır.
+        if (next.kind === "Konu anlatımı" && !hasExplicitLectureLink(next, s)) return false;
+        set({ daily: [next, ...s.daily] });
+        return true;
+      },
+      updateDaily: (id, patch) => {
+        const s = get();
+        const row = s.daily.find((t) => t.id === id);
+        if (!row) return false;
+        // Tür "Konu anlatımı"ya ÇEVRİLİYORSA açık bağ şartı (mevcut satırın
+        // dakika/not düzenlemesini engellemez).
+        const nextKind = "kind" in patch ? patch.kind : row.kind;
+        if (nextKind === "Konu anlatımı" && nextKind !== row.kind) {
+          const probe = {
+            subject: "subject" in patch ? (patch.subject ?? "") : row.subject,
+            topic: "topic" in patch ? (patch.topic ?? "") : row.topic,
+            topicId: "topicId" in patch ? patch.topicId : row.topicId,
+            topicRefs: "topicRefs" in patch ? patch.topicRefs : row.topicRefs,
+          };
+          if (!hasExplicitLectureLink(probe, s)) return false;
+        }
+        set((st) => {
+          const current = st.daily.find((t) => t.id === id);
+          if (!current) return {};
           // BAĞLI / ORPHAN / MALFORMED: yalnızca `minutes` ve `note` değiştirilebilir.
           // Soru sonuçları/kimlik/tarih yalnız `updateSession` üzerinden değişir; aksi
           // hâlde kümülatif ile oturum desenkron olur. Malformed kayıtlar da yanlışlıkla
           // bağımsız gibi serbest bırakılmaz.
-          if (classifyDaily(row, s.topics, s.archivedTopics) !== "independent") {
+          if (classifyDaily(current, st.topics, st.archivedTopics) !== "independent") {
             const next: Partial<DailyRow> = {};
             if ("minutes" in patch) next.minutes = patch.minutes ?? null;
             if ("note" in patch) next.note = patch.note ?? "";
             if (Object.keys(next).length === 0) return {};
-            return { daily: s.daily.map((t) => (t.id === id ? { ...t, ...next } : t)) };
+            return { daily: st.daily.map((t) => (t.id === id ? { ...t, ...next } : t)) };
           }
           // Bağımsız kayıt: mevcut serbest davranış korunur.
-          return { daily: s.daily.map((t) => (t.id === id ? { ...t, ...patch } : t)) };
-        }),
+          return { daily: st.daily.map((t) => (t.id === id ? { ...t, ...patch } : t)) };
+        });
+        return true;
+      },
+      /**
+       * Konu anlatımı kaydının sınav kimliğini yazar. Referanslar 3 parçalıdır
+       * (`sınav|ders|konu`) ve 1-2 adet olabilir; ikili referans kullanıcının
+       * bilinçli "her iki sınav" seçimidir.
+       *
+       * Satırın `subject`/`topic` alanları seçilen çiftten türetilir; böylece
+       * referans ile satır metni çelişmez. Mevcut `topicId` seçimle uyuşmuyorsa
+       * işlem reddedilir (sessiz düzeltme yok). `topicId`/`origin`/`applied`
+       * alanlarına DOKUNULMAZ; muhasebe bağı korunur.
+       */
+      linkLectureTopic: (id, refs) => {
+        const s = get();
+        const row = s.daily.find((d) => d.id === id);
+        if (!row || row.kind !== "Konu anlatımı") return false;
+        if (!Array.isArray(refs) || refs.length < 1 || refs.length > 2) return false;
+        const parts = refs.map((r) => (typeof r === "string" ? r.split("|") : []));
+        if (parts.some((p) => p.length !== 3 || (p[0] !== "TYT" && p[0] !== "AYT"))) return false;
+        const subject = parts[0][1];
+        const topic = parts[0][2];
+        if (!subject || !topic) return false;
+        if (!parts.every((p) => p[1] === subject && p[2] === topic)) return false;
+
+        const probe = { subject, topic, topicId: row.topicId, topicRefs: refs };
+        const all = [...s.topics, ...s.archivedTopics];
+        // Seçim GERÇEK müfredattan olmalı (arşivlenmiş konu da geçerlidir).
+        const known = new Set(all.map((t) => `${t.exam}|${t.subject}|${t.topic}`));
+        if (!refs.every((r) => known.has(r))) return false;
+        const res = resolveTopicKeys(probe, all);
+        // Kaynak `topicRefs` olmalı ve anahtarlar birebir seçimle eşleşmeli;
+        // `topicId` ile çelişki, bozuk referans ve tanınmayan çift reddedilir.
+        if (res.source !== "topicRefs" || res.keys.length !== refs.length) return false;
+
+        set({
+          daily: s.daily.map((d) =>
+            d.id === id ? { ...d, subject, topic, topicRefs: [...refs] } : d,
+          ),
+        });
+        return true;
+      },
       removeDaily: (id, opts) =>
         set((s) => {
           const res = removeDailyEntry(s, id, opts);
@@ -726,6 +867,10 @@ export const useAppStore = create<AppState>()(
           topicId: topic.id,
           origin: "session",
           applied,
+          // Sınav kimliği ayrıca taşınır: `unlockTopic` muhasebe bağını çözerken
+          // (`topicId`/`origin` silinirken) bu alan korunur ve konunun yeniden
+          // anlatılmasını engeller.
+          topicRefs: [`${topic.exam}|${topic.subject}|${topic.topic}`],
         };
 
         set({
@@ -739,7 +884,27 @@ export const useAppStore = create<AppState>()(
               // `lastStudy` YALNIZ ileri taşınır; geriye alınmaz.
               lastStudy: t.lastStudy && t.lastStudy > date ? t.lastStudy : date,
             };
-            if (!next.reviewDate) next.reviewDate = suggestedReviewDate(next);
+            if (!next.reviewDate) {
+              next.reviewDate = suggestedReviewDate(next);
+              next.reviewSource = "auto";
+            }
+            // SRS basamağı YALNIZ tamamlanmış "Tekrar" oturumunda ilerler.
+            // Konu anlatımı ve soru çözümü tarihi değiştirmez. Kullanıcının elle
+            // girdiği tarih (`reviewSource: "manual"`) korunur.
+            //
+            // Tarih KALAN oturumların EN SONUNCUSUNDAN üretilir (`updateSession`
+            // ve `removeDailyEntry` ile aynı kaynak). Geçmiş tarihli bir tekrar
+            // eklenince daha yeni tekrarlar geriye çekilmez; aynı güne düşen
+            // kayıtlar tek gün sayılır (Faz 6.1).
+            if (input.kind === "Tekrar" && next.reviewSource !== "manual") {
+              const success =
+                next.total && next.total > 0 ? (next.correct ?? 0) / next.total : null;
+              const rd = reviewDateFromSessions([row, ...s.daily], t.id, success);
+              if (rd) {
+                next.reviewDate = rd;
+                next.reviewSource = "auto";
+              }
+            }
             return next;
           }),
           daily: [row, ...s.daily],
@@ -783,6 +948,21 @@ export const useAppStore = create<AppState>()(
           return false;
         }
 
+        const nextDaily = s.daily.map((d) =>
+          d.id === id
+            ? {
+                ...d,
+                questions: counts.total,
+                correct: counts.correct,
+                wrong: counts.wrong,
+                applied: newApplied,
+                date,
+                ...("minutes" in patch ? { minutes: patch.minutes ?? null } : {}),
+                ...("note" in patch ? { note: patch.note ?? "" } : {}),
+              }
+            : d,
+        );
+
         set({
           topics: s.topics.map((t) => {
             if (t.id !== topic.id) return t;
@@ -793,23 +973,22 @@ export const useAppStore = create<AppState>()(
               wrong: addCounts(t.wrong, delta.wrong),
               lastStudy: t.lastStudy && t.lastStudy > date ? t.lastStudy : date,
             };
-            if (!next.reviewDate) next.reviewDate = suggestedReviewDate(next);
+            if (!next.reviewDate) {
+              next.reviewDate = suggestedReviewDate(next);
+              next.reviewSource = "auto";
+            }
+            // SRS: tekrar tarihi kalan oturumlardan yeniden üretilir (tarih
+            // değiştiyse basamak kayar). Manuel tarih korunur.
+            if (next.reviewSource !== "manual") {
+              const rd = reviewDateFromSessions(nextDaily, t.id, successOf(next));
+              if (rd) {
+                next.reviewDate = rd;
+                next.reviewSource = "auto";
+              }
+            }
             return next;
           }),
-          daily: s.daily.map((d) =>
-            d.id === id
-              ? {
-                  ...d,
-                  questions: counts.total,
-                  correct: counts.correct,
-                  wrong: counts.wrong,
-                  applied: newApplied,
-                  date,
-                  ...("minutes" in patch ? { minutes: patch.minutes ?? null } : {}),
-                  ...("note" in patch ? { note: patch.note ?? "" } : {}),
-                }
-              : d,
-          ),
+          daily: nextDaily,
         });
         return true;
       },
@@ -844,6 +1023,11 @@ export const useAppStore = create<AppState>()(
        * dokunulmaz. Yalnızca geçerli bağlı oturumlar çözülebilir; orphan/malformed
        * kayıtlar bu API ile çözülemez. Açık onay (`confirm`) şarttır; işlem geri
        * alınamaz. Başarılı çözmede `true` döner (aksi hâlde hiçbir şey yapılmadı).
+       *
+       * GEÇMİŞ ANLATIM BİLGİSİ KORUNUR: muhasebe bağı çözülürken satırın sınav
+       * kimliği `topicRefs` alanına taşınır. Böylece "kümülatif düzenlenebilir"
+       * (muhasebe) ile "konu anlatıldı" (planlama) ayrı kavramlar olarak kalır ve
+       * konu yanlışlıkla yeniden planlanmaz.
        */
       unlockTopic: (topicId, opts) => {
         if (!opts?.confirm) return false;
@@ -853,10 +1037,20 @@ export const useAppStore = create<AppState>()(
         );
         if (targets.length === 0) return false;
         const ids = new Set(targets.map((d) => d.id));
+        const all = [...s.topics, ...s.archivedTopics];
         set({
-          daily: s.daily.map((d) =>
-            ids.has(d.id) ? { ...d, topicId: undefined, origin: undefined } : d,
-          ),
+          daily: s.daily.map((d) => {
+            if (!ids.has(d.id)) return d;
+            // Referansı `topicId`'den türet; satır zaten geçerli bir bağlı oturum
+            // olduğu için çözüm kesindir. Mevcut referans varsa korunur.
+            const refs = d.topicRefs ?? resolveTopicKeys(d, all).keys;
+            return {
+              ...d,
+              topicId: undefined,
+              origin: undefined,
+              ...(refs.length ? { topicRefs: refs } : {}),
+            };
+          }),
         });
         return true;
       },

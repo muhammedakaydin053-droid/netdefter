@@ -38,6 +38,15 @@ export interface TopicRow {
   wrong: number | null;
   lastStudy: string;
   reviewDate: string;
+  /**
+   * Tekrar tarihinin kaynağı.
+   *  - `"manual"`: kullanıcı arayüzden girdi; otomatik hesap EZMEZ.
+   *  - `"auto"` / tanımsız: otomatik. Tamamlanan her "Tekrar" oturumu SRS
+   *    basamağını ilerletir ve tarihi yeniden yazar.
+   * Eski kayıtlarda alan yoktur; kaynak ayrımı güvenilir biçimde
+   * bilinemediği için tahmini dönüşüm YAPILMAZ (bkz. AGENTS.md).
+   */
+  reviewSource?: "auto" | "manual";
   source: string;
   note: string;
 }
@@ -111,6 +120,15 @@ export interface DailyRow {
    * bağlı sayılmaz ve kümülatife hiçbir katkı sağlamaz.
    */
   applied?: { total: number; correct: number; wrong: number };
+  /**
+   * Konu anlatımı kaydının SINAV kimliği: `sınav|ders|konu`, en fazla iki adet.
+   *
+   * `topicId`'den bağımsızdır ve muhasebe anlamı taşımaz: yalnız "bu konu
+   * anlatıldı" bilgisini sınavıyla birlikte taşır. `unlockTopic` muhasebe bağını
+   * (`topicId`/`origin`) çözerken bunu KORUR; böylece konu yeniden anlatılmaz.
+   * Eski kayıtlarda yoktur; çözüm `lib/topic-link.ts` içindedir.
+   */
+  topicRefs?: string[];
 }
 
 export const TYT_SUBJECTS = [

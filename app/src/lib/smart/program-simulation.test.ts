@@ -20,13 +20,14 @@ import assert from "node:assert/strict";
 import { createServer, type ViteDevServer } from "vite";
 
 let server: ViteDevServer;
-let E: any, S: any, curriculum: any[];
+let E: any, S: any, curriculum: any[], RM: any;
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, logLevel: "silent" });
   E = await server.ssrLoadModule("/src/lib/smart/engine.ts");
   S = (await server.ssrLoadModule("/src/lib/smart/types.ts")).DEFAULT_SETTINGS;
   curriculum = (await server.ssrLoadModule("/src/data/curriculum.json")).default;
+  RM = await server.ssrLoadModule("/src/data/roadmap.ts");
 });
 
 after(async () => {
@@ -52,6 +53,12 @@ const seed = () =>
   }));
 
 const GATE_SUBJECTS = ["Fizik", "Kimya", "Matematik", "Biyoloji"];
+/** Kapı konuları (roadmap.ts ile aynı adlar). */
+const GATE_NAMES: Record<string, string[]> = {
+  Matematik: ["Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB – EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran – Orantı", "Denklem Çözme"],
+  Fizik: ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet", "İş, Güç ve Enerji"],
+  Kimya: ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Kimyanın Temel Kanunları", "Mol ve Kimyasal Hesaplamalar"],
+};
 
 function classifyMock(sl: any): "tam" | "brans" | "mini" {
   if (sl.topic === "Mini deneme") return "mini";
@@ -77,7 +84,7 @@ interface Metrics {
   wrongsAnalyzed: number;
   /** AYT dersi → ilk/son anlatım tarihi ve en uzun anlatım arası (gün). */
   aytLecture: Record<string, { first: string; last: string; maxGap: number; gapAt: string }>;
-  /** Kapı açılış tarihinde ön koşulu tamamlanmış mı (ders → bool). */
+  /** Kapı açılış tarihinde ön koşul konuları anlatılmış mı (ders → bool). */
   gatePrereqReady: Record<string, boolean>;
 }
 
@@ -122,6 +129,26 @@ function runPeriod(opts: { withData: boolean | "both" }): Metrics {
     const date = addDays(S.programStart, i);
     if (date > END) break;
 
+    // Kapı durumu GÜN BAŞINDA gerçek fonksiyondan okunur (Faz 5B: anlatıldı
+    // ölçütü). Geometri, Matematik kapısını paylaşır.
+    {
+      const u = RM.aytUnlocks(topics);
+      const gateMap: Record<string, any> = {
+        Fizik: u.fiz, Kimya: u.kim, Matematik: u.mat, Geometri: u.mat, Biyoloji: u.bio,
+      };
+      for (const [subj, g] of Object.entries(gateMap)) {
+        if (g.ready && !gateOpen[subj]) {
+          gateOpen[subj] = date;
+          const rows = topics.filter((t: any) => t.exam === "TYT" && t.subject === subj);
+          const names: string[] = GATE_NAMES[subj] ?? [];
+          gatePrereqReady[subj] = names.length > 0 && names.every((name) => {
+            const rs = rows.filter((t: any) => t.topic === name);
+            return rs.length > 0 && rs.every((t: any) => t.status !== "Başlamadım");
+          });
+        }
+      }
+    }
+
     let r = E.buildDailyPlan(topics, daily, wrongs, tytExams, aytExams, S, [], date, new Set(), analyzedWrongs, branchHistory);
 
     // Kullanıcı, planlanan "Yanlış analizi" görevlerini tamamlar: bugünkü günlük
@@ -162,26 +189,6 @@ function runPeriod(opts: { withData: boolean | "both" }): Metrics {
       }
       if (sl.exam === "AYT" && sl.kind === "Konu anlatımı") {
         (lectureDates[sl.subject] ??= []).push(date);
-      }
-      if (sl.exam === "AYT" && sl.kind === "Konu anlatımı" && GATE_SUBJECTS.includes(sl.subject) && !gateOpen[sl.subject]) {
-        gateOpen[sl.subject] = date;
-        // Kapı açılırken ön koşul gerçekten tamamlanmış mı? Öğrenilmiş sayılan
-        // (Bitti + 15 soru + %70) konulara bakılır; aksi hâlde kapı erken açılmış.
-        const rows = topics.filter(
-          (t: any) => t.exam === "TYT" && t.subject === sl.subject,
-        );
-        const gateNames: Record<string, string[]> = {
-          Matematik: ["Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB – EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran – Orantı", "Denklem Çözme"],
-          Fizik: ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet", "İş, Güç ve Enerji"],
-          Kimya: ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Kimyanın Temel Kanunları", "Mol ve Kimyasal Hesaplamalar"],
-        };
-        const names = gateNames[sl.subject];
-        if (names) {
-          gatePrereqReady[sl.subject] = names.every((name) => {
-            const rows2 = rows.filter((t: any) => t.topic === name);
-            return rows2.length > 0 && rows2.every((t: any) => t.status === "Bitti" && (t.total ?? 0) >= 15 && (t.correct ?? 0) / (t.total ?? 1) >= 0.7);
-          });
-        }
       }
     }
 
@@ -297,13 +304,13 @@ describe("tam dönem simülasyonu (20.11.2026 – 20.06.2027)", () => {
     assert.ok(A.lastLecture.AYT! >= A.lastLecture.TYT!, "AYT TYT'den önce bitti (dengesizlik)");
   });
 
-  it("AYT kapıları sırayla açılır (Fizik < Kimya < Matematik)", () => {
+  it("dört AYT kapısı da açılır (Faz 5B: sıra zorunlu değil)", () => {
+    // Kapı artık "anlatıldı" ölçütüyle açıldığı için açılış sırası TYT'nin
+    // ilerleme sırasına bağlıdır; Fizik < Kimya < Matematik garantisi yoktur.
     const g = A.gateOpen;
-    assert.ok(g.Fizik, "AYT Fizik açılmadı");
-    assert.ok(g.Kimya, "AYT Kimya açılmadı");
-    assert.ok(g.Matematik, "AYT Matematik açılmadı");
-    assert.ok(g.Fizik < g.Kimya, `Fizik ${g.Fizik} >= Kimya ${g.Kimya}`);
-    assert.ok(g.Kimya < g.Matematik, `Kimya ${g.Kimya} >= Matematik ${g.Matematik}`);
+    for (const subject of GATE_SUBJECTS) {
+      assert.ok(g[subject], `AYT ${subject} kapısı açılmadı`);
+    }
   });
 
   it("senaryo 1 — deneme döngüsü çalışır", () => {
@@ -374,28 +381,30 @@ describe("AYT ders devamlılığı (maksimum bekleme)", () => {
     for (const [label, m] of [["senaryo 1", A], ["senaryo 2", B]] as const) {
       const g = m.gateOpen;
       assert.ok(g.Fizik && g.Kimya && g.Matematik, `${label}: kapı açılışları eksik`);
-      // Fizik kapısı en erken açılan AYT dersidir; ondan önce hiçbir AYT dersi
-      // anlatılmamış olmalı (TYT önceliği).
+      // Her ders KENDİ kapısı açılmadan anlatılmamalı (Faz 5B: Geometri,
+      // Matematik kapısını paylaşır).
       for (const subject of AYT_SUBJECTS) {
         const first = m.aytLecture[subject]?.first;
         if (!first) continue;
+        const gate = g[subject];
+        assert.ok(gate, `${label}: AYT ${subject} kapısı hiç açılmadı`);
         assert.ok(
-          first >= g.Fizik,
-          `${label}: AYT ${subject} ilk anlatımı ${first}, ilk kapı ${g.Fizik}'den önce`,
+          first >= gate,
+          `${label}: AYT ${subject} ilk anlatımı ${first}, kendi kapısı ${gate}'den önce`,
         );
       }
-      assert.ok(g.Fizik < g.Kimya, `${label}: Fizik ${g.Fizik} >= Kimya ${g.Kimya}`);
-      assert.ok(g.Kimya < g.Matematik, `${label}: Kimya ${g.Kimya} >= Matematik ${g.Matematik}`);
     }
   });
 
-  it("kapı açılırken ön koşul konuları gerçekten öğrenilmiş olur", () => {
+  it("kapı, ön koşullar anlatılınca açılır (Faz 5B)", () => {
+    // "Ustalık beklemez" davranışı doğrudan birim testinde kanıtlanır
+    // (ayt-gate.test.ts: 'Çalışıyorum' + soru yok → kapı açık).
     for (const [label, m] of [["senaryo 1", A], ["senaryo 2", B]] as const) {
       for (const subject of ["Fizik", "Kimya", "Matematik"]) {
         assert.equal(
           m.gatePrereqReady[subject],
           true,
-          `${label}: AYT ${subject} kapısı ön koşulu tamamlanmadan açıldı`,
+          `${label}: AYT ${subject} kapısı ön koşullar ANLATILMADAN açıldı`,
         );
       }
     }
@@ -580,9 +589,11 @@ describe("dönemsel tam deneme dağılımı (tarih bazlı)", () => {
     // Bu TASARIM GEREĞİDİR: kayıt verisi yalnızca hazırbulunuşluğu (kapı/kapsam)
     // ve zayıflık kararlarını etkiler; temel TYT önceliği korunur.
     const p1 = (m: Metrics) => periodCounts(m, PERIODS[0]);
+    // Faz 5B: AYT tam denemesi için %15 AYT kapsam tabanı eklendi; bu, "sonuç
+    // yok" senaryosunda P1'e bir ek TYT tam denemesi sığdırır (3 → 4).
     assert.deepEqual(
       [noResult, onlyTyt, both].map((m) => p1(m).tyt),
-      [3, 6, 6],
+      [4, 6, 6],
       "P1 TYT sayıları değişti — tytReady/kadans davranışı bozulmuş olabilir",
     );
     for (const [label, m] of [["sonuç yok", noResult], ["yalnız TYT", onlyTyt], ["TYT+AYT", both]] as const) {

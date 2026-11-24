@@ -1,4 +1,5 @@
-import type { TopicRow, TytExam, AytExam } from "@/lib/types";
+import type { DailyRow, TopicRow, TytExam, AytExam } from "@/lib/types";
+import { lecturedKeys } from "@/lib/topic-link";
 import { tytNets, aytNets } from "@/lib/stats";
 import { learningStage, explainStage, STAGE_LABEL, type LearningStage } from "@/lib/smart/progress";
 import { GARANTI_ROWS, STREAK_ROWS } from "@/data/guaranteed";
@@ -96,23 +97,32 @@ export const SUBJECT_ORDER: { exam: "TYT" | "AYT"; subject: string }[] = [
 ];
 
 /**
- * Bir konu "tamamlandı" sayılır mı?
+ * Bir konu ANLATILDI mı? — AYT ön koşul kapısının ölçütü.
  *
- * Kullanıcı şartı: yalnızca konu anlatımının izlenmiş olması yeterli değil;
- * temel soru çözümü de gerekir. `learningStage` bunu zaten uygular — "Bitti"
- * ama soru verisi yoksa aşama "anlatim" kalır ve kapı açılmaz.
+ * Faz 5B kararı: kapı ustalık değil "ilk tur" ister; pratik gecikmesi AYT'yi
+ * kilitlememeli. Ölçüt:
+ *  - konunun HER alt satırı en az bir kez açılmış (`status !== "Başlamadım"`), VEYA
+ *  - gerçek bir konu anlatımı kaydı var (`daily`, sınav kimliği çözülmüş).
+ *
+ * `lectured` verilirse (gün içinde bir kez hesaplanan küme) yalnız ona bakılır;
+ * bu, gün başına O(konu × günlük) taramayı önler.
  */
-function topicDone(topics: TopicRow[], exam: "TYT" | "AYT", subject: string, name: string) {
+export function topicLectured(
+  topics: TopicRow[],
+  exam: "TYT" | "AYT",
+  subject: string,
+  name: string,
+  lectured?: Set<string>,
+): boolean {
+  if (lectured) return lectured.has(`${exam}|${subject}|${name}`);
   const rows = topics.filter((t) => t.exam === exam && t.subject === subject && t.topic === name);
   if (!rows.length) return false;
-  return rows.every((t) => {
-    const stage = learningStage(t);
-    return stage === "ogrenildi";
-  });
+  return rows.every((t) => t.status !== "Başlamadım");
 }
 
-function gateReady(topics: TopicRow[], subject: string, names: string[]) {
-  const done = names.filter((name) => topicDone(topics, "TYT", subject, name)).length;
+/** Kapı ilerlemesi: "anlatıldı" sayılan konu / toplam kapı konusu. */
+function gateReady(topics: TopicRow[], subject: string, names: string[], lectured?: Set<string>) {
+  const done = names.filter((name) => topicLectured(topics, "TYT", subject, name, lectured)).length;
   return { done, total: names.length, ready: done >= names.length };
 }
 
@@ -161,6 +171,7 @@ export function gateBlockers(
   topics: TopicRow[],
   subject: string,
   names: string[],
+  lectured?: Set<string>,
 ): GateBlocker[] {
   const blockers: GateBlocker[] = [];
   for (const name of names) {
@@ -177,11 +188,12 @@ export function gateBlockers(
       });
       continue;
     }
-    // Konunun alt konuları varsa hepsi öğrenilmiş olmalı (topicDone ile aynı kural).
-    // Eksik olanların TAMAMI raporlanır; yalnızca ilki değil.
-    const notDone = rows.filter((t) => learningStage(t) !== "ogrenildi");
-    if (!notDone.length) continue;
-    const subtopics: GateBlockerSubtopic[] = notDone.map((t) => {
+    // Faz 5B: kapı "anlatıldı" ölçütüyle çalışır. Anlatılmamış alt konuların
+    // TAMAMI raporlanır; ustalık (soru sayısı/başarı) artık engel değildir.
+    if (topicLectured(topics, "TYT", subject, name, lectured)) continue;
+    const notLectured = rows.filter((t) => t.status === "Başlamadım");
+    const missing = notLectured.length ? notLectured : rows;
+    const subtopics: GateBlockerSubtopic[] = missing.map((t) => {
       const stage = learningStage(t);
       const ex = explainStage(t);
       return {
@@ -214,10 +226,11 @@ export const GATE_DEFS: { key: "mat" | "fiz" | "kim"; subject: string; names: st
   { key: "kim", subject: "Kimya", names: KIM_AYT_GATE, label: "AYT Kimya" },
 ];
 
-export function aytUnlocks(topics: TopicRow[]) {
-  const mat = gateReady(topics, "Matematik", MAT_AYT_GATE);
-  const fiz = gateReady(topics, "Fizik", FIZ_AYT_GATE);
-  const kim = gateReady(topics, "Kimya", KIM_AYT_GATE);
+export function aytUnlocks(topics: TopicRow[], opts?: { daily?: readonly DailyRow[] }) {
+  const lectured = opts?.daily ? lecturedKeys(topics, opts.daily) : undefined;
+  const mat = gateReady(topics, "Matematik", MAT_AYT_GATE, lectured);
+  const fiz = gateReady(topics, "Fizik", FIZ_AYT_GATE, lectured);
+  const kim = gateReady(topics, "Kimya", KIM_AYT_GATE, lectured);
   const bioRows = topics.filter((t) => t.exam === "TYT" && t.subject === "Biyoloji");
   const bioCore = bioRows.filter((t) => !BIO_SKIP_FOR_FAST.includes(t.topic));
   // Biyolojide "bitti" demek için de öğrenme aşaması şart (soru çözümü olmadan olmaz).
@@ -225,7 +238,9 @@ export function aytUnlocks(topics: TopicRow[]) {
   const bioAllDone = bioRows.length > 0 && bioRows.every(mastered);
   const bioFast =
     bioCore.length > 0 &&
-    [...new Set(bioCore.map((t) => t.topic))].every((name) => topicDone(topics, "TYT", "Biyoloji", name));
+    [...new Set(bioCore.map((t) => t.topic))].every((name) =>
+      topicLectured(topics, "TYT", "Biyoloji", name, lectured),
+    );
   return {
     mat,
     fiz,
@@ -283,14 +298,22 @@ function subjectCoverageOf(topics: TopicRow[], exam: string, subject: string): n
  *    düşük başarı ayrı durumlardır; düşük net yalnızca geciktirir).
  *  - AYT kapsamı yetersizse erken dönemde zorla deneme yerleştirilmez.
  */
-export function aytMockReady(topics: TopicRow[], tytExams: TytExam[], aytExams: AytExam[]) {
-  const u = aytUnlocks(topics);
+export function aytMockReady(
+  topics: TopicRow[],
+  tytExams: TytExam[],
+  aytExams: AytExam[],
+  daily?: readonly DailyRow[],
+) {
+  const u = aytUnlocks(topics, daily ? { daily } : undefined);
   const openGates = [u.mat.ready, u.fiz.ready, u.kim.ready, u.bio.ready].filter(Boolean).length;
   const aytSubjects = [...new Set(topics.filter((t) => t.exam === "AYT").map((t) => t.subject))];
   const cov = aytSubjects.length
     ? aytSubjects.reduce((acc, s) => acc + subjectCoverageOf(topics, "AYT", s), 0) / aytSubjects.length
     : 0;
-  const coverageReady = cov >= 0.25 || openGates >= 2;
+  // Faz 5B: kapılar "anlatıldı" ölçütüyle daha erken açılır. AYT tam denemesi
+  // yine de bir taban kapsam ister; aksi hâlde AYT henüz %3 işlenmişken tam
+  // deneme yerleşip TYT önceliğini bozuyordu.
+  const coverageReady = cov >= 0.25 || (openGates >= 2 && cov >= 0.15);
   if (!coverageReady) return false;
   // Düşük TYT neti (veri VARSA ve < 70) tam AYT denemesini geciktirir; veri
   // yokluğu engel değildir.

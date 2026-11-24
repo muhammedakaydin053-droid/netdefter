@@ -26,6 +26,7 @@
  */
 import { buildDailyPlan, freeWindowsForReplan, fromMin, lifeBlocks, mergeTopicSlots, planPace, taughtTopics, toMin } from "@/lib/smart/engine";
 import type { CarryItem, PlanSlot, ScheduleSettings } from "@/lib/smart/types";
+import { REVIEW_KIND, nextReviewDate, reviewDays } from "@/lib/smart/srs";
 import type { AytExam, DailyRow, TopicRow, TytExam, WrongRow } from "@/lib/types";
 import { addDaysISO, todayISO } from "@/lib/utils";
 
@@ -85,13 +86,30 @@ export function ensureFrozen(
   const used = taughtTopics(inputs.topics, inputs.daily);
   let workingTopics = inputs.topics;
   const fresh: FrozenPlan = {};
+  // Pencere TEK durum anlık görüntüsünden üretilir; tekrarlar da zincire
+  // uygulanmazsa `dueReviews` her gün aynı adayları görür (F8).
+  const reviewDaysCache = new Map<string, string[]>();
+  const windowReviews = new Map<string, number>();
+  // Pencere içinde planlanan tekrarlar sanal `daily` satırı olarak birikir:
+  // B1 sayacı (`pastReviewCounts`) ve sağlık hesabı böylece canlı akıştaki gibi
+  // ilerler; aksi hâlde zayıf konular 30 gün boyunca her gün yeniden seçilir.
+  const windowDaily: DailyRow[] = [...inputs.daily];
 
   for (let i = 0; i < FRESH_DAYS; i++) {
     const date = addDaysISO(from, i);
     if (date > exam) break;
-    const day = existing[date] ?? buildFrozenDay(inputs, workingTopics, used, date);
+    const day = existing[date] ?? buildFrozenDay(inputs, workingTopics, used, date, windowDaily);
     fresh[date] = day;
-    workingTopics = replayDay(day, used, workingTopics, date);
+    workingTopics = replayDay(
+      day,
+      used,
+      workingTopics,
+      date,
+      inputs.daily,
+      windowDaily,
+      reviewDaysCache,
+      windowReviews,
+    );
   }
 
   const pruned = prunePast({ ...existing, ...fresh }, from);
@@ -274,10 +292,11 @@ function buildFrozenDay(
   workingTopics: TopicRow[],
   used: Set<string>,
   date: string,
+  daily: DailyRow[],
 ): FrozenDay {
   const { slots, life } = buildDailyPlan(
     workingTopics,
-    inputs.daily,
+    daily,
     inputs.wrongs,
     inputs.tytExams,
     inputs.aytExams,
@@ -285,6 +304,9 @@ function buildFrozenDay(
     inputs.carry,
     date,
     used,
+    undefined,
+    undefined,
+    { reviewReserve: true },
   );
   return {
     slots: slots.map((s, n) => ({ ...s, id: `frozen-${date}-s${n}` })),
@@ -292,21 +314,89 @@ function buildFrozenDay(
   };
 }
 
-/** Dondurulmuş bir günün anlatılan konularını zincire uygular (bkz. `buildWeekGrid`). */
-function replayDay(day: FrozenDay, used: Set<string>, topics: TopicRow[], date: string): TopicRow[] {
+/**
+ * Dondurulmuş bir günün anlatımlarını ve tamamlanan TEKRARLARINI zincire uygular
+ * (bkz. `buildWeekGrid`).
+ *
+ * Anlatım: konu "Bitti" sayılır (mevcut davranış).
+ * Tekrar: konunun `reviewDate`'i SRS basamağı kadar ileri taşınır. Pencere tek
+ * durum anlık görüntüsünden üretildiği için bu yapılmazsa aynı 2–4 konu 30 gün
+ * boyunca her gün yeniden seçiliyordu (F8). `reviewSource: "manual"` olan
+ * kullanıcı tarihi korunur (`addSession` ile aynı kural).
+ */
+function replayDay(
+  day: FrozenDay,
+  used: Set<string>,
+  topics: TopicRow[],
+  date: string,
+  realDaily: DailyRow[],
+  windowDaily: DailyRow[],
+  reviewDaysCache: Map<string, string[]>,
+  windowReviews: Map<string, number>,
+): TopicRow[] {
   const lectured = new Set<string>();
+  const reviewed = new Set<string>();
+  const reviewMinutes = new Map<string, number>();
   for (const sl of day.slots) {
     if (sl.kind === "Konu anlatımı") {
       used.add(keyOf(sl));
       lectured.add(keyOf(sl));
+    } else if (sl.kind === REVIEW_KIND) {
+      reviewed.add(keyOf(sl));
+      reviewMinutes.set(keyOf(sl), sl.minutes);
     }
   }
-  if (!lectured.size) return topics;
-  return topics.map((t) =>
-    lectured.has(keyOf(t)) && t.status !== "Bitti"
-      ? { ...t, status: "Bitti", lastStudy: date, total: 30, correct: 24, wrong: 6 }
-      : t,
-  );
+  if (!lectured.size && !reviewed.size) return topics;
+
+  const reviewDaysOf = (id: string) => {
+    let days = reviewDaysCache.get(id);
+    if (!days) {
+      days = reviewDays(realDaily, id);
+      reviewDaysCache.set(id, days);
+    }
+    return days;
+  };
+
+  const recorded = new Map<string, TopicRow>();
+  const out = topics.map((t) => {
+    const key = keyOf(t);
+    let next = t;
+    if (lectured.has(key) && t.status !== "Bitti") {
+      next = { ...next, status: "Bitti", lastStudy: date, total: 30, correct: 24, wrong: 6 };
+    }
+    if (!reviewed.has(key) || next.reviewSource === "manual") return next;
+
+    const done = reviewDaysOf(t.id);
+    const prior = done.filter((d) => d < date).length + (windowReviews.get(key) ?? 0);
+    const success = next.total && next.total > 0 ? (next.correct ?? 0) / next.total : null;
+    if (!done.includes(date) && !recorded.has(key)) {
+      windowReviews.set(key, (windowReviews.get(key) ?? 0) + 1);
+      recorded.set(key, t);
+    }
+    return {
+      ...next,
+      reviewDate: nextReviewDate({ sessionDate: date, success, completedReviews: prior }),
+      lastStudy: next.lastStudy && next.lastStudy > date ? next.lastStudy : date,
+    };
+  });
+
+  for (const [key, t] of recorded) {
+    windowDaily.push({
+      id: `frozen-sim-${date}-${t.id}`,
+      date,
+      subject: t.subject,
+      topic: t.topic,
+      kind: REVIEW_KIND,
+      minutes: reviewMinutes.get(key) ?? 0,
+      questions: null,
+      correct: null,
+      wrong: null,
+      note: "",
+      topicRefs: [key],
+      topicId: t.id,
+    });
+  }
+  return out;
 }
 
 /** `from`'dan `KEEP_PAST_DAYS` gün öncesine kadarki günleri saklar, gerisini atar. */

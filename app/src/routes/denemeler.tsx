@@ -142,9 +142,10 @@ function DenemelerPage() {
 
 function MockPlanPanel() {
   const topics = useAppStore((s) => s.topics);
+  const daily = useAppStore((s) => s.daily);
   const tytExams = useAppStore((s) => s.tytExams);
   const aytExams = useAppStore((s) => s.aytExams);
-  const plan = mockPlanSummary(topics, tytExams, aytExams);
+  const plan = mockPlanSummary(topics, tytExams, aytExams, daily);
   const active = plan.branches.filter((b) => b.coverage >= 0.5 && !b.reduced);
 
   return (

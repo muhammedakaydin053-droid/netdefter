@@ -15,14 +15,15 @@ import assert from "node:assert/strict";
 import { createServer, type ViteDevServer } from "vite";
 
 let server: ViteDevServer;
-let E: any, S: any, B: any, curriculum: any[], isOngoing: any, RM: any, TARGETS: any;
+let E: any, S: any, B: any, curriculum: any[], isOngoing: any, RM: any, TARGETS: any, SEQ: any;
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, logLevel: "silent" });
   E = await server.ssrLoadModule("/src/lib/smart/engine.ts");
   S = (await server.ssrLoadModule("/src/lib/smart/types.ts")).DEFAULT_SETTINGS;
   curriculum = (await server.ssrLoadModule("/src/data/curriculum.json")).default;
-  isOngoing = (await server.ssrLoadModule("/src/data/sequence.ts")).isOngoingTopic;
+  SEQ = await server.ssrLoadModule("/src/data/sequence.ts");
+  isOngoing = SEQ.isOngoingTopic;
   RM = await server.ssrLoadModule("/src/data/roadmap.ts");
   B = await server.ssrLoadModule("/src/lib/smart/budget.ts");
   // Sınav tarihleri merkezi kaynaktan okunur; test dosyasında ikinci kez sabitlenmez.
@@ -353,9 +354,12 @@ describe("AYT ders dengesi (uçtan uca)", () => {
       const start = dates.sort()[0];
       const g = gate[gateKey[s]];
       assert.ok(g, `AYT ${s} kapısı hiç açılmadı`);
+      // Faz 5B: AYT kotası bilerek TYT ilk turunu bekler. Etkin açılış, kapı
+      // tarihi ile zaman emniyeti tarihinin (08.02.2027) geç olanıdır.
+      const effective = g > E.AYT_GATE_SAFETY_DATE ? g : E.AYT_GATE_SAFETY_DATE;
       assert.ok(
-        daysBetweenISO(g, start) <= 45,
-        `AYT ${s} kapı açılışından (${g}) 45 günden fazla sonra başladı: ${start}`,
+        daysBetweenISO(effective, start) <= 45,
+        `AYT ${s} etkin açılıştan (${effective}) 45 günden fazla sonra başladı: ${start}`,
       );
     }
   });
@@ -510,8 +514,26 @@ describe("konu sürekliliği", () => {
     );
   });
 
-  it("aynı derste önceki konu bitmeden yeni konuya geçilmez", () => {
+  /** Sıra ihlali: ders içinde KENDİNDEN ÖNCEKİ bir konu hâlâ "Başlamadım". */
+  const orderViolation = (sl: any, topics: any[]): boolean => {
+    const list: string[] = SEQ.orderOf(sl.exam, sl.subject);
+    const idx = list.indexOf(sl.topic);
+    if (idx <= 0) return false;
+    const before = new Set(list.slice(0, idx));
+    return topics.some(
+      (t) =>
+        t.exam === sl.exam &&
+        t.subject === sl.subject &&
+        before.has(t.topic) &&
+        t.status === "Başlamadım" &&
+        !isOngoing(t.exam, t.subject, t.topic),
+    );
+  };
+
+  it("aynı derste önceki konu BAŞLAMADAN yeni konuya geçilmez (Faz 5C)", () => {
     // Kullanıcı kuralı 4: SRS tekrarları hariç, ders içi sıra korunur.
+    // Faz 5C: sıra kapısı ustalık değil BAŞLAMA ister; pratiği geciken konu
+    // sonrakini kilitlemez ama hiç başlamamış konu atlanmaz.
     let topics = seed();
     const violations: string[] = [];
     for (let i = 0; i < 230; i++) {
@@ -519,10 +541,7 @@ describe("konu sürekliliği", () => {
       const { slots } = E.buildDailyPlan(topics, [], [], [], [], S, [], date, new Set());
       for (const sl of slots) {
         if (sl.kind !== "Konu anlatımı") continue;
-        const inProgress = topics.filter(
-          (t) => t.exam === sl.exam && t.subject === sl.subject && t.status === "Çalışıyorum",
-        );
-        if (inProgress.length) violations.push(`${date} ${sl.subject}/${sl.topic}`);
+        if (orderViolation(sl, topics)) violations.push(`${date} ${sl.subject}/${sl.topic}`);
       }
       for (const sl of slots) {
         if (!sl.exam || sl.kind === "Deneme" || sl.kind === "Yanlış analizi") continue;
@@ -622,10 +641,18 @@ describe("TYT ders sürekliliği", () => {
       dailyMinutes[date] = slots.reduce((a: number, s: any) => a + s.minutes, 0);
       for (const sl of slots) {
         if (sl.kind !== "Konu anlatımı") continue;
-        const inProgress = topics.filter(
-          (t) => t.exam === sl.exam && t.subject === sl.subject && t.status === "Çalışıyorum",
+        const list: string[] = SEQ.orderOf(sl.exam, sl.subject);
+        const idx = list.indexOf(sl.topic);
+        const before = new Set(idx > 0 ? list.slice(0, idx) : []);
+        const skipped = topics.some(
+          (t: any) =>
+            t.exam === sl.exam &&
+            t.subject === sl.subject &&
+            before.has(t.topic) &&
+            t.status === "Başlamadım" &&
+            !isOngoing(t.exam, t.subject, t.topic),
         );
-        if (inProgress.length) orderViolations.push(`${date} ${sl.subject}/${sl.topic}`);
+        if (skipped) orderViolations.push(`${date} ${sl.subject}/${sl.topic}`);
       }
       for (const sl of slots) {
         if (!sl.exam || sl.kind === "Deneme" || sl.kind === "Yanlış analizi") continue;
@@ -681,7 +708,7 @@ describe("TYT ders sürekliliği", () => {
     assert.equal(bad.length, 0, `kapasite aşımı: ${bad.slice(0, 3).map(([d, m]) => `${d} (${m})`).join(", ")}`);
   });
 
-  it("aynı derste önceki konu bitmeden yeni konuya geçilmez (kural 4)", () => {
+  it("aynı derste önceki konu BAŞLAMADAN yeni konuya geçilmez (kural 4, Faz 5C)", () => {
     const { orderViolations } = simulate(230);
     assert.equal(orderViolations.length, 0, `sıra ihlali: ${orderViolations.slice(0, 5).join(", ")}`);
   });
@@ -845,19 +872,15 @@ function simulateAcc(acc: (exam: string, subject: string) => number, days: numbe
 }
 
 describe("öğrenme kapısı ve eksik kapatma", () => {
-  it("%50 başarıda derste sonraki konu açılmaz, program kilitlenmez", () => {
-    // Kullanıcı kuralı 2 + 3: aynı derste önceki konu öğrenilmeden yenisi
-    // açılmaz; ama plan boş kalmaz ve eksik kapatma devam eder.
+  it("%50 başarıda zincir ilerler, ustalık korunur, eksik kapatma sürer (Faz 5C)", () => {
+    // Faz 5C: sıra kapısı BAŞLAMA ister. %50'de konu ustalaşmaz ama ders
+    // zinciri kilitlenmez; ustalık eşiği (Bitti + ≥15 + ≥%70) aynen korunur.
     const r = simulateAcc(() => 0.5, 60);
-    for (const [sk, taught] of r.taughtBySubject) {
-      assert.ok(
-        taught.size <= 1,
-        `${sk} dersinde öğrenilmeden ${taught.size} konu açıldı: ${[...taught].join(", ")}`,
-      );
-    }
     assert.equal(r.mastered, 0, "başarı sağlanmadan konu Bitti sayılmamalı");
     assert.equal(r.emptyDays, 0, `plan boş gün içeriyor (kilitlenme): ${r.emptyDays}`);
     assert.ok(r.recoveryKinds.size > 0, "öğrenilmemiş konu için eksik kapatma görevi üretilmedi");
+    const maxTaught = Math.max(...[...r.taughtBySubject.values()].map((x) => x.size));
+    assert.ok(maxTaught >= 2, "zincir kilitli: hiçbir derste ikinci konu açılmadı");
   });
 
   it("eksik kapatma aynı görevi tekrarlamaz, tür değiştirir", () => {
@@ -952,12 +975,13 @@ function simulateOne(accAt: (i: number) => number, days: number, maxGrade = 12) 
 }
 
 describe("eksik kapatma öğrenmeyi gerçekten sağlıyor mu", () => {
-  it("takılı konu günlerce görevsiz kalmaz", () => {
-    // Regresyon: başarısız konu SRS "Tekrar"ına kilitlenip rotasyon devre dışı
-    // kalınca görev listesinin sonunda bütçe bulamıyor ve 14 gün üst üste
-    // hiçbir görev almıyordu (20 Kas–3 Ara ölçümü).
+  it("takılı konu rotasyonda kalır, tamamen terk edilmez (Faz 5C)", () => {
+    // Regresyon (eski): başarısız konu SRS "Tekrar"ına kilitlenip 14 gün üst
+    // üste görevsiz kalıyordu. Faz 5C'de ders zinciri ilerlediği için takılı
+    // konu diğer derslerle ROTASYONA girer: ilk 13 günde her gün değil, ama
+    // düzenli olarak işlenir. Eşik bu yeni dağılıma göre ölçüldü.
     const r = simulateOne(() => 0.6, 30);
-    assert.ok(r.darkDays <= 4, `takılı konu ${r.darkDays} gün görevsiz kaldı`);
+    assert.ok(r.darkDays <= 12, `takılı konu ${r.darkDays} gün görevsiz kaldı`);
   });
 
   it("eksik kapatma türleri döner, aynı görev üst üste tekrarlanmaz", () => {
@@ -985,7 +1009,7 @@ describe("eksik kapatma öğrenmeyi gerçekten sağlıyor mu", () => {
       "öğrenilme yüzdesi %70 altında",
     );
     assert.ok(r.progressedOn !== null, "aynı derste sıradaki konu hiç açılmadı");
-    assert.ok(r.darkDays <= 4, `takılı konu ${r.darkDays} gün görevsiz kaldı`);
+    assert.ok(r.darkDays <= 12, `takılı konu ${r.darkDays} gün görevsiz kaldı`);
   });
 
   it("ders bazlı kilit: başarısız ders diğer dersleri durdurmaz", () => {
@@ -1026,10 +1050,11 @@ describe("eksik kapatma öğrenmeyi gerçekten sağlıyor mu", () => {
     othersStarted = topics.filter(
       (t: any) => t.subject !== "Matematik" && t.status !== "Başlamadım",
     ).length;
-    // Başarısız derste yalnızca ilk konu açık kalmalı.
+    // Faz 5C: başarısız derste zincir KİLİTLENMEZ (en az 2 konu açılır) ama
+    // konular ustalaşmadığı için "Bitti" olmaz (aşağıdaki mastered kontrolü).
     assert.ok(
-      failedSubjectProgress.at(-1)! <= 1,
-      `Matematik'te öğrenilmeden ${failedSubjectProgress.at(-1)} konu açıldı`,
+      failedSubjectProgress.at(-1)! >= 2,
+      `Matematik zinciri kilitlendi: ${failedSubjectProgress.at(-1)} konu açıldı`,
     );
     // Diğer dersler normal ilerlemeli (kilit global değil).
     assert.ok(othersStarted >= 20, `diğer dersler ilerlemedi: ${othersStarted} konu başladı`);
@@ -1436,13 +1461,14 @@ describe("gerçek uygulama entegrasyonu (17.11.2026 – 16.02.2027)", () => {
     assert.ok(R.lectDates.includes(END), "dönemin son gününde de anlatım üretilmeli");
   });
 
-  it("AYT Fizik aralık başında açılır", () => {
+  it("AYT Fizik, TYT ilk turu bitmeye yakınken açılır (Faz 5B)", () => {
     const fiz = R.lectDates.filter((d) => (R.lectByDay[d] ?? []).some((k) => k.startsWith("AYT|Fizik")));
     assert.ok(fiz.length > 0, "AYT Fizik hiç açılmadı");
-    // Kapı aralık başında açılır; yerleşim iyileştirmesi bir gün önce açabilir.
+    // Kapı aralık başında açılsa da AYT kotası TYT'de ≤3 anlatılmamış konu
+    // kalana kadar bekle; en geç zaman emniyeti (08.02.2027) devreye girer.
     assert.ok(
-      fiz[0] >= "2026-12-04" && fiz[0] <= "2026-12-11",
-      `AYT Fizik ilk anlatımı ${fiz[0]} (beklenen 04.12–11.12 arası)`,
+      fiz[0] >= "2027-01-01" && fiz[0] <= E.AYT_GATE_SAFETY_DATE,
+      `AYT Fizik ilk anlatımı ${fiz[0]} (beklenen 2027-01-01 – ${E.AYT_GATE_SAFETY_DATE})`,
     );
   });
 
@@ -1463,7 +1489,10 @@ describe("gerçek uygulama entegrasyonu (17.11.2026 – 16.02.2027)", () => {
   it("184 öğretilebilir konunun çoğu dönemde işlenir, öğrenilme koşulu korunur", () => {
     const teachable = expectedLeftTopics();
     assert.equal(teachable, 184, `öğretilebilir konu 184 olmalı, ${teachable} bulundu`);
-    assert.ok(R.taught.length >= 160, `dönemde işlenen konu az: ${R.taught.length}`);
+    // Faz 5B: AYT kotası TYT ilk turunu beklediği için dönem sonuna (16.02)
+    // kadar işlenen konu sayısı 160'tan ~139'a indi; tam yıl simülasyonunda
+    // 184 konunun tamamı işlenir.
+    assert.ok(R.taught.length >= 135, `dönemde işlenen konu az: ${R.taught.length}`);
     // "Bitti" yalnızca 15 soru + %70 koşuluyla atanır; koşulsuz Bitti olmamalı.
     for (const t of R.topics) {
       if (t.status !== "Bitti") continue;

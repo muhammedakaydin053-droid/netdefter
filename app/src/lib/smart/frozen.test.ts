@@ -18,6 +18,7 @@
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer, type ViteDevServer } from "vite";
+import { readFileSync } from "node:fs";
 
 let server: ViteDevServer;
 let E: any, F: any, T: any, S: any, curriculum: any[];
@@ -235,5 +236,169 @@ describe("frozen — veri güvenliği ve migration", () => {
     const plan = F.ensureFrozen(inputs(), {}, S.programStart);
     const kb = JSON.stringify(plan).length / 1024;
     assert.ok(kb < 1024, `pencere çok büyük: ${kb.toFixed(1)} KB`);
+  });
+});
+
+// ── 4. Tekrar rotasyonu (Faz 6.3 / F8) ──────────────────────────────────────
+
+describe("frozen — pencere içi tekrar rotasyonu (F8)", () => {
+  /** Bütün konular geçmişte çalışılmış ve tekrarı gecikmiş. */
+  const dueState = (over: any = {}) =>
+    inputs({
+      topics: seed().map((t: any) => ({
+        ...t,
+        status: "Bitti",
+        total: 20,
+        correct: 14,
+        lastStudy: "2026-11-01",
+        reviewDate: "2026-11-10",
+        reviewSource: "auto",
+      })),
+      ...over,
+    });
+
+  const reviewSlots = (plan: any) =>
+    Object.keys(plan)
+      .sort()
+      .flatMap((d) =>
+        plan[d].slots
+          .filter((s: any) => s.kind === "Tekrar" && s.exam)
+          .map((s: any) => ({ date: d, key: `${s.exam}|${s.subject}|${s.topic}` })),
+      );
+
+  it("(1) 30 günlük pencerede aynı konu her gün tekrar seçilmez", () => {
+    const slots = reviewSlots(F.ensureFrozen(dueState(), {}, S.programStart));
+    assert.ok(slots.length >= 30, `tekrar slotu beklenenden az: ${slots.length}`);
+    const distinct = new Set(slots.map((s: any) => s.key)).size;
+    assert.ok(
+      distinct >= 20,
+      `tekrar çeşitliliği düşük: ${distinct} farklı konu / ${slots.length} slot (F8 gerilemesi)`,
+    );
+  });
+
+  it("(2) tekrar görevi sonraki günlerin durumuna yansır (aynı konu 3 günden erken dönmez)", () => {
+    const slots = reviewSlots(F.ensureFrozen(dueState(), {}, S.programStart));
+    const byKey = new Map<string, string[]>();
+    for (const s of slots) byKey.set(s.key, [...(byKey.get(s.key) ?? []), s.date]);
+    for (const [key, dates] of byKey) {
+      for (let i = 1; i < dates.length; i++) {
+        const gap = Math.round((Date.parse(dates[i]) - Date.parse(dates[i - 1])) / DAY);
+        assert.ok(gap >= 3, `${key} ${dates[i - 1]} → ${dates[i]} (${gap} gün): tekrar zincire uygulanmamış`);
+      }
+    }
+  });
+
+  it("(3) TYT ve AYT aynı adlı konular birbirinin tekrarını bastırmaz", () => {
+    const only = (exam: "TYT" | "AYT") =>
+      inputs({
+        topics: seed().map((t: any) =>
+          t.exam === exam && t.subject === "Matematik" && t.topic === "Fonksiyonlar"
+            ? { ...t, status: "Bitti", total: 20, correct: 14, lastStudy: "2026-11-01", reviewDate: "2026-11-10", reviewSource: "auto" }
+            : t,
+        ),
+      });
+    const tytKeys = new Set(reviewSlots(F.ensureFrozen(only("TYT"), {}, S.programStart)).map((s: any) => s.key));
+    const aytKeys = new Set(reviewSlots(F.ensureFrozen(only("AYT"), {}, S.programStart)).map((s: any) => s.key));
+    assert.ok(tytKeys.has("TYT|Matematik|Fonksiyonlar"), "TYT tekrarı planlanmadı");
+    assert.ok(!tytKeys.has("AYT|Matematik|Fonksiyonlar"), "TYT tekrarı AYT'ye sızdı");
+    assert.ok(aytKeys.has("AYT|Matematik|Fonksiyonlar"), "AYT tekrarı planlanmadı");
+    assert.ok(!aytKeys.has("TYT|Matematik|Fonksiyonlar"), "AYT tekrarı TYT'ye sızdı");
+  });
+
+  it("(4) pencere yeniden üretildiğinde deterministiktir", () => {
+    const inp = dueState();
+    const a = F.ensureFrozen(inp, {}, S.programStart);
+    const b = F.ensureFrozen(inp, {}, S.programStart);
+    assert.equal(JSON.stringify(a), JSON.stringify(b));
+  });
+
+  it("(5) pencere üretimi kullanıcı kayıtlarını değiştirmez", () => {
+    const inp = dueState();
+    const before = JSON.stringify({ topics: inp.topics, daily: inp.daily });
+    F.ensureFrozen(inp, {}, S.programStart);
+    assert.equal(JSON.stringify({ topics: inp.topics, daily: inp.daily }), before);
+  });
+});
+
+// ── Faz 6.12: reviewReserve (R3-15-ALT) — yalnız frozen ─────────────────────
+describe("frozen — reviewReserve yalnız frozen üretiminde etkin (Faz 6.12)", () => {
+  const mk = (i: number, over: any = {}) => ({
+    id: `x${i}`,
+    exam: "TYT",
+    subject: "Matematik",
+    topic: `Konu ${i}`,
+    subtopic: "",
+    status: "Çalışıyorum",
+    total: null,
+    correct: null,
+    wrong: null,
+    lastStudy: "2026-11-01",
+    reviewDate: "",
+    source: "",
+    note: "",
+    ...over,
+  });
+  const pendingState = () => {
+    const topics: any[] = [];
+    for (let i = 0; i < 20; i++) topics.push(mk(i));
+    for (let i = 100; i < 105; i++)
+      topics.push(mk(i, { total: 100, correct: 80, wrong: 20, lastStudy: "2026-11-20", reviewDate: "2026-11-20" }));
+    return topics;
+  };
+  const EVEN = "2026-12-02"; // programStart + 12 (çift)
+  const ODD = "2026-12-03";
+  const plan = (date: string, opts?: any) =>
+    E.buildDailyPlan(pendingState(), [], [], [], [], S, [], date, undefined, undefined, undefined, opts);
+  const practiceCount = (p: any) => p.slots.filter((s: any) => s.kind === "Soru çözümü").length;
+  // `uid()` rastgele olduğu için kimlikler karşılaştırmadan önce sabitlenir.
+  const sig = (p: any) =>
+    JSON.stringify({
+      slots: p.slots.map((s: any) => ({ ...s, id: "x" })),
+      life: p.life.map((s: any) => ({ ...s, id: "x" })),
+      analyzedWrongIds: p.analyzedWrongIds,
+    });
+
+  it("seçenek yokken ve false iken canlı çıktı birebir aynıdır", () => {
+    assert.equal(sig(plan(EVEN)), sig(plan(EVEN, { reviewReserve: false })));
+  });
+
+  it("tek günde rezervasyon uygulanmaz", () => {
+    assert.equal(sig(plan(ODD)), sig(plan(ODD, { reviewReserve: true })));
+  });
+
+  it("çift günde en fazla 1 pratik görevi tekrara ayrılır", () => {
+    const a = plan(EVEN).slots;
+    const b = plan(EVEN, { reviewReserve: true }).slots;
+    assert.ok(practiceCount({ slots: b }) <= practiceCount({ slots: a }));
+    assert.ok(practiceCount({ slots: a }) - practiceCount({ slots: b }) <= 1);
+  });
+
+  it("görev ve süre sınırları korunur", () => {
+    const b = plan(EVEN, { reviewReserve: true }).slots;
+    assert.ok(b.length <= 8, `görev ${b.length}`);
+    assert.ok(b.reduce((x: number, s: any) => x + s.minutes, 0) <= 480);
+  });
+
+  it("pazar günü 5 görev sınırı korunur", () => {
+    const b = plan("2026-12-06", { reviewReserve: true }).slots;
+    assert.ok(b.length <= 5, `pazar ${b.length}`);
+  });
+
+  it("tekrar adayı yoksa davranış değişmez", () => {
+    const topics = Array.from({ length: 20 }, (_, i) => mk(i));
+    const a = E.buildDailyPlan(topics, [], [], [], [], S, [], EVEN);
+    const b = E.buildDailyPlan(topics, [], [], [], [], S, [], EVEN, undefined, undefined, undefined, { reviewReserve: true });
+    assert.equal(sig(a), sig(b));
+  });
+
+  it("aynı gün aynı konuya iki görev yazılmaz", () => {
+    const b = plan(EVEN, { reviewReserve: true }).slots;
+    const keys = b.map((s: any) => `${s.exam}|${s.subject}|${s.topic}`);
+    assert.equal(new Set(keys).size, keys.length);
+  });
+
+  it("frozen üretimi reviewReserve'i açar (ALT etkin)", () => {
+    const src = readFileSync("src/lib/smart/frozen.ts", "utf8");
+    assert.ok(src.includes("reviewReserve: true"));
   });
 });

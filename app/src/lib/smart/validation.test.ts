@@ -175,27 +175,46 @@ describe("Sağlık — boş lastStudy artık cezalandırılmaz", () => {
   });
 });
 
-describe("AYT ön koşulu — geçersiz veri kapıyı AÇAMAZ", () => {
-  const gate = (correct: number) =>
-    R.MAT_AYT_GATE.map((name: string) => row({
-      id: `TYT|Matematik|${name}|alt`, topic: name, status: "Bitti",
-      total: 40, correct, wrong: 0, lastStudy: "2026-11-01",
-    }));
+describe("AYT ön koşulu — kapı ANLATILDI ölçütüyle çalışır (Faz 5B)", () => {
+  const gate = (status: string, extra: Record<string, unknown> = {}) =>
+    R.MAT_AYT_GATE.map((name: string) =>
+      row({ id: `TYT|Matematik|${name}|alt`, topic: name, status, ...extra }),
+    );
 
-  it("41/40 geçersiz veri kapıyı açmaz", () => {
-    const u = R.aytUnlocks(gate(41));
-    assert.equal(u.mat.ready, false, `41/40 ile kapı açıldı: ${u.mat.done}/${u.mat.total}`);
+  it("hiç anlatılmamış konu kapıyı açmaz", () => {
+    const u = R.aytUnlocks(gate("Başlamadım"));
+    assert.equal(u.mat.ready, false);
+    assert.equal(u.mat.done, 0);
   });
-  it("40/40 geçerli veri kapıyı açar", () => {
-    assert.equal(R.aytUnlocks(gate(40)).mat.ready, true);
+
+  it("yalnız 'Çalışıyorum' (soru yok) kapıyı AÇAR", () => {
+    // Eski kural ustalık istiyordu ve pratik gecikmesi AYT'yi kilitliyordu.
+    const u = R.aytUnlocks(gate("Çalışıyorum", { total: null, correct: null }));
+    assert.equal(u.mat.ready, true);
   });
-  it("28/40 (%70 sınır) kapıyı açar", () => {
-    assert.equal(R.aytUnlocks(gate(28)).mat.ready, true);
+
+  it("'Bitti' + geçersiz veri kapıyı açar (kapı soru sayısına bakmaz)", () => {
+    const u = R.aytUnlocks(gate("Bitti", { total: 40, correct: 41, wrong: 0 }));
+    assert.equal(u.mat.ready, true);
   });
-  it("27/40 (%67.5, sınır altı) kapıyı açmaz", () => {
-    assert.equal(R.aytUnlocks(gate(27)).mat.ready, false);
+
+  it("tek konu anlatılmamışsa kapı kapalıdır", () => {
+    const rows = R.MAT_AYT_GATE.map((name: string, i: number) =>
+      row({ id: `TYT|Matematik|${name}|alt`, topic: name, status: i === 0 ? "Başlamadım" : "Çalışıyorum" }),
+    );
+    const u = R.aytUnlocks(rows);
+    assert.equal(u.mat.ready, false);
+    assert.equal(u.mat.done, u.mat.total - 1);
   });
-  it("negatif doğru kapıyı açmaz", () => {
-    assert.equal(R.aytUnlocks(gate(-5)).mat.ready, false);
+
+  it("günlük anlatım kaydı, status güncellenmese de kapıyı açar", () => {
+    const rows = gate("Başlamadım");
+    const daily = R.MAT_AYT_GATE.map((name: string, i: number) => ({
+      id: `d${i}`, date: "2026-11-20", subject: "Matematik", topic: name,
+      kind: "Konu anlatımı", minutes: 55, questions: null, correct: null, wrong: null, note: "",
+      topicRefs: [`TYT|Matematik|${name}`],
+    }));
+    assert.equal(R.aytUnlocks(rows).mat.ready, false);
+    assert.equal(R.aytUnlocks(rows, { daily }).mat.ready, true);
   });
 });

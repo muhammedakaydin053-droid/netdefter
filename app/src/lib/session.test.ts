@@ -754,13 +754,14 @@ describe("unlockTopic — kalıcı bağ çözme", () => {
 });
 
 describe("lastStudy ve eski kayıtların korunması", () => {
-  it("lastStudy ekleme ile ileri taşınır; silmede geri alınmaz", () => {
+  it("lastStudy ekleme ile ileri taşınır; silmede kalan kayıtlardan yeniden hesaplanır", () => {
     const id = reset();
     st().updateTopic(id, { lastStudy: "2026-11-01" });
     st().addSession({ id: "s1", topicId: id, kind: "Soru çözümü", questions: 10, correct: 8, wrong: 2, date: "2026-11-15" });
     assert.equal(topicOf(id).lastStudy, "2026-11-15");
+    // Faz 5E.2: silinen son kayıt eski tarihi BIRAKMAZ; kayıt kalmadıysa "".
     st().removeSession("s1");
-    assert.equal(topicOf(id).lastStudy, "2026-11-15", "silmede geri alınmaz");
+    assert.equal(topicOf(id).lastStudy, "");
   });
 
   it("eski bağımsız kayıtlar addSession sonrası değişmeden kalır", () => {
