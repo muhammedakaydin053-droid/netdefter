@@ -1269,6 +1269,34 @@ export const useAppStore = create<AppState>()(
         // hiçbir alanı kaybolmaz (merge girdileri sırayla, son kayıt geçerli).
         const archived = [...(data.archivedTopics ?? []), ...s.archivedTopics];
         const merged = mergeTopicsWithArchive(data.topics, archived);
+        // Plan etkileyen ayarlar değişmediyse dondurulmuş pencere KORUNUR:
+        // salt veri geri yükleme takvimi yeniden kurup görevleri kaydırmaz.
+        // Ayarlar farklıysa eski davranış: pencere ve çıpa birlikte temizlenir.
+        const nextSettings = sanitizeSettings(data.settings);
+        const sameSetting = (k: keyof ScheduleSettings) => {
+          const a = s.settings[k];
+          const b = nextSettings[k];
+          if (Array.isArray(a) && Array.isArray(b)) {
+            return JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+          }
+          return JSON.stringify(a) === JSON.stringify(b);
+        };
+        const settingsSame = planAffectingKeys.every(sameSetting);
+        // Korunan penceredeki her konu görevi içe aktarılan aktif listede
+        // bulunmalı; aksi hâlde tıklanamayan/bayat görev kalır → pencere
+        // temizlenir. Deneme/yanlış analizi gibi sentetik görevler muaftır.
+        const known = new Set(merged.topics.map((t) => `${t.exam}|${t.subject}|${t.topic}`));
+        const topicKind = (k: string) => k === "Konu anlatımı" || k === "Soru çözümü" || k === "Tekrar";
+        const planIntact = Object.values(s.frozenPlan).every((day) =>
+          (day?.slots ?? []).every(
+            (slot) =>
+              slot.life ||
+              !slot.topic ||
+              !topicKind(slot.kind) ||
+              known.has(`${slot.exam}|${slot.subject}|${slot.topic}`),
+          ),
+        );
+        const keepPlan = settingsSame && planIntact;
         set({
           backup: snapshot(s),
           topics: merged.topics,
@@ -1277,16 +1305,17 @@ export const useAppStore = create<AppState>()(
           tytExams: data.tytExams ?? [],
           aytExams: data.aytExams ?? [],
           daily: data.daily ?? [],
-          settings: sanitizeSettings(data.settings),
+          settings: nextSettings,
           carry: data.carry ?? [],
           // Eski sürüm yedeklerinde bu alanlar yoktur; güvenli varsayılan boş
           // nesnedir. Yedekte varsa aynen geri yüklenir, yoksa eski işaretler
           // taşınmaz (yeni yedek üzerine eski durum sızmaz).
           analyzedWrongs: data.analyzedWrongs ?? {},
           branchMockHistory: data.branchMockHistory ?? {},
-          // İçe aktarılan veriyle program yeniden kurulur; eski pencere geçersizdir.
-          frozenPlan: {},
-          frozenPlanFrom: "",
+          // Pencere yalnız ayarlar değiştiğinde veya plandaki bir konu yeni
+          // veride yoksa geçersizdir (bkz. `keepPlan`).
+          frozenPlan: keepPlan ? s.frozenPlan : {},
+          frozenPlanFrom: keepPlan ? s.frozenPlanFrom : "",
         });
       },
       setAiComment: (text) => set({ lastAiComment: { at: new Date().toISOString(), text } }),

@@ -309,7 +309,7 @@ describe("store — ayar değişikliği ve frozenPlan/frozenPlanFrom tutarlılı
     assert.equal(S.planAffectingChange({ meals: [] }), false);
   });
 
-  it("resetAll / restoreBackup / importData pencereyi ve çıpayı birlikte sıfırlar", () => {
+  it("resetAll / restoreBackup pencereyi ve çıpayı birlikte sıfırlar", () => {
     // resetAll
     resetStore(start);
     FAKE_TODAY = start;
@@ -328,25 +328,6 @@ describe("store — ayar değişikliği ve frozenPlan/frozenPlanFrom tutarlılı
     st().restoreBackup();
     assert.deepEqual(st().frozenPlan, {}, "restoreBackup pencereyi temizlemedi");
     assert.equal(st().frozenPlanFrom, "", "restoreBackup çıpayı temizlemedi");
-
-    // importData
-    resetStore(start);
-    FAKE_TODAY = start;
-    st().ensurePlan();
-    st().importData({
-      topics: S.seedTopics(),
-      archivedTopics: [],
-      wrongs: [],
-      tytExams: [],
-      aytExams: [],
-      daily: [],
-      settings: { ...DEFAULT_SETTINGS, programStart: start },
-      carry: [],
-      analyzedWrongs: {},
-      branchMockHistory: {},
-    });
-    assert.deepEqual(st().frozenPlan, {}, "importData pencereyi temizlemedi");
-    assert.equal(st().frozenPlanFrom, "", "importData çıpayı temizlemedi");
     void backup;
   });
 
@@ -357,6 +338,137 @@ describe("store — ayar değişikliği ve frozenPlan/frozenPlanFrom tutarlılı
     st().replanProgram("2026-11-25");
     assert.deepEqual(st().frozenPlan, {}, "replanProgram pencereyi temizlemedi");
     assert.equal(st().frozenPlanFrom, "", "replanProgram çıpayı temizlemedi");
+  });
+});
+
+// ── 4b. importData takvim koruma (A) ──────────────────────────────────────
+
+describe("store — importData dondurulmuş pencereyi korur (A)", () => {
+  const start = "2026-11-17";
+  const next = addDays(start, 1);
+
+  const payload = (over: any = {}) => ({
+    topics: st().topics,
+    archivedTopics: [],
+    wrongs: [],
+    tytExams: [],
+    aytExams: [],
+    daily: [],
+    settings: st().settings,
+    carry: [],
+    analyzedWrongs: {},
+    branchMockHistory: {},
+    ...over,
+  });
+
+  it("ayarlar aynıyken pencere ve çıpa korunur; tüm günler birebir aynı kalır", () => {
+    resetStore(start);
+    FAKE_TODAY = start;
+    st().ensurePlan();
+    const before = JSON.parse(JSON.stringify(st().frozenPlan));
+    const from = st().frozenPlanFrom;
+
+    st().importData(payload());
+    assert.equal(st().frozenPlanFrom, from, "importData çıpayı değiştirdi");
+    for (const d of Object.keys(before)) {
+      assert.equal(daySig(st().frozenPlan, d), daySig(before, d), `${d} günü değişti`);
+    }
+    st().ensurePlan();
+    for (const d of Object.keys(before)) {
+      assert.equal(daySig(st().frozenPlan, d), daySig(before, d), `${d} günü ensurePlan sonrası değişti`);
+    }
+  });
+
+  it("konu 'Bitti' olsa da içe aktarma sonrası ertesi günün görevleri kaymaz", () => {
+    resetStore(start);
+    FAKE_TODAY = start;
+    st().ensurePlan();
+    const before = JSON.parse(JSON.stringify(st().frozenPlan));
+
+    setTopic(TYT("Biyoloji"), {
+      status: "Bitti",
+      total: 45,
+      correct: 36,
+      wrong: 8,
+      lastStudy: start,
+      reviewDate: next,
+      reviewSource: "auto",
+    });
+    st().ensurePlan();
+
+    st().importData(payload({ daily: st().daily }));
+    st().ensurePlan();
+
+    for (const d of Object.keys(before).filter((x) => x >= next)) {
+      assert.equal(daySig(st().frozenPlan, d), daySig(before, d), `${d} günü kaydı`);
+    }
+  });
+
+  it("plan etkileyen ayar farklıysa pencere temizlenir ve yeniden kurulur", () => {
+    resetStore(start);
+    FAKE_TODAY = start;
+    st().ensurePlan();
+
+    st().importData(payload({ settings: { ...st().settings, studyMinutes: 300 } }));
+    assert.deepEqual(st().frozenPlan, {}, "ayar farklıyken pencere temizlenmedi");
+    assert.equal(st().frozenPlanFrom, "", "ayar farklıyken çıpa temizlenmedi");
+
+    st().ensurePlan();
+    assert.ok(Object.keys(st().frozenPlan).length > 0, "pencere yeniden kurulmadı");
+    assert.equal(st().settings.studyMinutes, 300, "ayar uygulanmadı");
+  });
+
+  it("programStart farklıysa pencere temizlenir", () => {
+    resetStore(start);
+    FAKE_TODAY = start;
+    st().ensurePlan();
+
+    st().importData(payload({ settings: { ...st().settings, programStart: "2026-11-10" } }));
+    assert.deepEqual(st().frozenPlan, {}, "programStart farklıyken pencere temizlenmedi");
+    assert.equal(st().frozenPlanFrom, "", "programStart farklıyken çıpa temizlenmedi");
+  });
+
+  it("plandaki bir konu müfredatta yoksa pencere temizlenir (bayat görev bırakılmaz)", () => {
+    resetStore(start);
+    FAKE_TODAY = start;
+    st().ensurePlan();
+    const plan = JSON.parse(JSON.stringify(st().frozenPlan));
+    const day = Object.keys(plan).sort()[0];
+    plan[day].slots.push({
+      ...plan[day].slots[0],
+      id: "frozen-test-foreign",
+      exam: "TYT",
+      subject: "Eski Ders",
+      topic: "Kaldırılmış Konu",
+    });
+    S.useAppStore.setState({ frozenPlan: plan });
+
+    st().importData(payload());
+    assert.deepEqual(st().frozenPlan, {}, "eksik konu varken pencere temizlenmedi");
+    assert.equal(st().frozenPlanFrom, "", "eksik konu varken çıpa temizlenmedi");
+  });
+
+  it("içe aktarma veriyi kaybetmez: daily ve konu sayısı korunur", () => {
+    resetStore(start);
+    FAKE_TODAY = start;
+    st().ensurePlan();
+    const topicCount = st().topics.length;
+    st().addDaily({
+      date: start,
+      exam: "TYT",
+      subject: "Türkçe",
+      topic: "Paragraf",
+      kind: "Soru çözümü",
+      minutes: 60,
+      questions: 40,
+      correct: 32,
+      wrong: 8,
+    });
+    const dailyCount = st().daily.length;
+
+    st().importData(payload({ daily: st().daily }));
+    assert.equal(st().daily.length, dailyCount, "daily kayboldu");
+    assert.equal(st().topics.length, topicCount, "konu sayısı değişti");
   });
 });
 
