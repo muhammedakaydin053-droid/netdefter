@@ -73,13 +73,32 @@ export interface Insight {
   evidence: string;
 }
 
+/**
+ * Sınav tarihleri — projenin DEĞİŞMEZ hedefleri, kullanıcı ayarı DEĞİLDİR.
+ *
+ * TYT 19.06.2027 Cumartesi, AYT 20.06.2027 Pazar (ÖSYM 2027-YKS takvimi).
+ *
+ * TEK KAYNAK (Faz 10.57-H.2): `TARGETS.tytExam`/`aytExam` ve
+ * `DEFAULT_SETTINGS.examDate` bu sabitten TÜRETİLİR; başka yerde tarih
+ * literal'i tutulmaz. Planlama motorunun geri sayım çapasıdır. UI'da salt
+ * okunur gösterilir; store `updateSettings` bu alanı yok sayar; eski/hatalı
+ * kayıtlı veri `merge`, `importData` ve `restoreBackup` sırasında sessizce
+ * sabit değere çekilir.
+ */
+export const EXAM_TARGETS = {
+  /** TYT sınav günü. */
+  tyt: "2027-06-19",
+  /** AYT sınav günü. */
+  ayt: "2027-06-20",
+} as const;
+
 export const DEFAULT_SETTINGS: ScheduleSettings = {
   wake: "07:00",
   sleep: "23:30",
   studyMinutes: 240,
   weeklyHours: 26,
-  examDate: "2027-06-19",
-  programStart: "2026-11-20",
+  examDate: EXAM_TARGETS.tyt,
+  programStart: "2026-11-27",
   mockWeekdays: [6],
   sportDays: [3],
   sportStart: "17:00",
@@ -97,22 +116,6 @@ export const DEFAULT_SETTINGS: ScheduleSettings = {
   paragraphTarget: 40,
   problemTarget: 20,
 };
-
-/**
- * Sınav tarihleri — projenin DEĞİŞMEZ hedefleri, kullanıcı ayarı DEĞİLDİR.
- *
- * TYT 19.06.2027 Cumartesi, AYT 20.06.2027 Pazar (ÖSYM 2027-YKS takvimi).
- * `data/targets.ts` `TARGETS.tytExam`/`aytExam` ile birebir aynıdır ve planlama
- * motorunun geri sayım çapasıdır. UI'da salt okunur gösterilir; store
- * `updateSettings` bu alanı yok sayar; eski/hatalı kayıtlı veri `merge`,
- * `importData` ve `restoreBackup` sırasında sessizce sabit değere çekilir.
- */
-export const EXAM_TARGETS = {
-  /** TYT sınav günü. */
-  tyt: "2027-06-19",
-  /** AYT sınav günü. */
-  ayt: "2027-06-20",
-} as const;
 
 export const HEALTH_LABEL: Record<Health, string> = {
   iyi: "İyi",

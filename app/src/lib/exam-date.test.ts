@@ -75,15 +75,15 @@ describe("updateSettings — sınav tarihi reddedilir", () => {
   });
 
   it("(4) examDate denemesi plan penceresini geçersiz KILMAZ", () => {
-    const plan = { "2026-11-20": [{ id: "t1", kind: "Konu anlatımı" }] };
-    STORE.setState({ frozenPlan: plan, frozenPlanFrom: "2026-11-20" });
+    const plan = { "2026-11-25": [{ id: "t1", kind: "Konu anlatımı" }] };
+    STORE.setState({ frozenPlan: plan, frozenPlanFrom: "2026-11-25" });
     STORE.getState().updateSettings({ examDate: "2030-01-01" });
     assert.deepEqual(
       STORE.getState().frozenPlan,
       plan,
       "yalnız examDate denemesi pencereyi sıfırladı",
     );
-    assert.equal(STORE.getState().frozenPlanFrom, "2026-11-20");
+    assert.equal(STORE.getState().frozenPlanFrom, "2026-11-25");
   });
 
   it("(5) diğer ayarlar normal çalışmaya devam eder", () => {

@@ -11,6 +11,7 @@
  */
 import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow } from "@/lib/types";
 import type { CarryItem, ScheduleSettings } from "@/lib/smart/types";
+import { isCompleteExam } from "./calc.ts";
 
 /** Zarfın kimliği — yanlış dosyaları erken reddetmek için. */
 export const BACKUP_FORMAT = "netdefter-yks-backup";
@@ -31,6 +32,40 @@ export interface BackupData {
   analyzedWrongs: Record<string, string>;
   /** `exam|subject` → son branş denemesi tarihi. */
   branchMockHistory: Record<string, string>;
+}
+
+/** Yedeğe/içe aktarmaya konu, eksik veya geçersiz deneme kaydı (salt okunur rapor). */
+export interface IncompleteExam {
+  exam: "TYT" | "AYT";
+  id: string;
+  date: string;
+}
+
+/**
+ * Eksik/geçersiz deneme kayıtlarını listeler. SADECE raporlar: hiçbir kaydı
+ * silmez veya düzeltmez. TYT kayıtları TYT, AYT kayıtları AYT limitleriyle
+ * doğrulanır.
+ */
+export function incompleteExams(data: {
+  tytExams?: readonly TytExam[] | null;
+  aytExams?: readonly AytExam[] | null;
+}): IncompleteExam[] {
+  const out: IncompleteExam[] = [];
+  for (const e of data.tytExams ?? []) {
+    if (!isCompleteExam("TYT", e)) out.push({ exam: "TYT", id: e.id, date: e.date });
+  }
+  for (const e of data.aytExams ?? []) {
+    if (!isCompleteExam("AYT", e)) out.push({ exam: "AYT", id: e.id, date: e.date });
+  }
+  return out;
+}
+
+/** Rapordaki kayıtları kullanıcıya gösterilecek kısa listeye çevirir. */
+export function describeIncompleteExams(list: readonly IncompleteExam[], max = 3): string {
+  return list
+    .slice(0, max)
+    .map((e) => `${e.exam} ${e.date || "(tarihsiz)"} #${e.id}`)
+    .join(", ") + (list.length > max ? "…" : "");
 }
 
 export interface BackupFile {

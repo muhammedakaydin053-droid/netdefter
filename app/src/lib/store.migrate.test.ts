@@ -4,7 +4,7 @@
  * `migratePersistedState`, eski kayıtlı durumdaki varsayılan `programStart`
  * değerlerini (v0 `2026-11-01`, v1 `2026-11-04`, v2 `2026-11-05`,
  * v3 `2026-11-09`, v4 `2026-11-10`, v5 `2026-11-11`, v6 `2026-11-13`,
- * v7 `2026-11-16`, v8 `2026-11-17`) yeni varsayılana (`2026-11-20` Cuma) taşır. Kritik sınır:
+ * v7 `2026-11-16`, v8 `2026-11-17`, v9 `2026-11-26`) yeni varsayılana (`2026-11-27` Cuma) taşır. Kritik sınır:
  * kullanıcının ELLE ayarladığı başka bir tarihe dokunulmamalı ve kullanıcı
  * verisi (konular, yanlışlar, denemeler, arşiv, diğer ayarlar) hiç değişmemeli.
  *
@@ -75,44 +75,44 @@ after(async () => {
 });
 
 describe("migratePersistedState — eski programStart taşınır", () => {
-  it("(1) eski varsayılan '2026-11-01' -> güncel varsayılan '2026-11-20'", () => {
+  it("(1) eski varsayılan '2026-11-01' -> güncel varsayılan '2026-11-27'", () => {
     const out: any = S.migratePersistedState(legacyState(), 0);
-    assert.equal(out.settings.programStart, "2026-11-20");
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 
-  it("(1b) v1 varsayılanı '2026-11-04' -> güncel '2026-11-20'", () => {
+  it("(1b) v1 varsayılanı '2026-11-04' -> güncel '2026-11-27'", () => {
     const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-04" } }), 1);
-    assert.equal(out.settings.programStart, "2026-11-20");
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 
-  it("(1c) v2 varsayılanı '2026-11-05' -> güncel '2026-11-20'", () => {
+  it("(1c) v2 varsayılanı '2026-11-05' -> güncel '2026-11-27'", () => {
     const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-05" } }), 2);
-    assert.equal(out.settings.programStart, "2026-11-20");
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 
-  it("(1d) v3 varsayılanı '2026-11-09' -> güncel '2026-11-20'", () => {
+  it("(1d) v3 varsayılanı '2026-11-09' -> güncel '2026-11-27'", () => {
     const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-09" } }), 3);
-    assert.equal(out.settings.programStart, "2026-11-20");
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 
-  it("(1e) v4 varsayılanı '2026-11-10' -> güncel '2026-11-20'", () => {
+  it("(1e) v4 varsayılanı '2026-11-10' -> güncel '2026-11-27'", () => {
     const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-10" } }), 4);
-    assert.equal(out.settings.programStart, "2026-11-20");
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 
-  it("(1f) v5 varsayılanı '2026-11-11' -> güncel '2026-11-20'", () => {
+  it("(1f) v5 varsayılanı '2026-11-11' -> güncel '2026-11-27'", () => {
     const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-11" } }), 5);
-    assert.equal(out.settings.programStart, "2026-11-20");
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 
-    it("(1g) v6 varsayılanı '2026-11-13' -> güncel '2026-11-20'", () => {
+    it("(1g) v6 varsayılanı '2026-11-13' -> güncel '2026-11-27'", () => {
       const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-13" } }), 6);
-      assert.equal(out.settings.programStart, "2026-11-20");
+      assert.equal(out.settings.programStart, "2026-11-27");
     });
 
-    it("(1h) v7 varsayılanı '2026-11-16' -> güncel '2026-11-20'", () => {
+    it("(1h) v7 varsayılanı '2026-11-16' -> güncel '2026-11-27'", () => {
       const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-16" } }), 7);
-      assert.equal(out.settings.programStart, "2026-11-20");
+      assert.equal(out.settings.programStart, "2026-11-27");
     });
 
   it("(2) sürüm PERSIST_VERSION'a eşitse dokunulmaz (tek seferlik)", () => {
@@ -123,14 +123,14 @@ describe("migratePersistedState — eski programStart taşınır", () => {
   it("(3) idempotent: ikinci kez çağrılınca sonuç değişmez", () => {
     const once: any = S.migratePersistedState(legacyState(), 0);
     const twice: any = S.migratePersistedState(once, 0);
-    assert.equal(twice.settings.programStart, "2026-11-20");
+    assert.equal(twice.settings.programStart, "2026-11-27");
     assert.deepEqual(twice.settings, once.settings);
   });
 
   it("(3b) v3 kaydı iki kez migrasyondan geçse tarih tekrar kaymaz", () => {
     const once: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-09" } }), 3);
     const twice: any = S.migratePersistedState(once, 3);
-    assert.equal(twice.settings.programStart, "2026-11-20", "tarih tekrar kaydı");
+    assert.equal(twice.settings.programStart, "2026-11-27", "tarih tekrar kaydı");
   });
 
   it("(4) sabitler doğru değerleri taşır", () => {
@@ -143,8 +143,9 @@ describe("migratePersistedState — eski programStart taşınır", () => {
     assert.equal(S.V6_PROGRAM_START, "2026-11-13");
     assert.equal(S.V7_PROGRAM_START, "2026-11-16");
     assert.equal(S.V8_PROGRAM_START, "2026-11-17");
-    assert.equal(S.MIGRATED_PROGRAM_START, "2026-11-20");
-    assert.equal(S.PERSIST_VERSION, 9);
+    assert.equal(S.V9_PROGRAM_START, "2026-11-26");
+    assert.equal(S.MIGRATED_PROGRAM_START, "2026-11-27");
+    assert.equal(S.PERSIST_VERSION, 10);
   });
 });
 
@@ -155,8 +156,8 @@ describe("migratePersistedState — elle ayarlanan tarihe dokunmaz", () => {
   });
 
   it("(6) güncel varsayılan zaten ayarlıysa aynen kalır", () => {
-    const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-20" } }), 0);
-    assert.equal(out.settings.programStart, "2026-11-20");
+    const out: any = S.migratePersistedState(legacyState({ settings: { programStart: "2026-11-27" } }), 0);
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 
   it("(7) programStart yoksa hata vermez, diğer ayarlar korunur", () => {
@@ -196,6 +197,28 @@ describe("migratePersistedState — kullanıcı verisi değişmez", () => {
     assert.equal(src.settings.programStart, "2026-11-01", "kaynak nesnenin değeri değişti");
   });
 
+  it("(11) takvim kayması frozenPlan ve frozenPlanFrom'u temizler", () => {
+    const frozen = { "2026-11-30": { date: "2026-11-30", slots: [], overflow: 0 } };
+    const out: any = S.migratePersistedState(
+      legacyState({ frozenPlan: frozen, frozenPlanFrom: "2026-11-20" }),
+      9,
+    );
+    assert.equal(out.settings.programStart, "2026-11-27");
+    assert.deepEqual(out.frozenPlan, {}, "eski pariteyle üretilmiş plan korundu");
+    assert.equal(out.frozenPlanFrom, "", "frozenPlanFrom temizlenmedi");
+  });
+
+  it("(11b) elle ayarlanmış tarihte frozenPlan korunur", () => {
+    const frozen = { "2026-12-05": { date: "2026-12-05", slots: [], overflow: 0 } };
+    const out: any = S.migratePersistedState(
+      legacyState({ settings: { programStart: "2026-12-01" }, frozenPlan: frozen, frozenPlanFrom: "2026-11-25" }),
+      9,
+    );
+    assert.equal(out.settings.programStart, "2026-12-01");
+    assert.deepEqual(out.frozenPlan, frozen, "elle tarihte frozen plan gereksiz silindi");
+    assert.equal(out.frozenPlanFrom, "2026-11-25");
+  });
+
   it("(11) boş / null / bozuk girdi güvenle ele alınır", () => {
     assert.doesNotThrow(() => S.migratePersistedState(undefined, 0));
     assert.doesNotThrow(() => S.migratePersistedState(null, 0));
@@ -206,12 +229,12 @@ describe("migratePersistedState — kullanıcı verisi değişmez", () => {
 });
 
 describe("migratePersistedState + merge — gerçek akış", () => {
-  it("(12) migrasyon sonrası varsayılanlarla birleşince programStart 2026-11-20 olur", async () => {
+  it("(12) migrasyon sonrası varsayılanlarla birleşince programStart 2026-11-27 olur", async () => {
     const D = (await server.ssrLoadModule("/src/lib/smart/types.ts")).DEFAULT_SETTINGS;
     const migrated: any = S.migratePersistedState(legacyState(), 0);
     // store.ts içindeki merge ile aynı kural:
     const mergedSettings = { ...D, ...migrated.settings };
-    assert.equal(mergedSettings.programStart, "2026-11-20");
+    assert.equal(mergedSettings.programStart, "2026-11-27");
     assert.equal(mergedSettings.examDate, "2027-06-19");
   });
 
@@ -235,7 +258,7 @@ describe("migratePersistedState + merge — gerçek akış", () => {
  * ve kullanıcı verisi hiçbir adımda kaybolmaz. `programStart` dışındaki tüm
  * alanlar (konu, yanlış, deneme, günlük, arşiv, carry, diğer ayarlar) korunur.
  */
-describe("migratePersistedState — zincir sürekliliği (v0..v8 → v9)", () => {
+describe("migratePersistedState — zincir sürekliliği (v0..v9 → v10)", () => {
   const STARTS: [number, string, string][] = [
     [0, "2026-11-01", "v0"],
     [1, "2026-11-04", "v1"],
@@ -248,10 +271,10 @@ describe("migratePersistedState — zincir sürekliliği (v0..v8 → v9)", () =>
   ];
 
   for (const [fromVersion, start, label] of STARTS) {
-    it(`${label} (programStart ${start}) tek çağrıda v9'a ulaşır, veri korunur`, () => {
+    it(`${label} (programStart ${start}) tek çağrıda v10'a ulaşır, veri korunur`, () => {
       const src = legacyState({ settings: { programStart: start, examDate: "2027-06-19", studyMinutes: 240, weeklyHours: 26 } });
       const out: any = S.migratePersistedState(src, fromVersion);
-      assert.equal(out.settings.programStart, "2026-11-20", `${label}: hedefe ulaşmadı`);
+      assert.equal(out.settings.programStart, "2026-11-27", `${label}: hedefe ulaşmadı`);
       // Kullanıcı verisi hiçbir adımda kaybolmaz.
       assert.deepEqual(out.topics, src.topics, `${label}: konular kayboldu`);
       assert.deepEqual(out.wrongs, src.wrongs, `${label}: yanlışlar kayboldu`);
@@ -266,29 +289,30 @@ describe("migratePersistedState — zincir sürekliliği (v0..v8 → v9)", () =>
     });
   }
 
-  it("v8 kaydı yeniden açılışta veri kaybı olmadan aynen korunur", () => {
-    const src = legacyState({ settings: { programStart: "2026-11-20", examDate: "2027-06-19" } });
+  it("v8 kaydı v10'a yükseltilirken yalnızca programStart kayar, veri korunur", () => {
+    const src = legacyState({ settings: { programStart: "2026-11-17", examDate: "2027-06-19" } });
     const out: any = S.migratePersistedState(src, 8);
-    // Hiçbir alan değişmemeli: programStart dahil tüm veri aynen kalır.
-    assert.deepEqual(out.settings, src.settings, "v9 yeniden açılışta ayarlar değişti");
+    assert.equal(out.settings.programStart, "2026-11-27", "v8 kaydı yeni varsayılana taşınmadı");
+    // Diğer ayar alanları ve kullanıcı verisi aynen kalır.
+    assert.equal(out.settings.examDate, "2027-06-19");
     assert.deepEqual(out.topics, src.topics);
     assert.deepEqual(out.wrongs, src.wrongs);
     assert.deepEqual(out.daily, src.daily);
     assert.deepEqual(out.carry, src.carry);
   });
 
-  it("daha yeni sürüm (v9+) girdisi de dokunulmadan bırakılır", () => {
+  it("daha yeni sürüm (v10+) girdisi de dokunulmadan bırakılır", () => {
     const src = legacyState({ settings: { programStart: "2026-11-01" } });
-    const out: any = S.migratePersistedState(src, 9);
+    const out: any = S.migratePersistedState(src, 10);
     assert.equal(out.settings.programStart, "2026-11-01", "gelecek sürüm yanlışlıkla migre edildi");
   });
 
-  it("zincirin tüm ara değerleri tek çağrıda atlanır (v0 → v9, ara adımlar kalmaz)", () => {
+  it("zincirin tüm ara değerleri tek çağrıda atlanır (v0 → v10, ara adımlar kalmaz)", () => {
     const out: any = S.migratePersistedState(legacyState(), 0);
-    for (const s of ["2026-11-04", "2026-11-05", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-13", "2026-11-16", "2026-11-17"]) {
+    for (const s of ["2026-11-04", "2026-11-05", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-26"]) {
       assert.notEqual(out.settings.programStart, s, `ara değerde takıldı: ${s}`);
     }
-    assert.equal(out.settings.programStart, "2026-11-20");
+    assert.equal(out.settings.programStart, "2026-11-27");
   });
 });
 
@@ -326,14 +350,14 @@ describe("eksik yeni alanlar güvenli varsayılanla oluşturulur", () => {
 });
 
 /**
- * GERÇEK KULLANICI SENARYOSU — v8 → v9.
+ * GERÇEK KULLANICI SENARYOSU — v8 → v10.
  *
  * Zincir testi v0..v7 kayıtlarını dolaşıyor; ama kullanıcının diskinde duran tam
  * kayıt `version: 8` + `programStart: "2026-11-17"`. Bu blok o yolu hem saf
- * fonksiyonda hem de persist/rehydrate üzerinden uçtan uca kilitler: sürüm 9'a
- * yükselir, tarih 20.11.2026'ya taşınır, kullanıcı verisi eksiksiz korunur.
+ * fonksiyonda hem de persist/rehydrate üzerinden uçtan uca kilitler: sürüm 10'a
+ * yükselir, tarih 27.11.2026'ya taşınır, kullanıcı verisi eksiksiz korunur.
  */
-describe("migratePersistedState — v8 kaydı v9'a yükseltilir (gerçek kullanıcı)", () => {
+describe("migratePersistedState — v8 kaydı v10'a yükseltilir (gerçek kullanıcı)", () => {
   const KEY = "netdefter-yks-v1";
 
   /** Kullanıcının diskindeki v8 kaydı: müfredattan GERÇEK konu kimlikleri. */
@@ -363,13 +387,13 @@ describe("migratePersistedState — v8 kaydı v9'a yükseltilir (gerçek kullan�
   }
 
   describe("saf fonksiyon", () => {
-    it("v8 kaydı tek çağrıda v9'a yükseltilir ve programStart 20.11.2026 olur", () => {
+    it("v8 kaydı tek çağrıda v10'a yükseltilir ve programStart 27.11.2026 olur", () => {
       const src: any = v8State();
       const out: any = S.migratePersistedState(src, 8);
-      assert.equal(out.settings.programStart, "2026-11-20", "v8 kaydı 20.11.2026'ya taşınmadı");
+      assert.equal(out.settings.programStart, "2026-11-27", "v8 kaydı 27.11.2026'ya taşınmadı");
       // Hedef, uygulamanın güncel varsayılanıyla aynı olmalı.
       assert.equal(out.settings.programStart, S.MIGRATED_PROGRAM_START);
-      assert.equal(S.PERSIST_VERSION, 9, "kalıcı sürüm 9 değil");
+      assert.equal(S.PERSIST_VERSION, 10, "kalıcı sürüm 10 değil");
     });
 
     it("topics, daily, wrongs, tytExams, aytExams, archivedTopics ve carry aynen korunur", () => {
@@ -398,7 +422,7 @@ describe("migratePersistedState — v8 kaydı v9'a yükseltilir (gerçek kullan�
     it("ikinci çağrı aynı sonucu verir (idempotent)", () => {
       const once: any = S.migratePersistedState(v8State(), 8);
       const twice: any = S.migratePersistedState(once, 8);
-      assert.equal(twice.settings.programStart, "2026-11-20", "ikinci çağrıda tarih kaydı");
+      assert.equal(twice.settings.programStart, "2026-11-27", "ikinci çağrıda tarih kaydı");
       assert.deepEqual(twice.settings, once.settings);
       assert.deepEqual(twice.topics, once.topics);
     });
@@ -413,8 +437,8 @@ describe("migratePersistedState — v8 kaydı v9'a yükseltilir (gerçek kullan�
       }
     });
 
-    it("v9 ve üzeri kayıtlar değiştirilmeden bırakılır", () => {
-      for (const v of [9, 10]) {
+    it("v10 ve üzeri kayıtlar değiştirilmeden bırakılır", () => {
+      for (const v of [10, 11]) {
         const out: any = S.migratePersistedState(
           { settings: { programStart: "2026-11-17", examDate: "2027-06-19" } },
           v,
@@ -429,16 +453,16 @@ describe("migratePersistedState — v8 kaydı v9'a yükseltilir (gerçek kullan�
       storage.clear();
     });
 
-    it("diskteki v8 kaydı okununca sürüm 9 olur ve programStart 20.11.2026'ya taşınır", async () => {
+    it("diskteki v8 kaydı okununca sürüm 10 olur ve programStart 27.11.2026'ya taşınır", async () => {
       storage.set(KEY, JSON.stringify({ version: 8, state: v8State() }));
       assert.equal(JSON.parse(storage.get(KEY)!).version, 8, "kurulum hatası: kayıt v8 değil");
 
       await S.useAppStore.persist.rehydrate();
 
       const onDisk = JSON.parse(storage.get(KEY)!);
-      assert.equal(onDisk.version, 9, "disk sürümü 9'a yükselmedi");
-      assert.equal(onDisk.state.settings.programStart, "2026-11-20", "diskteki tarih taşınmadı");
-      assert.equal(S.useAppStore.getState().settings.programStart, "2026-11-20", "bellekteki tarih taşınmadı");
+      assert.equal(onDisk.version, 10, "disk sürümü 10'a yükselmedi");
+      assert.equal(onDisk.state.settings.programStart, "2026-11-27", "diskteki tarih taşınmadı");
+      assert.equal(S.useAppStore.getState().settings.programStart, "2026-11-27", "bellekteki tarih taşınmadı");
     });
 
     it("rehydrate sonrası kullanıcı verisi kaybolmaz (birleştirme dahil)", async () => {
@@ -480,10 +504,10 @@ describe("migratePersistedState — v8 kaydı v9'a yükseltilir (gerçek kullan�
       await S.useAppStore.persist.rehydrate();
       const afterSecond = storage.get(KEY);
 
-      assert.equal(JSON.parse(afterSecond!).version, 9, "sürüm 9'da kalmadı");
+      assert.equal(JSON.parse(afterSecond!).version, 10, "sürüm 10'da kalmadı");
       assert.equal(
         JSON.parse(afterSecond!).state.settings.programStart,
-        "2026-11-20",
+        "2026-11-27",
         "tarih ikinci açılışta tekrar kaydı",
       );
       assert.equal(afterSecond, afterFirst, "ikinci hidrasyon diske gereksiz yazdı");

@@ -41,7 +41,7 @@ function weakTopics(n = 20) {
     total: 20,
     correct: 10,
     wrong: 10,
-    lastStudy: "2026-12-20",
+    lastStudy: "2027-01-08",
     reviewDate: "2026-12-25",
     source: "",
     note: "",
@@ -134,7 +134,7 @@ describe("tavan — 60 günlük akış", () => {
     };
 
     for (let i = 0; i < 60; i++) {
-      const date = addDays("2026-11-20", i);
+      const date = addDays("2026-11-25", i);
       const plan = E.buildDailyPlan(topics, daily, [], [], [], S, [], date);
       const n = plan.slots.length;
       if (weekdayOf(date) === 0) maxSunday = Math.max(maxSunday, n);

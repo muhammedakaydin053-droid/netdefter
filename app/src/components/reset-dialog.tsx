@@ -3,7 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppStore } from "@/lib/store";
 
-export function ResetDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ResetDialog({
+  open,
+  onClose,
+  onRestore,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** Yedekten geri yükleme; verilirse uyarı raporlaması çağıranın (panel) olur. */
+  onRestore?: () => void;
+}) {
   const resetAll = useAppStore((s) => s.resetAll);
   const restoreBackup = useAppStore((s) => s.restoreBackup);
   const backup = useAppStore((s) => s.backup);
@@ -69,7 +78,7 @@ export function ResetDialog({ open, onClose }: { open: boolean; onClose: () => v
           </>
         )}
         {backup && step === 1 && (
-          <button type="button" className="mt-4 text-xs text-primary underline" onClick={() => { restoreBackup(); close(); }}>
+          <button type="button" className="mt-4 text-xs text-primary underline" onClick={() => { (onRestore ?? restoreBackup)(); close(); }}>
             Son yedekten geri yükle ({new Date(backup.at).toLocaleString("tr-TR")})
           </button>
         )}

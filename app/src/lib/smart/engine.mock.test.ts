@@ -12,12 +12,20 @@ import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer, type ViteDevServer } from "vite";
 
+const dayAfterStart = () => {
+  const st = process.env.PS_OVERRIDE ?? S.programStart;
+  return new Date(Date.parse(st + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
+};
+const dayAfter = (d: string) => new Date(Date.parse(d + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
+
+
 let server: ViteDevServer;
-let E: any, S: any, curriculum: any[];
+let E: any, S: any, R: any, curriculum: any[];
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, logLevel: "silent" });
   E = await server.ssrLoadModule("/src/lib/smart/engine.ts");
+  R = await server.ssrLoadModule("/src/data/roadmap.ts");
   S = (await server.ssrLoadModule("/src/lib/smart/types.ts")).DEFAULT_SETTINGS;
   curriculum = (await server.ssrLoadModule("/src/data/curriculum.json")).default;
 });
@@ -77,7 +85,8 @@ const aytFull = (date: string, id: string) => ({
 function runPeriod(opts: {
   end: string;
   recordExams: boolean;
-  onDay?: (date: string, slots: any[]) => void;
+  /** `ctx` o günün planı ÜRETİLMEDEN ÖNCEKİ durumdur (salt okunur kullanım). */
+  onDay?: (date: string, slots: any[], ctx: { topics: any[]; tytExams: any[]; aytExams: any[] }) => void;
 }) {
   let topics = seed();
   const tytExams: any[] = [];
@@ -98,7 +107,7 @@ function runPeriod(opts: {
       topics, [], [], tytExams, aytExams, S, [], date, undefined, undefined, branchHistory,
     );
     if (branchMockSubject) branchHistory[`TYT|${branchMockSubject}`] = date;
-    opts.onDay?.(date, slots);
+    opts.onDay?.(date, slots, { topics, tytExams, aytExams });
     const lectures = slots.filter((s: any) => s.kind === "Konu anlatımı").length;
     for (const sl of slots) {
       const dur =
@@ -166,10 +175,10 @@ describe("deneme ve yanlış analizi düzeltmeleri", () => {
   // ---- #3 Görev dakikaları ----
   it("görev süreleri yerleştirmede bozulmaz (yanlış analizi 40, anlatım 55, rutin 50)", () => {
     const wrongs = [
-      { id: "w1", date: "2026-11-20", exam: "TYT", subject: "Matematik", topic: "Problemler", subtopic: "Hız", reason: "işlem", wrong: 3, note: "" },
-      { id: "w2", date: "2026-11-20", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "Sürtünme", reason: "kavram", wrong: 2, note: "" },
+      { id: "w1", date: "2026-11-25", exam: "TYT", subject: "Matematik", topic: "Problemler", subtopic: "Hız", reason: "işlem", wrong: 3, note: "" },
+      { id: "w2", date: "2026-11-25", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "Sürtünme", reason: "kavram", wrong: 2, note: "" },
     ];
-    const { slots } = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-21", new Set());
+    const { slots } = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], dayAfterStart(), new Set());
     for (const sl of slots) {
       const dur = (Date.parse("2000-01-01T" + sl.end + "Z") - Date.parse("2000-01-01T" + sl.start + "Z")) / 60000;
       assert.equal(dur, sl.minutes, `${sl.kind} start/end (${dur}) ile minutes (${sl.minutes}) uyuşmuyor`);
@@ -198,6 +207,26 @@ describe("deneme ve yanlış analizi düzeltmeleri", () => {
   });
 
   // ---- #4 AYT denemesi sonuçsuz senaryoda ----
+  it("tam AYT denemesi yalnız aytMockStatus.ready iken yerleşir", () => {
+    // Ekran ile aynı karar fonksiyonu; motorun yerleştirmesi kararla çelişmemeli.
+    const mismatches: string[] = [];
+    let placedDays = 0;
+    runPeriod({
+      end: "2027-06-19",
+      recordExams: true,
+      onDay: (date, slots, ctx) => {
+        const placed = slots.some(
+          (s: any) => s.kind === "Deneme" && s.minutes >= 150 && s.exam === "AYT",
+        );
+        if (!placed) return;
+        placedDays += 1;
+        if (!R.aytMockStatus(ctx.topics, ctx.tytExams, ctx.aytExams).ready) mismatches.push(date);
+      },
+    });
+    assert.deepEqual(mismatches, [], `kapalıyken AYT denemesi yerleşti: ${mismatches.join(", ")}`);
+    assert.ok(placedDays >= 5, `AYT tam denemesi çok az: ${placedDays}`);
+  });
+
   it("sonuç girilmese de TYT ve AYT tam denemeleri oluşur", () => {
     const r = runPeriod({ end: "2027-06-19", recordExams: false });
     assert.ok(r.fullTyt >= 10, `TYT tam denemesi çok az: ${r.fullTyt}`);
@@ -255,10 +284,10 @@ describe("deneme ve yanlış analizi düzeltmeleri", () => {
   // ---- #2 Yanlış analizi konu bağı ve mükerrer kontrolü ----
   it("yanlış analizi gerçek konuya bağlanır ve hedefli çalışma üretir", () => {
     const wrongs = [
-      { id: "w1", date: "2026-11-20", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "Sürtünme", reason: "kavram", wrong: 3, note: "" },
-      { id: "w2", date: "2026-11-20", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "Sürtünme", reason: "kavram", wrong: 2, note: "" },
+      { id: "w1", date: "2026-11-25", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "Sürtünme", reason: "kavram", wrong: 3, note: "" },
+      { id: "w2", date: "2026-11-25", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "Sürtünme", reason: "kavram", wrong: 2, note: "" },
     ];
-    const day = "2026-11-21";
+    const day = dayAfterStart();
     const { slots, analyzedWrongIds } = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], day, new Set());
     const wa = slots.find((s: any) => s.kind === "Yanlış analizi");
     assert.ok(wa, "yanlış analizi görevi üretilmedi");
@@ -277,10 +306,10 @@ describe("deneme ve yanlış analizi düzeltmeleri", () => {
 
   it("iki farklı konunun yanlışı ayrı kimliklerle korunur", () => {
     const wrongs = [
-      { id: "w1", date: "2026-11-20", exam: "TYT", subject: "Matematik", topic: "Problemler", subtopic: "", reason: "işlem", wrong: 2, note: "" },
-      { id: "w2", date: "2026-11-20", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "", reason: "kavram", wrong: 2, note: "" },
+      { id: "w1", date: "2026-11-25", exam: "TYT", subject: "Matematik", topic: "Problemler", subtopic: "", reason: "işlem", wrong: 2, note: "" },
+      { id: "w2", date: "2026-11-25", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "", reason: "kavram", wrong: 2, note: "" },
     ];
-    const { slots } = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-21", new Set());
+    const { slots } = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], dayAfterStart(), new Set());
     const was = slots.filter((s: any) => s.kind === "Yanlış analizi");
     const topics = was.map((s: any) => s.topic).sort();
     assert.deepEqual(topics, ["Kuvvet ve Hareket", "Problemler"], `konu kimlikleri ayrı korunmalı: ${topics}`);
@@ -288,10 +317,10 @@ describe("deneme ve yanlış analizi düzeltmeleri", () => {
 
   it("tamamlanan yanlış sonraki gün yeniden analiz edilmez", () => {
     const wrongs = [
-      { id: "w1", date: "2026-11-20", exam: "TYT", subject: "Matematik", topic: "Problemler", subtopic: "", reason: "işlem", wrong: 2, note: "" },
-      { id: "w2", date: "2026-11-20", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "", reason: "kavram", wrong: 2, note: "" },
+      { id: "w1", date: "2026-11-25", exam: "TYT", subject: "Matematik", topic: "Problemler", subtopic: "", reason: "işlem", wrong: 2, note: "" },
+      { id: "w2", date: "2026-11-25", exam: "TYT", subject: "Fizik", topic: "Kuvvet ve Hareket", subtopic: "", reason: "kavram", wrong: 2, note: "" },
     ];
-    const day1 = "2026-11-21";
+    const day1 = dayAfterStart();
     // Kullanıcı 1. gün her iki görevi de tamamladı.
     const done1 = [
       { id: "d1", date: day1, subject: "Matematik", topic: "Problemler", kind: "Yanlış analizi", minutes: 40, questions: null, correct: null, wrong: null, note: "" },
@@ -305,7 +334,7 @@ describe("deneme ve yanlış analizi düzeltmeleri", () => {
     const sameDay = E.buildDailyPlan(seed(), done1, wrongs, [], [], S, [], day1, new Set(), marks);
     assert.ok(sameDay.slots.some((s: any) => s.kind === "Yanlış analizi"), "aynı gün görev kayboldu");
     // Ertesi gün: işaretli yanlışlar için görev üretilmez.
-    const nextDay = "2026-11-22";
+    const nextDay = dayAfter(day1);
     const r2 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], nextDay, new Set(), marks);
     assert.equal(r2.slots.filter((s: any) => s.kind === "Yanlış analizi").length, 0, "ertesi gün mükerrer analiz üretildi");
   });

@@ -22,6 +22,7 @@ import { ResetDialog } from "@/components/reset-dialog";
 import { AiCommentButton, ReviewTodayPanel, SmartAdvicePanel, TodayPlanPanel } from "@/components/smart-panels";
 import { BackupPanel } from "@/components/backup-panel";
 import { useAppStore } from "@/lib/store";
+import { describeIncompleteExams, incompleteExams } from "@/lib/backup";
 import { aytNets, examBlock, subjectProgress, tytNets } from "@/lib/stats";
 import { formatNet, formatPct } from "@/lib/utils";
 
@@ -36,6 +37,23 @@ function Dashboard() {
   const backup = useAppStore((s) => s.backup);
   const restoreBackup = useAppStore((s) => s.restoreBackup);
   const [resetOpen, setResetOpen] = useState(false);
+  const [restoreNote, setRestoreNote] = useState<string | null>(null);
+
+  // Yedek geri yükleme sonrası eksik/geçersiz deneme kayıtlarını YALNIZ raporla;
+  // hiçbir kayıt silinmez veya otomatik düzeltilmez.
+  function handleRestore() {
+    // Yeni deneme başlıyor: önceki uyarı, bu denemenin sonucuyla karışmasın.
+    // (İlgisiz render'lar bu durumu temizlemez; yalnız restore başlangıcı.)
+    setRestoreNote(null);
+    restoreBackup();
+    const s = useAppStore.getState();
+    const bad = incompleteExams(s);
+    setRestoreNote(
+      bad.length > 0
+        ? `Yedek geri alındı. ${bad.length} deneme kaydı eksik veya geçersiz (${describeIncompleteExams(bad)}); silinmedi, deneme ekranından tamamlayabilirsiniz.`
+        : null,
+    );
+  }
 
   const tyt = examBlock(topics, "TYT");
   const ayt = examBlock(topics, "AYT");
@@ -79,7 +97,7 @@ function Dashboard() {
         </div>
         <div className="flex flex-wrap gap-2">
           {backup ? (
-            <Button variant="secondary" size="sm" onClick={restoreBackup}>
+            <Button variant="secondary" size="sm" onClick={handleRestore}>
               Yedeği geri al
             </Button>
           ) : null}
@@ -100,12 +118,18 @@ function Dashboard() {
         </div>
       </div>
 
+      {restoreNote ? (
+        <p role="status" className="rounded-[var(--radius-md)] border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+          ⚠ {restoreNote}
+        </p>
+      ) : null}
+
       <TodayPlanPanel />
       <ReviewTodayPanel />
       <SmartAdvicePanel />
       <AiCommentButton />
       <BackupPanel />
-      <ResetDialog open={resetOpen} onClose={() => setResetOpen(false)} />
+      <ResetDialog open={resetOpen} onClose={() => setResetOpen(false)} onRestore={handleRestore} />
 
       <section className="grid gap-4 lg:grid-cols-3">
         <Block title="TYT" tone="teal">
@@ -119,7 +143,7 @@ function Dashboard() {
             <Kpi label="Toplam soru" value={tyt.totalQ} />
             <Kpi label="Doğru" value={tyt.correct} />
             <Kpi label="Yanlış" value={tyt.wrong} />
-            <Kpi label="Boş" value={tyt.blank} />
+            <Kpi label="Boş" value={tyt.blank ?? "—"} />
             <Kpi label="Net" value={formatNet(tyt.net)} />
             <Kpi label="Başarı" value={formatPct(tyt.success)} />
           </div>
@@ -135,7 +159,7 @@ function Dashboard() {
             <Kpi label="Toplam soru" value={ayt.totalQ} />
             <Kpi label="Doğru" value={ayt.correct} />
             <Kpi label="Yanlış" value={ayt.wrong} />
-            <Kpi label="Boş" value={ayt.blank} />
+            <Kpi label="Boş" value={ayt.blank ?? "—"} />
             <Kpi label="Net" value={formatNet(ayt.net)} />
             <Kpi label="Başarı" value={formatPct(ayt.success)} />
           </div>
@@ -145,7 +169,7 @@ function Dashboard() {
             <Kpi label="Toplam soru" value={tyt.totalQ + ayt.totalQ} />
             <Kpi label="Toplam doğru" value={tyt.correct + ayt.correct} />
             <Kpi label="Toplam yanlış" value={tyt.wrong + ayt.wrong} />
-            <Kpi label="Toplam net" value={formatNet(tyt.net + ayt.net)} />
+            <Kpi label="Toplam net" value={formatNet(tyt.net == null || ayt.net == null ? null : tyt.net + ayt.net)} />
             <Kpi
               label="Genel konu ilerleme"
               value={formatPct(

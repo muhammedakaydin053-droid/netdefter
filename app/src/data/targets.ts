@@ -1,3 +1,5 @@
+import { EXAM_TARGETS } from "../lib/smart/types.ts";
+
 /**
  * Planlama hedefleri ve kaynak kaydı — saf veri, test edilebilir.
  *
@@ -33,25 +35,27 @@ export interface Targets {
   gapFill: string;
   /** Son dönem başlangıcı: deneme/tekrar/yanlış analizi ağırlıklı. */
   finalPeriod: string;
-  /** TYT sınav günü (planlama çapası). */
+  /** TYT sınav günü (planlama çapası) — `EXAM_TARGETS.tyt`. */
   tytExam: string;
-  /** AYT sınav günü. */
+  /** AYT sınav günü — `EXAM_TARGETS.ayt`. */
   aytExam: string;
 }
 
 export const TARGETS: Targets = {
-  programStart: "2026-11-20",
-  tytRound1: "2027-02-15",
-  // Motorun TYT tempo/faz penceresi bu iç çapaya göre kurulur. `tytRound1`'i
-  // (ekran hedefi) 15.02'ye çekmek tek başına bitişi 23.02'ye kaydırıyordu;
-  // çapa 08.02 kalınca serpiştirme kuralı TYT'yi tam 15.02'de bitiriyor.
+  programStart: "2026-11-27",
+  tytRound1: "2027-02-16",
+  // Motorun TYT tempo/faz penceresi bu iç çapaya göre kurulur. `tytRound1`
+  // (ekran hedefi) 16.02; tempo penceresi 08.02'de kapanınca serpiştirme kuralı
+  // TYT ilk turunu hedefin önünde bitiriyor (senaryo 2'de 15.02). Çapa 09.02'ye
+  // çekilirse pencere uzuyor ve aynı senaryoda bitiş 17.02'ye taşıyor.
   tytPaceAnchor: "2027-02-08",
-  aytRound1: "2027-04-23",
-  aytFlex: "2027-05-07",
-  gapFill: "2027-05-17",
-  finalPeriod: "2027-05-17",
-  tytExam: "2027-06-19",
-  aytExam: "2027-06-20",
+  aytRound1: "2027-04-24",
+  aytFlex: "2027-05-08",
+  gapFill: "2027-05-18",
+  finalPeriod: "2027-05-18",
+  // Sınav tarihleri TEK KAYNAK `EXAM_TARGETS`ten türetilir (Faz 10.57-H.2).
+  tytExam: EXAM_TARGETS.tyt,
+  aytExam: EXAM_TARGETS.ayt,
 };
 
 export type SourceStrength = "resmi" | "kurumsal" | "ticari" | "editoryal";

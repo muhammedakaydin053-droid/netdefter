@@ -9,6 +9,7 @@ import {
   toBackupData,
   type BackupData,
 } from "@/lib/backup";
+import { describeIncompleteExams, incompleteExams } from "@/lib/backup";
 
 type Pending = { data: BackupData; summary: Summary; filename: string };
 type Summary = { topics: number; archived: number; wrongs: number; tyt: number; ayt: number; daily: number };
@@ -69,8 +70,16 @@ export function BackupPanel() {
 
   function confirmImport() {
     if (!pending) return;
+    const bad = incompleteExams(pending.data);
+    const badNote = bad.length
+      ? ` ${bad.length} deneme kaydı eksik veya geçersiz (${describeIncompleteExams(bad)}); silinmedi, deneme ekranından tamamlayabilirsiniz.`
+      : "";
     useAppStore.getState().importData(pending.data);
-    setMessage({ kind: "ok", text: `Yedek geri yüklendi: ${summaryLine(pending.summary)}.` });
+    setMessage({
+      kind: "ok",
+      text:
+        `Yedek geri yüklendi: ${summaryLine(pending.summary)}.` + badNote,
+    });
     setPending(null);
   }
 

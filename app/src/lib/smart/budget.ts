@@ -12,17 +12,36 @@ export interface BudgetSplit {
   reviewCap: number;
 }
 
-/** Yeni konu anlatımı için gereken tipik dakika. */
+/**
+ * Bir ders çalışma slotunun standart süresi (dakika).
+ *
+ * Konu anlatımı, soru çözümü ve kısa konu pratiği AYNI slot boyutunu kullanır;
+ * bütçe matematiğinin de birimidir (`slotsPerDay`, `splitBudget`, `capacity`).
+ */
 export const TOPIC_MINUTES = 55;
+
+/**
+ * Normal tekrar slotu.
+ *
+ * Slot süresiyle aynı sayıdadır ama AYRI bir iş kuralıdır (tekrar kotası);
+ * `TOPIC_MINUTES`'a bağlanmaz, değerleri bağımsız değişebilmelidir.
+ */
+export const REVIEW_MINUTES = 55;
+
+/** Kritik sağlıktaki konunun tekrarı normal tekrardan uzundur. */
+export const CRITICAL_REVIEW_MINUTES = 70;
+
+/** Yanlış analizi oturumunun süresi (branş denemesinin 40 dk'sından AYRIDIR). */
+export const WRONG_ANALYSIS_MINUTES = 40;
+
+/** Yanlış analizinde işlenecek en fazla soru sayısı — süreden BAĞIMSIZ kavram. */
+export const WRONG_ANALYSIS_TARGET_Q = 12;
 
 /** İki görev arasında bırakılan mola; yerleştirme bütçesine de girer. */
 export const SLOT_GAP_MINUTES = 10;
 
 /** Her gün tekrar eden sabit görevler: paragraf (50) + problem (50). */
 export const FIXED_DAILY_MINUTES = 100;
-
-/** Deneme gününde sınav süresi; yeni konuya yer bırakmaz. */
-export const MOCK_MINUTES = 165;
 
 /**
  * Dönemsel günlük planlama kapasitesi (dakika).
@@ -70,25 +89,17 @@ export function slotsPerDay(studyMinutes: number, carryMinutes = 0): number {
  * Bu kural olmadan 3 tekrar (3 × 55 = 165 dk) + paragraf (50) + problem (50)
  * = 265 dk, 240 dk'lık bütçeyi aşar. Görev listesi sırayla doldurulduğu için
  * yeni konu görevi hiç sıraya girmez ve program ilk haftadan sonra durur.
- *
- * `protectReviews` — gecikmiş kritik tekrar varsa ikinci yeni konudan feragat
- * edip tekrara bir slot bırakır.
  */
 export function splitBudget(
   budget: number,
   perDay: number,
   fixedMinutes: number,
-  {
-    sunday = false,
-    protectReviews = false,
-    practiceSlots = 0,
-  }: { sunday?: boolean; protectReviews?: boolean; practiceSlots?: number } = {},
+  { sunday = false, practiceSlots = 0 }: { sunday?: boolean; practiceSlots?: number } = {},
 ): BudgetSplit {
   // Pazar günü yeni konu açılmaz; kalan her şey tekrara gider.
   if (sunday) return { newTopicReserve: 0, reviewCap: Math.max(0, budget - fixedMinutes) };
   const room = Math.max(0, budget - fixedMinutes);
-  let newTopicReserve = Math.min(perDay * TOPIC_MINUTES, room);
-  if (protectReviews && newTopicReserve > TOPIC_MINUTES) newTopicReserve -= TOPIC_MINUTES;
+  const newTopicReserve = Math.min(perDay * TOPIC_MINUTES, room);
   // Tekrarların bütçeyi tamamen doldurup başlanmış konuların soru çözümünü
   // (pratik) açlığa itmesini engelle. Pratik payı tekrar tavanından düşülür;
   // aksi hâlde yeni konu + tekrar `room`u bitirir ve hiçbir konu "Bitti" olamaz.

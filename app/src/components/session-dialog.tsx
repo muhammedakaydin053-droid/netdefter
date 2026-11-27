@@ -65,7 +65,9 @@ export function SessionDialog({
     if (ok) {
       onClose();
     } else {
-      setError("Oturum eklenemedi. Sayıları kontrol et (negatif olamaz) ve tekrar dene.");
+      setError(
+        "Oturum eklenemedi. Soru sayısı, doğru ve yanlış 0 veya daha büyük TAM SAYI olmalı; tekrar dene.",
+      );
     }
   };
 

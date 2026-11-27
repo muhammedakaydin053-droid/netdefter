@@ -175,8 +175,11 @@ export function sessionInputInvalid(session: {
   correct: number | null;
   wrong: number | null;
 }): boolean {
-  const bad = (v: number | null | undefined) =>
-    v != null && (typeof v !== "number" || !Number.isFinite(v) || v < 0);
+  // Soru sayıları TAM SAYI olmalıdır: ondalık değer kümülatife sızarsa konu
+  // "geçersiz veri" sayılır ve ustalık kapısı sessizce kapanır (O-1).
+  // Okuma tarafındaki `isNonNegInt` ile aynı ölçüt kullanılır ki yazma ve
+  // okuma ayrışmasın.
+  const bad = (v: number | null | undefined) => v != null && !isNonNegInt(v);
   return bad(session.questions) || bad(session.correct) || bad(session.wrong);
 }
 

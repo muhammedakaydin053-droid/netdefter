@@ -195,10 +195,10 @@ describe("bağlı oturum — düzenleme ve delta", () => {
 
   it("tarih değişikliği lastStudy'yi yalnız ileri taşır", () => {
     const id = reset();
-    st().addSession({ id: "s1", topicId: id, kind: "Soru çözümü", questions: 10, correct: 8, wrong: 2, date: "2026-11-20" });
-    assert.equal(topicOf(id).lastStudy, "2026-11-20");
+    st().addSession({ id: "s1", topicId: id, kind: "Soru çözümü", questions: 10, correct: 8, wrong: 2, date: "2026-11-25" });
+    assert.equal(topicOf(id).lastStudy, "2026-11-25");
     st().updateSession("s1", { date: "2026-11-10" }); // geriye
-    assert.equal(topicOf(id).lastStudy, "2026-11-20", "lastStudy geriye alınmaz");
+    assert.equal(topicOf(id).lastStudy, "2026-11-25", "lastStudy geriye alınmaz");
     st().updateSession("s1", { date: "2026-11-25" }); // ileri
     assert.equal(topicOf(id).lastStudy, "2026-11-25");
   });
@@ -840,5 +840,48 @@ describe("yedek uyumluluğu", () => {
     assert.equal(parsed.ok, true);
     assert.equal(parsed.data.daily[0].topicId, undefined);
     assert.equal(parsed.data.daily[0].origin, undefined);
+  });
+});
+
+describe("tam sayı zorunluluğu — O-1", () => {
+  it("ondalık soru/doğru/yanlış reddedilir; store birebir korunur", () => {
+    const id = reset();
+    const before = snap();
+    assert.equal(st().addSession({ id: "d1", topicId: id, kind: "Soru çözümü", questions: 3.5, correct: 1, wrong: 0 }), false);
+    assert.equal(st().addSession({ id: "d2", topicId: id, kind: "Soru çözümü", questions: 10, correct: 2.5, wrong: 0 }), false);
+    assert.equal(st().addSession({ id: "d3", topicId: id, kind: "Soru çözümü", questions: 10, correct: 5, wrong: 0.5 }), false);
+    assert.equal(snap(), before);
+  });
+
+  it("NaN ve Infinity reddedilir", () => {
+    const id = reset();
+    const before = snap();
+    assert.equal(st().addSession({ id: "nan", topicId: id, kind: "Soru çözümü", questions: Number.NaN, correct: 1, wrong: 0 }), false);
+    assert.equal(st().addSession({ id: "inf", topicId: id, kind: "Soru çözümü", questions: Number.POSITIVE_INFINITY, correct: 1, wrong: 0 }), false);
+    assert.equal(snap(), before);
+  });
+
+  it("geçerli sınır değerleri kabul edilir (0 ve büyük tam sayı)", () => {
+    const id = reset();
+    assert.equal(st().addSession({ id: "z1", topicId: id, kind: "Soru çözümü", questions: 0, correct: 0, wrong: 0 }), true);
+    assert.equal(st().addSession({ id: "z2", topicId: id, kind: "Soru çözümü", questions: 40, correct: 40, wrong: 0 }), true);
+  });
+
+  it("updateSession ondalık reddedilir; önceki geçerli değer korunur", () => {
+    const id = reset();
+    st().addSession({ id: "s1", topicId: id, kind: "Soru çözümü", questions: 10, correct: 8, wrong: 2 });
+    const before = snap();
+    assert.equal(st().updateSession("s1", { questions: 10.5 }), false);
+    assert.equal(st().updateSession("s1", { correct: 7.5 }), false);
+    assert.equal(snap(), before);
+    assert.equal(topicOf(id).total, 10);
+    assert.equal(daily()[0].questions, 10);
+  });
+
+  it("ondalık oturum konu kümülatifine sızmaz (mastery verisi temiz)", () => {
+    const id = reset();
+    st().addSession({ id: "x1", topicId: id, kind: "Soru çözümü", questions: 4.5, correct: 4, wrong: 0 });
+    assert.equal(topicOf(id).total, null);
+    assert.equal(daily().length, 0);
   });
 });

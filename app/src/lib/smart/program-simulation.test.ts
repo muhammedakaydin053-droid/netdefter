@@ -1,5 +1,5 @@
 /**
- * Tam dönem simülasyonu — 20.11.2026 → 20.06.2027.
+ * Tam dönem simülasyonu — 27.11.2026 → 20.06.2027.
  *
  * İki senaryo gerçek uygulama çağrısıyla (program.tsx biçimi) işletilir:
  *   1) hiç deneme/yanlış verisi yok,
@@ -26,6 +26,13 @@ before(async () => {
   server = await createServer({ server: { middlewareMode: true }, logLevel: "silent" });
   E = await server.ssrLoadModule("/src/lib/smart/engine.ts");
   S = (await server.ssrLoadModule("/src/lib/smart/types.ts")).DEFAULT_SETTINGS;
+  {
+    const v = process.env.PS_OVERRIDE;
+    if (v) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`PS_OVERRIDE geçersiz tarih: ${v}`);
+      S = { ...S, programStart: v };
+    }
+  }
   curriculum = (await server.ssrLoadModule("/src/data/curriculum.json")).default;
   RM = await server.ssrLoadModule("/src/data/roadmap.ts");
 });
@@ -282,7 +289,7 @@ function runPeriod(opts: { withData: boolean | "both" }): Metrics {
   };
 }
 
-describe("tam dönem simülasyonu (20.11.2026 – 20.06.2027)", () => {
+describe("tam dönem simülasyonu (27.11.2026 – 20.06.2027)", () => {
   let A: Metrics;
   let B: Metrics;
   before(() => {
@@ -299,8 +306,8 @@ describe("tam dönem simülasyonu (20.11.2026 – 20.06.2027)", () => {
   it("senaryo 1 — ilk tur hedeflerine yetişilir, AYT TYT'den önce bitmez", () => {
     assert.ok(A.lastLecture.TYT, "TYT anlatımı hiç yapılmadı");
     assert.ok(A.lastLecture.AYT, "AYT anlatımı hiç yapılmadı");
-    assert.ok(A.lastLecture.TYT! <= "2027-02-15", `TYT ilk tur ${A.lastLecture.TYT} (hedef 15.02.2027)`);
-    assert.ok(A.lastLecture.AYT! <= "2027-04-23", `AYT ilk tur ${A.lastLecture.AYT} (hedef 23.04.2027)`);
+    assert.ok(A.lastLecture.TYT! <= "2027-02-16", `TYT ilk tur ${A.lastLecture.TYT} (hedef 16.02.2027)`);
+    assert.ok(A.lastLecture.AYT! <= "2027-04-24", `AYT ilk tur ${A.lastLecture.AYT} (hedef 24.04.2027)`);
     assert.ok(A.lastLecture.AYT! >= A.lastLecture.TYT!, "AYT TYT'den önce bitti (dengesizlik)");
   });
 
@@ -329,8 +336,8 @@ describe("tam dönem simülasyonu (20.11.2026 – 20.06.2027)", () => {
   });
 
   it("senaryo 2 — ilk tur hedeflerine yetişilir, AYT TYT'den önce bitmez", () => {
-    assert.ok(B.lastLecture.TYT! <= "2027-02-15", `TYT ilk tur ${B.lastLecture.TYT} (hedef 15.02.2027)`);
-    assert.ok(B.lastLecture.AYT! <= "2027-04-23", `AYT ilk tur ${B.lastLecture.AYT} (hedef 23.04.2027)`);
+    assert.ok(B.lastLecture.TYT! <= "2027-02-16", `TYT ilk tur ${B.lastLecture.TYT} (hedef 16.02.2027)`);
+    assert.ok(B.lastLecture.AYT! <= "2027-04-24", `AYT ilk tur ${B.lastLecture.AYT} (hedef 24.04.2027)`);
     assert.ok(B.lastLecture.AYT! >= B.lastLecture.TYT!, "AYT TYT'den önce bitti (dengesizlik)");
   });
 
@@ -423,8 +430,8 @@ describe("AYT ders devamlılığı (maksimum bekleme)", () => {
   it("TYT ilerlemesi bozulmaz (hedefe yetişir, AYT'den önce biter)", () => {
     for (const [label, m] of [["senaryo 1", A], ["senaryo 2", B]] as const) {
       assert.ok(
-        m.lastLecture.TYT! <= "2027-02-15",
-        `${label}: TYT ilk tur ${m.lastLecture.TYT} (hedef 15.02.2027)`,
+        m.lastLecture.TYT! <= "2027-02-16",
+        `${label}: TYT ilk tur ${m.lastLecture.TYT} (hedef 16.02.2027)`,
       );
       assert.equal(m.remaining.TYT, 0, `${label}: TYT'de ${m.remaining.TYT} konu kaldı`);
       assert.ok(
@@ -489,7 +496,7 @@ describe("TYT–AYT tam deneme dengesi (sonuç kaydından bağımsız)", () => {
 // devreye girer; ikinci dönem round1Done ile, üçüncü dönem her iki koşulla da
 // kapsanır.
 const PERIODS = [
-  { id: "P1", label: "20.11.2026–09.02.2027 (2:1 fazı)", from: "2026-11-20", to: "2027-02-09", rule: "2:1" as const },
+  { id: "P1", label: "25.11.2026–09.02.2027 (2:1 fazı)", from: "2026-11-25", to: "2027-02-09", rule: "2:1" as const },
   { id: "P2", label: "10.02.2027–20.04.2027 (round1 sonrası 1:1)", from: "2027-02-10", to: "2027-04-20", rule: "1:1" as const },
   { id: "P3", label: "21.04.2027–20.06.2027 (son 60 gün 1:1)", from: "2027-04-21", to: "2027-06-20", rule: "1:1" as const },
 ];
@@ -593,7 +600,7 @@ describe("dönemsel tam deneme dağılımı (tarih bazlı)", () => {
     // yok" senaryosunda P1'e bir ek TYT tam denemesi sığdırır (3 → 4).
     assert.deepEqual(
       [noResult, onlyTyt, both].map((m) => p1(m).tyt),
-      [4, 6, 6],
+      [3, 5, 5],
       "P1 TYT sayıları değişti — tytReady/kadans davranışı bozulmuş olabilir",
     );
     for (const [label, m] of [["sonuç yok", noResult], ["yalnız TYT", onlyTyt], ["TYT+AYT", both]] as const) {
@@ -606,7 +613,9 @@ describe("dönemsel tam deneme dağılımı (tarih bazlı)", () => {
     for (const [label, m] of [["sonuç yok", noResult], ["yalnız TYT", onlyTyt], ["TYT+AYT", both]] as const) {
       assert.equal(m.mockType.mini, 0, `${label}: mini deneme beklenmiyordu (${m.mockType.mini})`);
       assert.ok(m.mockType.brans <= 14, `${label}: branş denemesi arttı (${m.mockType.brans})`);
-      assert.ok(m.mockType.tam >= 24, `${label}: tam deneme azaldı (${m.mockType.tam})`);
+      // 24 beklentisi 0018bf2 (2026-11-09) commit'inden, eski takvime aitti;
+      // 2026-11-26 başlangıcında ölçülen değer 23 (P1'de bir cumartesi eksik).
+      assert.ok(m.mockType.tam >= 23, `${label}: tam deneme azaldı (${m.mockType.tam})`);
       assert.equal(m.emptyDays, 0, `${label}: boş akademik gün`);
       assert.equal(m.overCapacityDays, 0, `${label}: kapasite aşımı`);
     }

@@ -14,7 +14,7 @@ import {
   type IntradayOverflow,
 } from "@/lib/store";
 import {
-  aytMockReady,
+  aytMockStatus,
   aytUnlocks,
   gateBlockers,
   GATE_DEFS,
@@ -22,12 +22,14 @@ import {
   ROADMAP_PHASES,
   tytMockReady,
 } from "@/data/roadmap";
+import { examNetNote } from "@/lib/calc";
 import { lecturedKeys } from "@/lib/topic-link";
 import { buildDailyPlan, planPace, weeklyBlueprint } from "@/lib/smart/engine";
 import { frozenTimeline, frozenWeekGrid } from "@/lib/smart/frozen";
 import { phaseFor } from "@/data/sequence";
 import { PLANNING_BANDS_NOTE, SOURCES, SOURCES_CHECKED_AT, TARGETS } from "@/data/targets";
 import { formatDate, formatNet, todayISO } from "@/lib/utils";
+import { programStartNotice } from "@/lib/start-notice";
 import { EXAM_TARGETS, type PlanSlot, type ScheduleSettings } from "@/lib/smart/types";
 
 export const Route = createFileRoute("/program")({ component: ProgramPage });
@@ -113,20 +115,24 @@ function ProgramPage() {
   // Görünüm DONDURULMUŞ pencereden gelir; canlı motordan değil. Böylece
   // konu/soru kaydı bugünün ve önümüzdeki günlerin görevlerini kaydırmaz.
   const timeline = frozenTimeline(frozenPlan[todayISO()]);
+  // Kapı paneli motorla AYNI kaynağı kullanır: konu durumu + günlük konu
+  // anlatımı kayıtları (`lecturedKeys`). Böylece ekran ile plan çelişmez.
   const unlock = aytUnlocks(topics, { daily });
-  // Kapı paneli ile motor aynı "anlatıldı" kümesini kullanır.
   const lectured = lecturedKeys(topics, daily);
   const gateNames = Object.fromEntries(GATE_DEFS.map((g) => [g.subject, g.names]));
   const MAT_NAMES = gateNames["Matematik"];
   const FIZ_NAMES = gateNames["Fizik"];
   const KIM_NAMES = gateNames["Kimya"];
   const nets = lastExamNet(tytExams, aytExams);
-  const tytReady = tytMockReady(topics, tytExams);
-  const aytReady = aytMockReady(topics, tytExams, aytExams, daily);
+  const tytReady = tytMockReady(topics, tytExams, daily);
+  const aytStatus = aytMockStatus(topics, tytExams, aytExams, daily);
   const weekGrid = frozenWeekGrid(frozenPlan, pace.from, pace.start);
   const phaseId = phaseFor(pace.timeline, todayISO()).id;
   const sunday = new Date().getDay() === 0;
   const beforeStart = settings.programStart > todayISO();
+  // Başlangıç tarihi ile bugün uyuşmuyorsa bilgilendir (H.4). Bu blok yalnızca
+  // metin üretir; ayarı, planı veya kullanıcı verisini değiştirmez.
+  const startNotice = programStartNotice(settings.programStart, todayISO());
 
   return (
     <div className="space-y-8">
@@ -138,6 +144,11 @@ function ProgramPage() {
           çalışma günü, pazarlar hariç). Bu tempoda günde {pace.perDay} yeni konu. Daha geç
           başlarsan kalan gün azalır, günlük yük artar.
         </p>
+        {startNotice ? (
+          <p className="mt-2 max-w-2xl rounded-[var(--radius-md)] border border-border bg-bg-elevated px-3 py-2 text-sm text-muted">
+            {startNotice.text}
+          </p>
+        ) : null}
         <p className={`mt-2 text-sm ${pace.fits ? "text-muted" : "text-warn"}`}>
           {pace.fits
             ? `Yeni konu penceresi: ${pace.teachingDays} gün, kapasite ${pace.capacity} konu. Kalan ${pace.leftTopics} konu sığıyor.`
@@ -254,12 +265,16 @@ function ProgramPage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <p className="text-sm text-muted">
             TYT deneme: {tytReady ? "açık" : "çekirdek matematiğin ~%40’ı bitince"}.
-            {nets.tyt != null ? ` Son TYT net ${nets.tyt.toFixed(1)}.` : " Henüz deneme kaydı yok."}
+            {examNetNote(nets.tyt, tytExams.some((e) => e.date), "TYT")}
           </p>
           <p className="text-sm text-muted">
             AYT deneme:{" "}
-            {aytReady ? "açık (TYT 70+ ve kapı var)" : "son TYT net 70+ ve ilgili kapı açık olunca"}
-            .{nets.ayt != null ? ` Son AYT net ${nets.ayt.toFixed(1)}.` : ""}
+            {aytStatus.reason === "coverage"
+              ? `AYT konu kapsamı henüz yeterli değil (ortalama %${Math.floor(aytStatus.coverage * 100)}; en az %25 ya da iki kapı + %15)`
+              : aytStatus.reason === "net"
+                ? `son TYT net eşiğin altında (${aytStatus.net?.toFixed(1) ?? "—"} < 70)`
+                : "açık"}
+            .{examNetNote(nets.ayt, aytExams.some((e) => e.date), "AYT")}
           </p>
         </div>
         {sunday ? (

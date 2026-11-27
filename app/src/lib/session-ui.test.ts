@@ -67,13 +67,13 @@ describe("sessionInputFromForm — saf eşleyici", () => {
   });
 
   it("tür, soru/doğru/yanlış, dakika ve tarih aktarılır", () => {
-    const out = SS.sessionInputFromForm("id", "T", { kind: "Tekrar", questions: 20, correct: 18, wrong: 2, minutes: 45, note: "", date: "2026-11-20" });
+    const out = SS.sessionInputFromForm("id", "T", { kind: "Tekrar", questions: 20, correct: 18, wrong: 2, minutes: 45, note: "", date: "2026-11-25" });
     assert.equal(out.kind, "Tekrar");
     assert.equal(out.questions, 20);
     assert.equal(out.correct, 18);
     assert.equal(out.wrong, 2);
     assert.equal(out.minutes, 45);
-    assert.equal(out.date, "2026-11-20");
+    assert.equal(out.date, "2026-11-25");
   });
 });
 

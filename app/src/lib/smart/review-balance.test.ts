@@ -193,7 +193,7 @@ describe("günlük tavan denge sıralamasıyla", () => {
   it("20 zayıf/gecikmiş konuda plan 8'i aşmaz, pazar 5'i aşmaz", () => {
     const subjects = ["Matematik", "Türkçe", "Fizik", "Kimya", "Biyoloji"];
     const topics = Array.from({ length: 20 }, (_, i) =>
-      topic("TYT", subjects[i % 5], `Konu ${i}`, 20, 10, "2026-12-20"),
+      topic("TYT", subjects[i % 5], `Konu ${i}`, 20, 10, "2027-01-08"),
     );
     const monday = E.buildDailyPlan(topics, [], [], [], [], S, [], "2027-01-11");
     assert.ok(monday.slots.length <= 8, `8 aşıldı: ${monday.slots.length}`);

@@ -444,7 +444,7 @@ describe("gateKeys — planlama kapısı", () => {
 describe("unresolvedLectures — UI listesi", () => {
   const lecture = (over: Partial<DailyRow>): DailyRow => ({
     id: "d1",
-    date: "2026-11-20",
+    date: "2026-11-25",
     subject: "Matematik",
     topic: "Fonksiyonlar",
     kind: "Konu anlatımı",
@@ -483,5 +483,129 @@ describe("unresolvedLectures — UI listesi", () => {
     assert.equal(out.length, 1);
     assert.equal(out[0].gate.held, false);
     assert.equal(out[0].gate.reason, "unknown");
+  });
+});
+
+describe("sınav/müfredat tutarlılığı — yanlış sınavlı kimlik reddi (10.56-B)", () => {
+  const AYT_ONLY = { subject: "Matematik", topic: "Karmaşık Sayılar" };
+  const TYT_ONLY = { subject: "Türkçe", topic: "Sözcükte Anlam" };
+  const BOTH = { subject: "Matematik", topic: "Fonksiyonlar" };
+
+  const lecture = (over: Partial<DailyRow>): DailyRow => ({
+    id: "d",
+    date: "2026-12-05",
+    subject: "Matematik",
+    topic: "Karmaşık Sayılar",
+    kind: "Konu anlatımı",
+    minutes: 55,
+    questions: null,
+    correct: null,
+    wrong: null,
+    note: "",
+    ...over,
+  });
+
+  it("1) AYT-only konuda TYT kimliği reddedilir (hayalet anahtar yok)", () => {
+    const r = resolveTopicKeys({ ...AYT_ONLY, topicId: "TYT|Matematik|Karmaşık Sayılar|x" }, topics);
+    assert.deepEqual(r, { keys: [], source: "none", reason: "mismatch" });
+    // Görevdeki örnek: Türev yalnız AYT müfredatında
+    assert.deepEqual(
+      resolveTopicKeys({ subject: "Matematik", topic: "Türev", topicId: "TYT|Matematik|Türev|Türev tanımı" }, topics),
+      { keys: [], source: "none", reason: "mismatch" },
+    );
+  });
+
+  it("2) TYT-only konuda AYT kimliği reddedilir (ters yön)", () => {
+    assert.deepEqual(
+      resolveTopicKeys({ ...TYT_ONLY, topicId: "AYT|Türkçe|Sözcükte Anlam|x" }, topics),
+      { keys: [], source: "none", reason: "mismatch" },
+    );
+  });
+
+  it("3) geçerli TYT kimliği kabul edilir", () => {
+    const r = resolveTopicKeys({ ...TYT_ONLY, topicId: "TYT|Türkçe|Sözcükte Anlam|Deyimler ve atasözleri" }, topics);
+    assert.deepEqual(r, { keys: [K("TYT|Türkçe|Sözcükte Anlam")], source: "topicId" });
+  });
+
+  it("4) geçerli AYT kimliği kabul edilir", () => {
+    const r = resolveTopicKeys({ ...AYT_ONLY, topicId: "AYT|Matematik|Karmaşık Sayılar|Karmaşık sayı tanımı" }, topics);
+    assert.deepEqual(r, { keys: [K("AYT|Matematik|Karmaşık Sayılar")], source: "topicId" });
+  });
+
+  it("5) iki sınavda ortak çiftin davranışı değişmez (belirsizlik/karantina)", () => {
+    assert.deepEqual(resolveTopicKeys({ ...BOTH }, topics), { keys: [], source: "none", reason: "ambiguous" });
+    assert.deepEqual(resolveTopicKeys({ ...BOTH, topicId: "TYT|Matematik|Fonksiyonlar|x" }, topics).keys, [
+      K("TYT|Matematik|Fonksiyonlar"),
+    ]);
+    assert.deepEqual(resolveTopicKeys({ ...BOTH, topicId: "AYT|Matematik|Fonksiyonlar|x" }, topics).keys, [
+      K("AYT|Matematik|Fonksiyonlar"),
+    ]);
+    const g = gateKeys({ ...BOTH }, topics);
+    assert.deepEqual(g.keys, [K("TYT|Matematik|Fonksiyonlar"), K("AYT|Matematik|Fonksiyonlar")]);
+    assert.equal(g.held, true);
+    assert.equal(g.reason, "ambiguous");
+  });
+
+  it("6) müfredatta bulunmayan (arşiv) çiftte önceki davranış korunur", () => {
+    // Çift canlı müfredatta hiç yok → tutarlılık denetimi uygulanmaz.
+    assert.deepEqual(
+      resolveTopicKeys({ subject: "Kimya", topic: "Böyle Bir Konu Yok", topicId: "TYT|Kimya|Böyle Bir Konu Yok|x" }, topics).keys,
+      [K("TYT|Kimya|Böyle Bir Konu Yok")],
+    );
+    // Arşivlenmiş konu: çift canlı listeden tümüyle çıkarılmış olsa da kimlik kullanılır.
+    const withoutPair = topics.filter((t) => !(t.subject === "Matematik" && t.topic === "Karmaşık Sayılar"));
+    assert.deepEqual(
+      resolveTopicKeys({ ...AYT_ONLY, topicId: "TYT|Matematik|Karmaşık Sayılar|x" }, withoutPair).keys,
+      [K("TYT|Matematik|Karmaşık Sayılar")],
+    );
+  });
+
+  it("7) açık kimlik çelişkisi başka sınava eşlenmez (F3b); bozuk kimlik eski gibi bağlanır", () => {
+    const input = { ...AYT_ONLY, topicId: "TYT|Matematik|Karmaşık Sayılar|x", topicRefs: ["AYT|Matematik|Karmaşık Sayılar"] };
+    // Kimlik çözümü: iki kaynak çelişiyor → anahtar yok, kayıt işaretli
+    assert.deepEqual(resolveTopicKeys(input, topics), { keys: [], source: "none", reason: "mismatch" });
+    // F3b: açık kimlik çelişkisi müfredat bağlamasına DÜŞMEZ; kayıt unresolved kalır.
+    assert.deepEqual(gateKeys(input, topics), { keys: [], held: false, reason: "mismatch" });
+    assert.deepEqual(unresolvedLectures([lecture({ id: "c", ...input })], topics).map((i) => i.row.id), ["c"]);
+    // Bozuk (yapısal) kimlik + geçerli referans: legacy güvenli bağlama korunur
+    const broken = { ...AYT_ONLY, topicId: "bozuk", topicRefs: ["AYT|Matematik|Karmaşık Sayılar"] };
+    assert.deepEqual(resolveTopicKeys(broken, topics), { keys: [], source: "none", reason: "malformed" });
+    assert.deepEqual(gateKeys(broken, topics).keys, [K("AYT|Matematik|Karmaşık Sayılar")]);
+  });
+
+  it("8) açıkça seçilmiş iki sınav referansı korunur; yanlış sınavlı referans reddedilir", () => {
+    const r = resolveTopicKeys(
+      { ...BOTH, topicRefs: ["TYT|Matematik|Fonksiyonlar", "AYT|Matematik|Fonksiyonlar"] },
+      topics,
+    );
+    assert.equal(r.source, "topicRefs");
+    assert.deepEqual(r.keys, [K("TYT|Matematik|Fonksiyonlar"), K("AYT|Matematik|Fonksiyonlar")]);
+    assert.deepEqual(
+      resolveTopicKeys({ ...TYT_ONLY, topicRefs: ["AYT|Türkçe|Sözcükte Anlam"] }, topics),
+      { keys: [], source: "none", reason: "mismatch" },
+    );
+  });
+
+  it("10) yanlış sınav yazan açık referans karşı sınavın kapısını açmaz (s5)", () => {
+    // TYT'de tekil olan çift, açıkça AYT yazan referansla gelirse TYT anlatımı sayılmaz.
+    const row = lecture({ id: "s5a", subject: "Türkçe", topic: "Sözcükte Anlam", topicRefs: ["AYT|Türkçe|Sözcükte Anlam"] });
+    assert.deepEqual(gateKeys(row, topics), { keys: [], held: false, reason: "mismatch" });
+    // Ters yön: AYT'de tekil çift, TYT yazan referansla gelirse AYT anlatımı sayılmaz.
+    const row2 = lecture({ id: "s5b", subject: "Matematik", topic: "Karmaşık Sayılar", topicRefs: ["TYT|Matematik|Karmaşık Sayılar"] });
+    assert.deepEqual(gateKeys(row2, topics), { keys: [], held: false, reason: "mismatch" });
+    // Kimliksiz aynı çiftler ise güvenli bağlamayı korur (legacy uyumluluk).
+    assert.deepEqual(gateKeys({ subject: "Türkçe", topic: "Sözcükte Anlam" }, topics).keys, [K("TYT|Türkçe|Sözcükte Anlam")]);
+    assert.deepEqual(gateKeys({ subject: "Matematik", topic: "Karmaşık Sayılar" }, topics).keys, [K("AYT|Matematik|Karmaşık Sayılar")]);
+  });
+
+  it("9) unresolvedLectures hatalı kimliği hedef UYDURMADAN sunar (F3b)", () => {
+    const bad = lecture({ id: "bad", topicId: "TYT|Matematik|Karmaşık Sayılar|x" });
+    const good = lecture({ id: "ok", topicId: "AYT|Matematik|Karmaşık Sayılar|x" });
+    const out = unresolvedLectures([bad, good], topics);
+    assert.deepEqual(out.map((i) => i.row.id), ["bad"]);
+    assert.equal(out[0].gate.reason, "mismatch");
+    assert.equal(out[0].gate.held, false);
+    // Açık kimlik çelişkili: başka sınava eşlenmez, kullanıcı seçim yapmalı.
+    assert.deepEqual(out[0].gate.keys, []);
   });
 });

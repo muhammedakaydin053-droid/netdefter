@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Fragment } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import {
   CartesianGrid,
@@ -10,11 +11,25 @@ import {
   YAxis,
 } from "recharts";
 import { Button } from "@/components/ui/button";
-import { Input, NumInput } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { useAppStore } from "@/lib/store";
 import { aytNets, tytNets } from "@/lib/stats";
 import { formatNet } from "@/lib/utils";
+import { AYT_LIMITS, TYT_LIMITS, examRowIssues } from "@/lib/calc";
+import { IntNumInput } from "@/components/ui/int-input";
+import { examFieldLabel } from "@/lib/field-labels";
 import { mockPlanSummary } from "@/lib/smart/mock-plan";
+
+/** Satır uyarısının rengi: sert ihlal (geçersiz/limit) kırmızı, D+Y yumuşak. */
+function issueRowClass(issues: { kind: string }[]) {
+  return issues.some((i) => i.kind !== "sum") ? "bg-red-500/10" : "bg-amber-500/10";
+}
+
+function issueTextClass(issues: { kind: string }[]) {
+  return issues.some((i) => i.kind !== "sum")
+    ? "px-2 py-1 text-xs text-red-700 dark:text-red-400"
+    : "px-2 py-1 text-xs text-amber-700 dark:text-amber-400";
+}
 
 export const Route = createFileRoute("/denemeler")({ component: DenemelerPage });
 
@@ -66,27 +81,37 @@ function DenemelerPage() {
               </tr>
             </thead>
             <tbody>
-              {tytExams.map((e) => {
+              {tytExams.map((e, i) => {
                 const n = tytNets(e);
+                const issues = examRowIssues("TYT", e);
                 return (
-                  <tr key={e.id} className="border-t border-border">
+                  <Fragment key={e.id}>
+                  <tr className="border-t border-border">
                     <td className="px-1 py-1"><input type="date" className={cell} value={e.date} onChange={(ev) => updateTytExam(e.id, { date: ev.target.value })} /></td>
                     <td className="px-1 py-1"><Input className="h-8 w-32" value={e.name} onChange={(ev) => updateTytExam(e.id, { name: ev.target.value })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.turD} onChange={(v) => updateTytExam(e.id, { turD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.turY} onChange={(v) => updateTytExam(e.id, { turY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-turD`} label={examFieldLabel("TYT", i, e, "Türkçe doğru")} value={e.turD} limit={TYT_LIMITS.tur} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { turD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-turY`} label={examFieldLabel("TYT", i, e, "Türkçe yanlış")} value={e.turY} limit={TYT_LIMITS.tur} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { turY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.tur)}</td>
-                    <td className="px-1 py-1"><NumInput value={e.matD} onChange={(v) => updateTytExam(e.id, { matD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.matY} onChange={(v) => updateTytExam(e.id, { matY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-matD`} label={examFieldLabel("TYT", i, e, "Matematik doğru")} value={e.matD} limit={TYT_LIMITS.mat} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { matD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-matY`} label={examFieldLabel("TYT", i, e, "Matematik yanlış")} value={e.matY} limit={TYT_LIMITS.mat} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { matY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.mat)}</td>
-                    <td className="px-1 py-1"><NumInput value={e.sosD} onChange={(v) => updateTytExam(e.id, { sosD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.sosY} onChange={(v) => updateTytExam(e.id, { sosY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-sosD`} label={examFieldLabel("TYT", i, e, "Sosyal doğru")} value={e.sosD} limit={TYT_LIMITS.sos} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { sosD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-sosY`} label={examFieldLabel("TYT", i, e, "Sosyal yanlış")} value={e.sosY} limit={TYT_LIMITS.sos} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { sosY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.sos)}</td>
-                    <td className="px-1 py-1"><NumInput value={e.fenD} onChange={(v) => updateTytExam(e.id, { fenD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.fenY} onChange={(v) => updateTytExam(e.id, { fenY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-fenD`} label={examFieldLabel("TYT", i, e, "Fen doğru")} value={e.fenD} limit={TYT_LIMITS.fen} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { fenD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-fenY`} label={examFieldLabel("TYT", i, e, "Fen yanlış")} value={e.fenY} limit={TYT_LIMITS.fen} className="h-8 text-xs" onChange={(v) => updateTytExam(e.id, { fenY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.fen)}</td>
                     <td className="px-2 py-1 font-medium tabular-nums">{formatNet(n.total)}</td>
                     <td><Button variant="ghost" size="icon" className="size-8" onClick={() => removeTytExam(e.id)}><Trash2 className="size-4" /></Button></td>
                   </tr>
+                  {issues.length > 0 && (
+                    <tr className={issueRowClass(issues)}>
+                      <td colSpan={16} className={issueTextClass(issues)}>
+                        ⚠ {issues.map((i) => i.text).join(" · ")} — kayıt silinmedi, düzeltebilirsiniz.
+                      </td>
+                    </tr>
+                  )}
+                  </Fragment>
                 );
               })}
             </tbody>
@@ -109,27 +134,37 @@ function DenemelerPage() {
               </tr>
             </thead>
             <tbody>
-              {aytExams.map((e) => {
+              {aytExams.map((e, i) => {
                 const n = aytNets(e);
+                const issues = examRowIssues("AYT", e);
                 return (
-                  <tr key={e.id} className="border-t border-border">
+                  <Fragment key={e.id}>
+                  <tr className="border-t border-border">
                     <td className="px-1 py-1"><input type="date" className={cell} value={e.date} onChange={(ev) => updateAytExam(e.id, { date: ev.target.value })} /></td>
                     <td className="px-1 py-1"><Input className="h-8 w-32" value={e.name} onChange={(ev) => updateAytExam(e.id, { name: ev.target.value })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.matD} onChange={(v) => updateAytExam(e.id, { matD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.matY} onChange={(v) => updateAytExam(e.id, { matY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-matD`} label={examFieldLabel("AYT", i, e, "Matematik doğru")} value={e.matD} limit={AYT_LIMITS.mat} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { matD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-matY`} label={examFieldLabel("AYT", i, e, "Matematik yanlış")} value={e.matY} limit={AYT_LIMITS.mat} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { matY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.mat)}</td>
-                    <td className="px-1 py-1"><NumInput value={e.fizD} onChange={(v) => updateAytExam(e.id, { fizD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.fizY} onChange={(v) => updateAytExam(e.id, { fizY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-fizD`} label={examFieldLabel("AYT", i, e, "Fizik doğru")} value={e.fizD} limit={AYT_LIMITS.fiz} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { fizD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-fizY`} label={examFieldLabel("AYT", i, e, "Fizik yanlış")} value={e.fizY} limit={AYT_LIMITS.fiz} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { fizY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.fiz)}</td>
-                    <td className="px-1 py-1"><NumInput value={e.kimD} onChange={(v) => updateAytExam(e.id, { kimD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.kimY} onChange={(v) => updateAytExam(e.id, { kimY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-kimD`} label={examFieldLabel("AYT", i, e, "Kimya doğru")} value={e.kimD} limit={AYT_LIMITS.kim} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { kimD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-kimY`} label={examFieldLabel("AYT", i, e, "Kimya yanlış")} value={e.kimY} limit={AYT_LIMITS.kim} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { kimY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.kim)}</td>
-                    <td className="px-1 py-1"><NumInput value={e.bioD} onChange={(v) => updateAytExam(e.id, { bioD: v })} /></td>
-                    <td className="px-1 py-1"><NumInput value={e.bioY} onChange={(v) => updateAytExam(e.id, { bioY: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-bioD`} label={examFieldLabel("AYT", i, e, "Biyoloji doğru")} value={e.bioD} limit={AYT_LIMITS.bio} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { bioD: v })} /></td>
+                    <td className="px-1 py-1"><IntNumInput key={`${e.id}-bioY`} label={examFieldLabel("AYT", i, e, "Biyoloji yanlış")} value={e.bioY} limit={AYT_LIMITS.bio} className="h-8 text-xs" onChange={(v) => updateAytExam(e.id, { bioY: v })} /></td>
                     <td className="px-2 py-1 tabular-nums">{formatNet(n.bio)}</td>
                     <td className="px-2 py-1 font-medium tabular-nums">{formatNet(n.total)}</td>
                     <td><Button variant="ghost" size="icon" className="size-8" onClick={() => removeAytExam(e.id)}><Trash2 className="size-4" /></Button></td>
                   </tr>
+                  {issues.length > 0 && (
+                    <tr className={issueRowClass(issues)}>
+                      <td colSpan={16} className={issueTextClass(issues)}>
+                        ⚠ {issues.map((i) => i.text).join(" · ")} — kayıt silinmedi, düzeltebilirsiniz.
+                      </td>
+                    </tr>
+                  )}
+                  </Fragment>
                 );
               })}
             </tbody>

@@ -10,7 +10,7 @@
  * `weighted: false` ile bildirilir.
  */
 
-import { countsIssue, sanitizeCounts } from "../calc.ts";
+import { countsIssue, topicCounts } from "../calc.ts";
 
 export type LearningStage =
   | "gorulmedi"
@@ -39,13 +39,17 @@ export function learningStage(row: {
   // doğru+yanlış toplamı aşan) "öğrenildi" sayılmaz; kırpılmış değer
   // üzerinden eşik geçilmiş gibi görünemez. `wrong` verilmezse eski
   // davranış korunur.
-  const invalid = countsIssue(row.total, row.correct, row.wrong ?? null) != null;
-  const { total, correct } = sanitizeCounts(row.total, row.correct, row.wrong ?? null);
-  const t = total ?? 0;
-  const c = correct ?? 0;
+  const counts = topicCounts({ total: row.total, correct: row.correct, wrong: row.wrong ?? null });
+  const t = counts.total ?? 0;
   if (row.status === "Bitti") {
     // "Bitti" tek başına öğrenildi demek değil: temel soru çözümü şart.
-    if (!invalid && t >= MIN_QUESTIONS_FOR_MASTERED && t > 0 && c / t >= MASTERY_RATIO) {
+    // Doğru sayısı bilinmiyorsa başarı da bilinmez → öğrenildi sayılmaz.
+    if (
+      !counts.invalid &&
+      counts.known &&
+      t >= MIN_QUESTIONS_FOR_MASTERED &&
+      (counts.success ?? 0) >= MASTERY_RATIO
+    ) {
       return "ogrenildi";
     }
     return t > 0 ? "temel-soru" : "anlatim";
@@ -100,19 +104,21 @@ export function explainStage(row: {
   correct: number | null;
   wrong?: number | null;
 }): StageExplanation {
+  const counts = topicCounts({ total: row.total, correct: row.correct, wrong: row.wrong ?? null });
   const issue = countsIssue(row.total, row.correct, row.wrong ?? null);
-  const invalid = issue != null;
+  const invalid = counts.invalid;
   // Açıklama kırpılmış (güvenli) değerler üzerinden yazılır; böylece "41/40"
   // gibi imkânsız bir ifade ekrana çıkmaz.
-  const { total: st, correct: sc } = sanitizeCounts(row.total, row.correct, row.wrong ?? null);
-  const total = st ?? 0;
-  const correct = sc ?? 0;
-  const ratio = total > 0 ? correct / total : 0;
+  const total = counts.total ?? 0;
+  const correct = counts.correct ?? 0;
+  // Doğru sayısı bilinmiyorsa başarı bilinmez: %0 diye raporlanmaz.
+  const known = counts.known;
+  const ratio = known ? (counts.success ?? 0) : 0;
   const completed = row.status === "Bitti";
   const enoughQuestions = total >= MIN_QUESTIONS_FOR_MASTERED;
-  const enoughSuccess = total > 0 && ratio >= MASTERY_RATIO;
+  const enoughSuccess = known && ratio >= MASTERY_RATIO;
   // Geçersiz veri asla "öğrenildi" sayılmaz; `learningStage` ile tutarlı kalır.
-  const mastered = !invalid && completed && enoughQuestions && enoughSuccess;
+  const mastered = !invalid && known && completed && enoughQuestions && enoughSuccess;
 
   const pct = Math.round(ratio * 100);
   const targetPct = Math.round(MASTERY_RATIO * 100);
@@ -122,6 +128,7 @@ export function explainStage(row: {
   // Bu yüzden "tamamlanmadı" yerine tekrara özgü gerekçe yazılır.
   if (invalid) missing.push(`geçersiz soru verisi: ${issue}`);
   else if (needsReview) missing.push("tekrar gerekli olarak işaretlendi");
+  else if (!known && total > 0) missing.push("doğru sayısı girilmedi (başarı bilinmiyor)");
   else if (!completed) missing.push("konu tamamlandı olarak işaretlenmedi");
   if (!enoughQuestions) missing.push(`yeterli soru verisi yok (${total}/${MIN_QUESTIONS_FOR_MASTERED})`);
   if (!enoughSuccess) missing.push(`başarı oranı düşük (%${pct} < %${targetPct})`);
@@ -140,6 +147,8 @@ export function explainStage(row: {
     summary = `Öğrenildi için iki koşul da eksik: soru ${total}/${MIN_QUESTIONS_FOR_MASTERED}, başarı %${pct}.`;
   } else if (row.status === "Tekrar Gerekli") {
     summary = "Tekrar gerekiyor; öğrenildi sayılmaz.";
+  } else if (!known && total > 0) {
+    summary = `Doğru sayısı girilmedi; başarı oranı bilinmiyor (${total} soru).`;
   } else if (row.status === "Çalışıyorum") {
     summary = total > 0 ? "Çalışılıyor, temel soru çözümü var." : "Çalışılıyor, henüz soru verisi yok.";
   } else {

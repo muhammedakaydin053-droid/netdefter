@@ -212,7 +212,7 @@ describe("frozen — veri güvenliği ve migration", () => {
   });
 
   it("dondurma, kullanıcı konu verisini DEĞİŞTİRMEZ", () => {
-    const topics = applyToTopic(seed(), isTyt("Tarih"), { status: "Bitti", total: 50, correct: 40, wrong: 10, lastStudy: "2026-11-20" });
+    const topics = applyToTopic(seed(), isTyt("Tarih"), { status: "Bitti", total: 50, correct: 40, wrong: 10, lastStudy: "2026-11-25" });
     const before = JSON.stringify(topics);
     F.ensureFrozen(inputs({ topics }), {}, S.programStart);
     assert.equal(JSON.stringify(topics), before, "dondurma konu verisini mutasyona uğrattı");
@@ -342,7 +342,7 @@ describe("frozen — reviewReserve yalnız frozen üretiminde etkin (Faz 6.12)",
     const topics: any[] = [];
     for (let i = 0; i < 20; i++) topics.push(mk(i));
     for (let i = 100; i < 105; i++)
-      topics.push(mk(i, { total: 100, correct: 80, wrong: 20, lastStudy: "2026-11-20", reviewDate: "2026-11-20" }));
+      topics.push(mk(i, { total: 100, correct: 80, wrong: 20, lastStudy: "2026-11-25", reviewDate: "2026-11-25" }));
     return topics;
   };
   const EVEN = "2026-12-02"; // programStart + 12 (çift)

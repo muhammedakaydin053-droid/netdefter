@@ -416,7 +416,7 @@ describe("yeni kalıcı alanlar — yedek round-trip", () => {
   it("(30) resetAll işaretleri temizler, restoreBackup geri getirir", () => {
     S.useAppStore.setState({ topics: S.seedTopics(), archivedTopics: [], backup: null });
     S.useAppStore.getState().importData(dataWithMarks());
-    S.useAppStore.getState().markWrongsAnalyzed(["w9"], "2026-11-20");
+    S.useAppStore.getState().markWrongsAnalyzed(["w9"], "2026-11-25");
     S.useAppStore.getState().markBranchMock("Biyoloji", "2026-11-21");
 
     S.useAppStore.getState().resetAll(); // yedek alınır, işaretler temizlenir
@@ -425,7 +425,7 @@ describe("yeni kalıcı alanlar — yedek round-trip", () => {
 
     S.useAppStore.getState().restoreBackup();
     const s = S.useAppStore.getState();
-    assert.deepEqual(s.analyzedWrongs, { w1: "2026-11-09", w2: "2026-11-10", w9: "2026-11-20" }, "geri yükleme işaretleri kaybetti");
+    assert.deepEqual(s.analyzedWrongs, { w1: "2026-11-09", w2: "2026-11-10", w9: "2026-11-25" }, "geri yükleme işaretleri kaybetti");
     assert.equal(s.branchMockHistory["TYT|Fizik"], "2026-11-07");
     assert.equal(s.branchMockHistory["TYT|Biyoloji"], "2026-11-21");
   });
@@ -456,5 +456,65 @@ describe("yeni kalıcı alanlar — yedek round-trip", () => {
     S.useAppStore.getState().importData(dataWithMarks());
     assert.equal(Object.keys(S.useAppStore.getState().analyzedWrongs).length, 2, "işaretler çoğaldı");
     assert.equal(Object.keys(S.useAppStore.getState().branchMockHistory).length, 2, "işaretler çoğaldı");
+  });
+});
+
+describe("incompleteExams — TYT/AYT ayrımı (D-5)", () => {
+  const fullTyt = (o: any = {}) => ({
+    id: "t1", date: "2027-03-01",
+    turD: 40, turY: 0, matD: 40, matY: 0, sosD: 20, sosY: 0, fenD: 20, fenY: 0,
+    ...o,
+  });
+  const fullAyt = (o: any = {}) => ({
+    id: "a1", date: "2027-03-02",
+    matD: 40, matY: 0, fizD: 14, fizY: 0, kimD: 13, kimY: 0, bioD: 13, bioY: 0,
+    ...o,
+  });
+
+  it("hiç kayıt yoksa boş liste", () => {
+    assert.deepEqual(B.incompleteExams({ tytExams: [], aytExams: [] }), []);
+  });
+
+  it("tam ve geçerli kayıtlar listeye girmez", () => {
+    assert.deepEqual(B.incompleteExams({ tytExams: [fullTyt()], aytExams: [fullAyt()] }), []);
+  });
+
+  it("kısmi TYT kaydı id ve tarihiyle listelenir", () => {
+    const list = B.incompleteExams({ tytExams: [fullTyt({ id: "t2", date: "2027-04-01", fenY: null })], aytExams: [] });
+    assert.deepEqual(list, [{ exam: "TYT", id: "t2", date: "2027-04-01" }]);
+  });
+
+  it("AYT kendi limitleriyle doğrulanır (fiz 15 geçersiz, 14 geçerli)", () => {
+    const bad = B.incompleteExams({ tytExams: [], aytExams: [fullAyt({ fizD: 15 })] });
+    assert.equal(bad.length, 1);
+    assert.equal(bad[0].exam, "AYT");
+    const ok = B.incompleteExams({ tytExams: [], aytExams: [fullAyt({ fizD: 14 })] });
+    assert.equal(ok.length, 0);
+  });
+
+  it("ondalık ve limit aşımı geçersiz sayılır; karışık liste sırası korunur", () => {
+    const list = B.incompleteExams({
+      tytExams: [fullTyt({ id: "t3", matD: 3.5 }), fullTyt({ id: "t4" })],
+      aytExams: [fullAyt({ id: "a2", matD: 50 })],
+    });
+    assert.deepEqual(list.map((e: any) => `${e.exam}:${e.id}`), ["TYT:t3", "AYT:a2"]);
+  });
+
+  it("void/null alanlar güvenli (eski yedekler)", () => {
+    assert.deepEqual(B.incompleteExams({ tytExams: null, aytExams: undefined }), []);
+  });
+
+  it("describeIncompleteExams tarih ve id içerir, max ile kısaltır", () => {
+    const list = [
+      { exam: "TYT", id: "t1", date: "2027-03-01" },
+      { exam: "AYT", id: "a1", date: "2027-03-02" },
+      { exam: "TYT", id: "t2", date: "" },
+      { exam: "TYT", id: "t3", date: "2027-03-04" },
+    ];
+    const one = B.describeIncompleteExams(list, 2);
+    assert.match(one, /TYT 2027-03-01 #t1/);
+    assert.match(one, /AYT 2027-03-02 #a1/);
+    assert.ok(!one.includes("t3"));
+    assert.match(B.describeIncompleteExams(list, 4), /\(tarihsiz\)/);
   });
 });

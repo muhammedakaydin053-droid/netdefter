@@ -144,7 +144,14 @@ describe("planPace kapasite", () => {
       pace.teachingDays < pace.studyDays,
       `öğretim günü (${pace.teachingDays}) takvim gününden (${pace.studyDays}) az olmalı`,
     );
-    assert.ok(pace.teachingDays >= 117, `öğretim günü çok az: ${pace.teachingDays}`);
+    // 63 günlük fark mevcut `planPace` hesabında çıkarılan öğretim dışı
+    // günlerden (pazar + deneme günleri) gelir; sabit olduğu ölçüldü
+    // (25.11: 178−115, 26.11: 177−114). Mutlak eşik yerine göreli eşik,
+    // program başlangıcı kaydığında kırılmaz.
+    assert.ok(
+      pace.teachingDays >= pace.studyDays - 63,
+      `öğretim günü çok az: ${pace.teachingDays}/${pace.studyDays}`,
+    );
   });
 
   it("günde en az 1 yeni konu planlar", () => {
@@ -204,6 +211,83 @@ describe("program gerçekten ilerliyor", () => {
     const { taught } = runProgram();
     const last = [...taught.values()].sort().at(-1)!;
     assert.ok(last < S.examDate, `son konu sınavdan sonra: ${last}`);
+  });
+});
+
+describe("sınav günü koruması (Faz 10.57-H.1)", () => {
+  let EXAM: any;
+  before(async () => {
+    EXAM = (await server.ssrLoadModule("/src/lib/smart/types.ts")).EXAM_TARGETS;
+  });
+
+  const ACADEMIC_KINDS = new Set(["Konu anlatımı", "Soru çözümü", "Tekrar", "Yanlış analizi"]);
+  const plan = (examDate: string, date: string) =>
+    E.buildDailyPlan(seed(), [], [], [], [], { ...S, examDate }, [], date);
+  /** Akademik çalışma sayılan slotlar (yaşam blokları hariç). */
+  const academic = (p: any) => (p.slots ?? []).filter((s: any) => !s.life && ACADEMIC_KINDS.has(s.kind));
+  /** H.1 ÖNCESİ mantık: sınav gününü yalnız `settings.examDate` üzerinden tanırdı. */
+  const legacyIsExamDay = (today: string, examDate: string) =>
+    today === examDate || (examDate === TARGETS.tytExam && today === TARGETS.aytExam);
+
+  const assertAcademicFree = (p: any, label: string) => {
+    assert.deepEqual(academic(p), [], `${label}: akademik görev üretildi`);
+    assert.equal((p.slots ?? []).length, 0, `${label}: slot üretildi`);
+    assert.deepEqual(p.analyzedWrongIds ?? [], [], `${label}: yanlış analizi üretildi`);
+    assert.equal(p.branchMockSubject ?? null, null, `${label}: branş denemesi üretildi`);
+    // Akademik olmayan alanlar KORUNMALI: yaşam blokları silinmez.
+    assert.ok((p.life ?? []).length > 0, `${label}: yaşam blokları kayboldu`);
+    for (const b of p.life ?? []) {
+      assert.equal(b.life, true, `${label}: yaşam bloğu işareti kayboldu`);
+      assert.equal(b.targetQ, 0, `${label}: yaşam bloğunda soru hedefi var`);
+    }
+  };
+
+  it("1) varsayılan examDate: TYT günü (19.06) akademik görev üretmez", () => {
+    assertAcademicFree(plan(S.examDate, EXAM.tyt), "19.06 varsayılan");
+  });
+
+  it("2) varsayılan examDate: AYT günü (20.06) akademik görev üretmez", () => {
+    assertAcademicFree(plan(S.examDate, EXAM.ayt), "20.06 varsayılan");
+  });
+
+  it("3) examDate = 20.06 iken 19.06 akademik görev üretmez", () => {
+    // Kontrol: eski mantık bu günü sınav saymıyordu (yani eskiden ders yazılıyordu).
+    assert.equal(legacyIsExamDay(EXAM.tyt, EXAM.ayt), false);
+    assertAcademicFree(plan(EXAM.ayt, EXAM.tyt), "19.06 examDate=20.06");
+  });
+
+  it("4) examDate = 20.06 iken 20.06 akademik görev üretmez", () => {
+    assert.equal(legacyIsExamDay(EXAM.ayt, EXAM.ayt), true);
+    assertAcademicFree(plan(EXAM.ayt, EXAM.ayt), "20.06 examDate=20.06");
+  });
+
+  it("5) examDate = 2027-07-01 iken iki sınav günü de akademik görev üretmez", () => {
+    const shifted = "2027-07-01";
+    assert.equal(legacyIsExamDay(EXAM.tyt, shifted), false);
+    assert.equal(legacyIsExamDay(EXAM.ayt, shifted), false);
+    assertAcademicFree(plan(shifted, EXAM.tyt), "19.06 examDate=07-01");
+    assertAcademicFree(plan(shifted, EXAM.ayt), "20.06 examDate=07-01");
+  });
+
+  it("6) TYT'den bir gün önce (18.06) normal planlama korunur", () => {
+    const p = plan(S.examDate, "2027-06-18");
+    assert.ok(academic(p).length > 0, "18.06: akademik görev yok (boşluk nedeni sınav kuralı değil)");
+  });
+
+  it("7) AYT'den bir gün sonra (21.06) normal planlama korunur", () => {
+    const p = plan(S.examDate, "2027-06-21");
+    assert.ok(academic(p).length > 0, "21.06: akademik görev yok");
+  });
+
+  it("8) sınav günleri sabit hedeflerden gelir, examDate'ten bağımsızdır", () => {
+    assert.equal(EXAM.tyt, "2027-06-19");
+    assert.equal(EXAM.ayt, "2027-06-20");
+    // Aynı gün farklı examDate değerlerinde aynı (akademik-boş) sonucu verir.
+    for (const d of ["2027-06-19", "2027-06-20"]) {
+      for (const ed of [S.examDate, "2027-06-20", "2027-07-01"]) {
+        assert.equal(academic(plan(ed, d)).length, 0, `${d} / examDate=${ed}`);
+      }
+    }
   });
 });
 
@@ -926,8 +1010,13 @@ function simulateOne(accAt: (i: number) => number, days: number, maxGrade = 12) 
         t.exam === "TYT" && t.subject === "Matematik" && t.topic === nextTopic && t.status !== "Başlamadım",
     );
     if (mine.length === 0 && !already && i <= maxGrade) darkDays += 1;
+    // Kurtarma türü çeşitliliği TÜM konulardan toplanır: tek bir konu 30 günde
+    // en fazla 2 kurtarma türü alıp "Bitti" olabiliyor, bu da rotasyonun 4 türünü
+    // gözlemeyi imkânsız kılıyordu. Yalnızca kurtarma turu slotları sayılır.
+    for (const s of slots) {
+      if (s.exam && /Eksik kapatma turu/.test(s.reason || "")) kinds.add(s.kind);
+    }
     for (const s of mine) {
-      if (/Eksik kapatma turu/.test(s.reason || "")) kinds.add(s.kind);
       // Aynı görev türü üst üste kaç gün tekrar etti?
       const sig = `${s.kind}|${s.targetQ ?? ""}`;
       if (sig === lastKind) sameKindRun += 1;
@@ -973,6 +1062,108 @@ function simulateOne(accAt: (i: number) => number, days: number, maxGrade = 12) 
   );
   return { kinds, darkDays, progressedOn, tk, maxSameKindRun };
 }
+
+describe("bayat takılı konu — kurtarma önceliği (Faz 10.57-H.3-C.4)", () => {
+  const STUCK = { exam: "TYT", subject: "Matematik", topic: "Temel Kavramlar" };
+  const isRecovery = (s: any) => /Eksik kapatma/.test(s.reason || "");
+
+  /** Takılı konu: 36 soru / 25 doğru = %69,4 (ustalık eşiğinin hemen altı). */
+  function stuckOnly(lastStudy: string) {
+    return seed().map((t: any) =>
+      t.exam === STUCK.exam && t.subject === STUCK.subject && t.topic === STUCK.topic
+        ? { ...t, status: "Çalışıyorum", total: 36, correct: 25, wrong: 11, lastStudy }
+        : t,
+    );
+  }
+
+  /** Deneme kadansı için TYT'nin ~%60'ı öğrenilmiş olmalı; takılı konu korunur. */
+  function progressed(lastStudy: string) {
+    const tyt = curriculum.filter((t: any) => t.exam === "TYT");
+    const doneKeys = new Set(
+      tyt.slice(0, Math.round(tyt.length * 0.6)).map((t: any) => `${t.exam}|${t.subject}|${t.topic}`),
+    );
+    return seed().map((t: any) => {
+      if (t.exam !== "TYT") return t;
+      const key = `${t.exam}|${t.subject}|${t.topic}`;
+      if (key === `${STUCK.exam}|${STUCK.subject}|${STUCK.topic}`) {
+        return { ...t, status: "Çalışıyorum", total: 36, correct: 25, wrong: 11, lastStudy };
+      }
+      return doneKeys.has(key) ? { ...t, status: "Bitti", total: 30, correct: 24, wrong: 6 } : t;
+    });
+  }
+
+  const planOf = (topics: any[], date: string) => {
+    const slots = E.buildDailyPlan(topics, [], [], [], [], S, [], date, new Set()).slots;
+    return {
+      slots,
+      newLectures: slots.filter((s: any) => s.kind === "Konu anlatımı" && !isRecovery(s)),
+      recovery: slots.filter(isRecovery),
+      mocks: slots.filter((s: any) => s.kind === "Deneme"),
+      minutes: slots.reduce((a: number, s: any) => a + (s.minutes ?? 0), 0),
+    };
+  };
+
+  it("ilk 8 gün %60, sonra %75: konu 40 gün içinde ustalaşır", () => {
+    const r = simulateOne((i) => (i < 8 ? 0.6 : 0.75), 40);
+    assert.equal(r.tk.status, "Bitti", `konu Bitti olmadı: ${r.tk.status}`);
+    assert.ok((r.tk.total ?? 0) >= 15, `15 soru koşulu sağlanmadı: ${r.tk.total}`);
+    assert.ok((r.tk.correct ?? 0) / (r.tk.total ?? 1) >= 0.7, "öğrenilme yüzdesi %70 altında");
+  });
+
+  it("10+ gün bayatlıkta bir yeni konu slotu kurtarmaya devredilir", () => {
+    const date = "2026-12-15";
+    const pace = E.planPace(stuckOnly(addDays(date, -10)), S, date);
+    const fresh = planOf(stuckOnly(addDays(date, -9)), date);
+    const stale = planOf(stuckOnly(addDays(date, -10)), date);
+    assert.equal(fresh.newLectures.length, pace.perDay, "9 gün bayatlıkta kota azaltılmamalı");
+    assert.equal(fresh.recovery.length, 0, "9 gün bayatlıkta kurtarma devreye girmemeli");
+    assert.equal(stale.newLectures.length, pace.perDay - 1, "10 gün bayatlıkta kota 1 azalmalı");
+    assert.equal(stale.recovery.length, 1, "bayat konu için kurtarma görevi üretilmeli");
+    assert.equal(
+      `${stale.recovery[0].subject}|${stale.recovery[0].topic}`,
+      `${STUCK.subject}|${STUCK.topic}`,
+    );
+  });
+
+  it("kurtarma yerleşir; görev sayısı ve toplam dakika artmaz", () => {
+    const date = "2026-12-15";
+    const fresh = planOf(stuckOnly(addDays(date, -9)), date);
+    const stale = planOf(stuckOnly(addDays(date, -10)), date);
+    const placed = stale.slots.find(
+      (s: any) =>
+        s.exam === STUCK.exam &&
+        s.subject === STUCK.subject &&
+        s.topic === STUCK.topic &&
+        isRecovery(s),
+    );
+    assert.ok(placed, "kurtarma görevi yerleştirilmeli (üretilip düşmemeli)");
+    assert.equal(stale.slots.length, fresh.slots.length, "görev sayısı artmamalı");
+    assert.equal(stale.minutes, fresh.minutes, "toplam dakika artmamalı");
+  });
+
+  it("tam deneme gününde yeni konu kotası 0 kalır (bayat kurtarma varken de)", () => {
+    const date = "2026-12-19";
+    const stale = planOf(progressed(addDays(date, -12)), date);
+    assert.ok(stale.mocks.some((m: any) => m.minutes === 165), "tam deneme kurulmalı");
+    assert.equal(stale.newLectures.length, 0, "tam deneme günü yeni konu açılmamalı");
+  });
+
+  it("kısa (branş) deneme gününde kota en fazla 1 (mevcut davranış)", () => {
+    const date = "2026-12-26";
+    const stale = planOf(progressed(addDays(date, -12)), date);
+    const fresh = planOf(progressed(addDays(date, -3)), date);
+    assert.ok(stale.mocks.some((m: any) => m.minutes === 40), "kısa deneme kurulmalı");
+    assert.ok(
+      stale.newLectures.length <= 1,
+      `kısa deneme günü en fazla 1 yeni konu: ${stale.newLectures.length}`,
+    );
+    assert.equal(
+      stale.newLectures.length,
+      fresh.newLectures.length,
+      "bayatlık kısa deneme kotasını değiştirmemeli",
+    );
+  });
+});
 
 describe("eksik kapatma öğrenmeyi gerçekten sağlıyor mu", () => {
   it("takılı konu rotasyonda kalır, tamamen terk edilmez (Faz 5C)", () => {
@@ -1466,9 +1657,22 @@ describe("gerçek uygulama entegrasyonu (17.11.2026 – 16.02.2027)", () => {
     assert.ok(fiz.length > 0, "AYT Fizik hiç açılmadı");
     // Kapı aralık başında açılsa da AYT kotası TYT'de ≤3 anlatılmamış konu
     // kalana kadar bekle; en geç zaman emniyeti (08.02.2027) devreye girer.
+    //
+    // AYT_GATE_SAFETY_DATE = kapının AÇILDIĞI gündür, ilk anlatımın yapıldığı gün
+    // değildir: günün planı kapı açılmadan üretildiği için ilk anlatım en erken
+    // ertesi gün plana girer. Sözleşmeyi doğrudan kapı üzerinden doğrula.
+    const threshold = 3; // AYT_ROUND_THRESHOLD: TYT'de ≤3 konu kalınca kapı açılır
+    assert.deepEqual(E.aytRoundGate(threshold + 1, "2027-02-07"), {
+      open: false, reason: "closed", slots: 0,
+    });
+    assert.deepEqual(E.aytRoundGate(threshold + 1, E.AYT_GATE_SAFETY_DATE), {
+      open: true, reason: "safety", slots: 1,
+    });
+    const gateBy = new Date(Date.parse(E.AYT_GATE_SAFETY_DATE + "T12:00:00Z") + 86400000)
+      .toISOString().slice(0, 10);
     assert.ok(
-      fiz[0] >= "2027-01-01" && fiz[0] <= E.AYT_GATE_SAFETY_DATE,
-      `AYT Fizik ilk anlatımı ${fiz[0]} (beklenen 2027-01-01 – ${E.AYT_GATE_SAFETY_DATE})`,
+      fiz[0] >= "2027-01-01" && fiz[0] <= gateBy,
+      `AYT Fizik ilk anlatımı ${fiz[0]} (beklenen 2027-01-01 – ${gateBy})`,
     );
   });
 
@@ -1492,7 +1696,11 @@ describe("gerçek uygulama entegrasyonu (17.11.2026 – 16.02.2027)", () => {
     // Faz 5B: AYT kotası TYT ilk turunu beklediği için dönem sonuna (16.02)
     // kadar işlenen konu sayısı 160'tan ~139'a indi; tam yıl simülasyonunda
     // 184 konunun tamamı işlenir.
-    assert.ok(R.taught.length >= 135, `dönemde işlenen konu az: ${R.taught.length}`);
+    // 25.11.2026 başlangıcında 133, 26.11.2026 başlangıcında 130 konu
+    // işlendi (aynı test koşumuyla A/B ölçümü). Bir günlük başlangıç kayması
+    // konu sırasını da değiştirdi: Matematik -4, Geometri -1, Fizik +2;
+    // toplam net fark -3. Eşik güncel program başlangıcına göre uyarlandı.
+    assert.ok(R.taught.length >= 130, `dönemde işlenen konu az: ${R.taught.length}`);
     // "Bitti" yalnızca 15 soru + %70 koşuluyla atanır; koşulsuz Bitti olmamalı.
     for (const t of R.topics) {
       if (t.status !== "Bitti") continue;
@@ -1524,6 +1732,350 @@ describe("gerçek uygulama entegrasyonu (17.11.2026 – 16.02.2027)", () => {
  *
  * Sınav tarihleri merkezi `TARGETS`'tan türetilir; burada ikinci kez sabitlenmez.
  */
+describe("süre sabitleri (Faz 10.57-H.3-B.2)", () => {
+  let MM: any;
+  before(async () => {
+    MM = await server.ssrLoadModule("/src/lib/smart/mock-model.ts");
+  });
+
+  const rowOf = (t: any) => ({
+    id: `${t.exam}|${t.subject}|${t.topic}|${t.subtopic}`,
+    ...t,
+    status: "Başlamadım",
+    total: null,
+    correct: null,
+    wrong: null,
+    lastStudy: "",
+    reviewDate: "",
+    source: "",
+    note: "",
+  });
+
+  const firstPerSubject = () => {
+    const seen = new Set<string>();
+    const out: any[] = [];
+    for (const t of curriculum) {
+      const k = `${t.exam}|${t.subject}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(t);
+    }
+    return out;
+  };
+
+  it("1) süre sabitleri ve deneme spec'leri beklenen değerlerde", () => {
+    assert.equal(B.TOPIC_MINUTES, 55);
+    assert.equal(B.REVIEW_MINUTES, 55);
+    assert.equal(B.CRITICAL_REVIEW_MINUTES, 70);
+    assert.equal(B.WRONG_ANALYSIS_MINUTES, 40);
+    assert.equal(B.WRONG_ANALYSIS_TARGET_Q, 12);
+    // Süre ve soru hedefi AYRI kavramlar (tek sabite indirgenmemeli).
+    assert.notEqual(B.WRONG_ANALYSIS_MINUTES, B.WRONG_ANALYSIS_TARGET_Q);
+    assert.deepEqual(MM.FULL_TYT_SPEC, { minutes: 165, targetQ: 120 });
+    assert.deepEqual(MM.FULL_AYT_SPEC, { minutes: 180, targetQ: 80 });
+    assert.deepEqual(MM.BRANCH_MOCK_SPEC, { minutes: 40, targetQ: 20 });
+    assert.deepEqual(MM.MINI_MOCK_SPEC, { minutes: 25, targetQ: 12 });
+  });
+
+  it("2) konu anlatımı, soru çözümü ve kısa konu pratiği aynı slot süresini (55) kullanır", () => {
+    const byKey = new Map<string, any[]>();
+    for (const t of curriculum) {
+      const k = `${t.exam}|${t.subject}|${t.topic}`;
+      byKey.set(k, [...(byKey.get(k) ?? []), t]);
+    }
+    const short = [...byKey.entries()].find(([, rows]) => rows.length === 2);
+    assert.ok(short, "2 alt satırlı konu bulunamadı");
+    const rows = curriculum.map((t: any) => {
+      const k = `${t.exam}|${t.subject}|${t.topic}`;
+      const isTarget = k === short![0];
+      return {
+        ...rowOf(t),
+        status: isTarget ? "Başlamadım" : "Bitti",
+        total: isTarget ? null : 30,
+        correct: isTarget ? null : 24,
+        wrong: isTarget ? null : 6,
+        lastStudy: isTarget ? "" : "2027-02-25",
+        reviewDate: isTarget ? "" : "2027-04-01",
+      };
+    });
+    const { slots } = E.buildDailyPlan(rows, [], [], [], [], S, [], "2027-03-01");
+    const lecture = slots.find((s: any) => s.kind === "Konu anlatımı");
+    assert.ok(lecture, "konu anlatımı slotu yok");
+    assert.equal(lecture.minutes, B.TOPIC_MINUTES);
+    const ownPractice = slots.filter((s: any) => s.kind === "Soru çözümü" && s.topic === lecture.topic);
+    assert.equal(ownPractice.length, 1, "kısa konu pratiği eklenmedi");
+    assert.equal(ownPractice[0].minutes, B.TOPIC_MINUTES, "kısa konu pratiği farklı süre kullanıyor");
+  });
+
+  it("3) normal tekrar 55, kritik tekrar 70 dakika", () => {
+    const first = firstPerSubject();
+    // 2 kritik (başarı %30) + 2 zayıf (başarı %80, eski tarih) aday
+    const spec: [any, number, number, string][] = [
+      [first[0], 20, 6, "2026-11-01"],
+      [first[1], 20, 6, "2026-11-01"],
+      [first[2], 30, 24, "2026-12-20"],
+      [first[3], 30, 24, "2026-12-20"],
+    ];
+    const cands = new Map(
+      spec.map(([t, total, correct, lastStudy]) => [
+        `${t.exam}|${t.subject}|${t.topic}`,
+        { total, correct, lastStudy },
+      ]),
+    );
+    const rows = curriculum.map((t: any) => {
+      const c = cands.get(`${t.exam}|${t.subject}|${t.topic}`);
+      return c
+        ? { ...rowOf(t), status: "Bitti", total: c.total, correct: c.correct, wrong: c.total - c.correct, lastStudy: c.lastStudy, reviewDate: "2026-11-20" }
+        : { ...rowOf(t), status: "Bitti", total: 30, correct: 24, wrong: 6, lastStudy: "2027-02-25", reviewDate: "2027-04-01" };
+    });
+    const health = new Map(E.dueReviews(rows, [], "2027-03-01").map((r: any) => [`${r.subject}|${r.topic}`, r.health]));
+    // Eksik kapatma (recovery) rotasyonu bazı günlerde kritik konuya "Tekrar"
+    // yerine başka tür verir; bu yüzden birkaç günlük pencerede ölçülür.
+    const seen: number[] = [];
+    for (let i = 0; i < 14; i++) {
+      const date = addDays("2027-03-01", i);
+      const reviews = E.buildDailyPlan(rows, [], [], [], [], S, [], date).slots.filter((s: any) => s.kind === "Tekrar");
+      for (const r of reviews) {
+        const h = health.get(`${r.subject}|${r.topic}`);
+        const expected = h === "kritik" ? B.CRITICAL_REVIEW_MINUTES : B.REVIEW_MINUTES;
+        assert.equal(r.minutes, expected, `${date} ${r.topic} (${h}) süresi ${r.minutes}`);
+        seen.push(r.minutes);
+      }
+    }
+    assert.ok(seen.includes(B.CRITICAL_REVIEW_MINUTES), "kritik tekrar (70) hiç üretilmedi");
+    assert.ok(seen.includes(B.REVIEW_MINUTES), "normal tekrar (55) hiç üretilmedi");
+  });
+
+  it("4) yanlış analizi 40 dakika ve 12 soru hedefi (ayrı kavramlar)", () => {
+    const wrongs = Array.from({ length: 5 }, (_, i) => ({
+      id: `w${i}`, date: "2026-11-24", exam: "TYT", subject: "Matematik", topic: "Temel Kavramlar",
+      subtopic: "", source: "", questionNo: "", reason: "", note: "", reviewDate: "", result: "",
+    }));
+    const rows = curriculum.map((t: any) => ({
+      ...rowOf(t), status: "Bitti", total: 30, correct: 24, wrong: 6, lastStudy: "2027-02-25", reviewDate: "2027-04-01",
+    }));
+    const { slots } = E.buildDailyPlan(rows, [], wrongs, [], [], S, [], "2026-11-27");
+    const analysis = slots.filter((s: any) => s.kind === "Yanlış analizi");
+    assert.equal(analysis.length, 1, `yanlış analizi sayısı ${analysis.length}`);
+    assert.equal(analysis[0].minutes, B.WRONG_ANALYSIS_MINUTES);
+    assert.equal(analysis[0].targetQ, B.WRONG_ANALYSIS_TARGET_Q);
+  });
+
+  it("5) deneme süreleri değişmedi (TYT 165, AYT 180, branş 40)", () => {
+    const rows = curriculum.map((t: any) => ({
+      ...rowOf(t), status: "Bitti", total: 30, correct: 24, wrong: 6, lastStudy: "2027-02-25", reviewDate: "2027-04-01",
+    }));
+    const mockOf = (date: string) => E.buildDailyPlan(rows, [], [], [], [], S, [], date).slots.filter((s: any) => s.kind === "Deneme");
+    const ayt = mockOf("2026-11-28");
+    assert.deepEqual(ayt.map((s: any) => [s.exam, s.minutes, s.targetQ]), [["AYT", 180, 80]], "AYT tam deneme süresi değişti");
+    const tyt = mockOf("2027-01-02");
+    assert.deepEqual(tyt.map((s: any) => [s.exam, s.minutes, s.targetQ]), [["TYT", 165, 120]], "TYT tam deneme süresi değişti");
+    const branch = mockOf("2027-01-09");
+    assert.equal(branch.length, 1);
+    assert.equal(branch[0].minutes, 40, "branş denemesi süresi değişti");
+    assert.equal(branch[0].targetQ, 20);
+  });
+});
+
+describe("görev ve tekrar tavanları (Faz 10.57-H.3-B.1)", () => {
+  const rowOf = (t: any) => ({
+    id: `${t.exam}|${t.subject}|${t.topic}|${t.subtopic}`,
+    ...t,
+    status: "Başlamadım",
+    total: null,
+    correct: null,
+    wrong: null,
+    lastStudy: "",
+    reviewDate: "",
+    source: "",
+    note: "",
+  });
+
+  /** Her dersteki ilk konu — ders çeşitliliği garanti edilir. */
+  const firstPerSubject = () => {
+    const seen = new Set<string>();
+    const out: any[] = [];
+    for (const t of curriculum) {
+      const k = `${t.exam}|${t.subject}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(t);
+    }
+    return out;
+  };
+
+  /**
+   * Tüm müfredat "Bitti" + taze (sağlıklı) durumda; yalnız ilk `n` dersin ilk
+   * konusu gecikmiş tekrar adayıdır. Böylece yeni konu yolu boş kalır ve tekrar
+   * kotası bütçe yerine TAVAN tarafından belirlenir.
+   */
+  const dueState = (n: number) => {
+    const cands = new Set(firstPerSubject().slice(0, n).map((t) => `${t.exam}|${t.subject}|${t.topic}`));
+    return curriculum.map((t: any) => {
+      const isCand = cands.has(`${t.exam}|${t.subject}|${t.topic}`);
+      return {
+        ...rowOf(t),
+        status: "Bitti",
+        total: 30,
+        correct: 24,
+        wrong: 6,
+        lastStudy: isCand ? "2026-11-01" : "2027-02-25",
+        reviewDate: isCand ? "2026-11-20" : "2027-04-01",
+      };
+    });
+  };
+
+  const planOf = (rows: any[], date: string) => E.buildDailyPlan(rows, [], [], [], [], S, [], date);
+  const reviewsOf = (p: any) => p.slots.filter((s: any) => s.kind === "Tekrar");
+
+  it("1) dailyTaskCap: hafta içi 8, pazar 5; ayrı kurallar ayrı kalır", () => {
+    assert.equal(E.dailyTaskCap(false), 8);
+    assert.equal(E.dailyTaskCap(true), 5);
+    assert.equal(E.DAILY_TASK_CAP, 8);
+    assert.equal(E.SUNDAY_TASK_CAP, 5);
+    assert.equal(E.DAILY_REVIEW_CAP, 3);
+    assert.equal(E.REVIEW_CANDIDATE_LIMIT, 8);
+    assert.equal(E.WEEK_GRID_LIMIT, 4);
+    // Aday havuzu ve grid önizlemesi günlük tavanla aynı sabite bağlanmamalı.
+    assert.equal(E.reviewSubjectKey("TYT", "Matematik"), "TYT|Matematik");
+  });
+
+  it("2) 90 günlük yörüngede hafta içi 8 / pazar 5 tavanı hiç aşılmaz", () => {
+    let topics = seed();
+    let maxSlots = 0;
+    let maxSunday = 0;
+    let over = 0;
+    for (let i = 0; i < 90; i++) {
+      const date = addDays(S.programStart, i);
+      const { slots } = E.buildDailyPlan(topics, [], [], [], [], S, [], date);
+      const sunday = new Date(date + "T12:00:00Z").getUTCDay() === 0;
+      const cap = sunday ? 5 : 8;
+      if (slots.length > cap) over += 1;
+      maxSlots = Math.max(maxSlots, slots.length);
+      if (sunday) maxSunday = Math.max(maxSunday, slots.length);
+      for (const sl of slots) {
+        if (sl.kind === "Deneme" || !sl.exam) continue;
+        if (sl.kind === "Konu anlatımı") {
+          topics = topics.map((t: any) =>
+            t.exam === sl.exam && t.subject === sl.subject && t.topic === sl.topic && t.status !== "Bitti"
+              ? { ...t, status: "Bitti", lastStudy: date, total: 30, correct: 24, wrong: 6 }
+              : t,
+          );
+        } else {
+          topics = topics.map((t: any) =>
+            t.exam === sl.exam && t.subject === sl.subject && t.topic === sl.topic
+              ? { ...t, lastStudy: date, total: t.total ?? 30, correct: t.correct ?? 24, wrong: t.wrong ?? 6 }
+              : t,
+          );
+        }
+      }
+    }
+    assert.equal(over, 0, `tavan aşan gün sayısı ${over}`);
+    assert.ok(maxSunday <= 5, `pazar tavanı aşıldı: ${maxSunday}`);
+    assert.equal(maxSlots, 8, `hafta içi tavan hiç dolmadı (maks ${maxSlots}) — test anlamsız olurdu`);
+  });
+
+  it("3) tekrar tavanı 2 → 3, 4. aday eklenmez (3'te keser)", () => {
+    assert.equal(reviewsOf(planOf(dueState(2), "2027-03-01")).length, 2);
+    assert.equal(reviewsOf(planOf(dueState(3), "2027-03-01")).length, 3);
+    const four = reviewsOf(planOf(dueState(4), "2027-03-01"));
+    assert.equal(four.length, 3, `4 adayda ${four.length} tekrar yerleşti`);
+    // Aday havuzunda 4 kişi var: tavandan değil, bütçeden düşmediğini kanıtla.
+    assert.equal(E.dueReviews(dueState(4), [], "2027-03-01").length, 4);
+  });
+
+  it("4) aynı derse ikinci tekrar yazılmaz; farklı dersler ayrı sayılır", () => {
+    // 3 aday TYT Matematik + 1 aday TYT Türkçe
+    const mathKeys = [...new Set(curriculum.filter((t: any) => t.exam === "TYT" && t.subject === "Matematik").map((t: any) => `${t.exam}|${t.subject}|${t.topic}`))].slice(0, 3) as string[];
+    const trKeys = [...new Set(curriculum.filter((t: any) => t.exam === "TYT" && t.subject === "Türkçe").map((t: any) => `${t.exam}|${t.subject}|${t.topic}`))].slice(0, 1) as string[];
+    const cands = new Set([...mathKeys, ...trKeys]);
+    const rows = curriculum.map((t: any) => {
+      const isCand = cands.has(`${t.exam}|${t.subject}|${t.topic}`);
+      return {
+        ...rowOf(t),
+        status: "Bitti",
+        total: 30,
+        correct: 24,
+        wrong: 6,
+        lastStudy: isCand ? "2026-11-01" : "2027-02-25",
+        reviewDate: isCand ? "2026-11-20" : "2027-04-01",
+      };
+    });
+    const reviews = reviewsOf(planOf(rows, "2027-03-01"));
+    const per = new Map<string, number>();
+    for (const r of reviews) {
+      const k = `${r.exam}|${r.subject}`;
+      per.set(k, (per.get(k) ?? 0) + 1);
+    }
+    assert.ok([...per.values()].every((n) => n === 1), `aynı derse ikinci tekrar: ${JSON.stringify([...per])}`);
+    assert.equal(per.get("TYT|Matematik") ?? 0, 1, "Matematik tekrarı yok");
+    assert.equal(per.get("TYT|Türkçe") ?? 0, 1, "Türkçe tekrarı yok (farklı ders ayrı değerlendirilmeli)");
+  });
+
+  it("5) tekrar adayı havuzu 8'de kesilir (günlük tavanla karışmaz)", () => {
+    const rows = dueState(10);
+    const pool = E.dueReviews(rows, [], "2027-03-01");
+    assert.equal(pool.length, 8);
+    assert.equal(reviewsOf(planOf(rows, "2027-03-01")).length, 3, "günlük tekrar tavanı 3 olmalı");
+  });
+
+  it("6) haftalık grid önizlemesi 4 satırı aşmaz (plan tavanı 8'den bağımsız)", () => {
+    const grid = E.buildWeekGrid(seed(), [], [], [], [], S, [], "2026-11-17");
+    for (const day of grid) {
+      assert.ok(day.slots.length <= 4, `${day.date}: ${day.slots.length} satır (grid tavanı 4)`);
+    }
+  });
+
+  it("7) yoğun gün (deneme + yanlış analizi + tekrarlar) nihai tavanı aşmaz", () => {
+    const wrongs: any[] = [];
+    for (let i = 0; i < 4; i++) {
+      for (const [subject, topic] of [["Matematik", "Temel Kavramlar"], ["Türkçe", "Sözcükte Anlam"]] as const) {
+        wrongs.push({ id: `w${i}-${subject}`, date: "2026-11-24", exam: "TYT", subject, topic, subtopic: "", source: "", questionNo: "", reason: "", note: "", reviewDate: "", result: "" });
+      }
+    }
+    const rows = dueState(6);
+    for (const date of ["2026-11-28", "2026-11-27", "2026-11-29"]) {
+      const p = E.buildDailyPlan(rows, [], wrongs, [], [], S, [], date);
+      const sunday = new Date(date + "T12:00:00Z").getUTCDay() === 0;
+      const cap = sunday ? 5 : 8;
+      assert.ok(p.slots.length <= cap, `${date}: ${p.slots.length} slot > ${cap}`);
+      assert.ok(p.slots.length >= 3, `${date}: yoğun gün beklenenden az görev üretti (${p.slots.length})`);
+    }
+  });
+});
+
+describe("sınav tarihi tek kaynak (Faz 10.57-H.2)", () => {
+  let EXAM: any;
+  before(async () => {
+    EXAM = (await server.ssrLoadModule("/src/lib/smart/types.ts")).EXAM_TARGETS;
+  });
+
+  it("1-2) TARGETS.tytExam/aytExam EXAM_TARGETS'ten türetilir", () => {
+    assert.equal(TARGETS.tytExam, EXAM.tyt);
+    assert.equal(TARGETS.aytExam, EXAM.ayt);
+  });
+
+  it("3) DEFAULT_SETTINGS.examDate EXAM_TARGETS.tyt'den türetilir", () => {
+    assert.equal(S.examDate, EXAM.tyt);
+  });
+
+  it("4) sınav tarihleri değişmedi: TYT 2027-06-19, AYT 2027-06-20", () => {
+    assert.equal(EXAM.tyt, "2027-06-19");
+    assert.equal(EXAM.ayt, "2027-06-20");
+    assert.equal(TARGETS.tytExam, "2027-06-19");
+    assert.equal(TARGETS.aytExam, "2027-06-20");
+  });
+
+  it("6) özel/hatalı examDate H.1 sınav günü korumasını bozmaz", () => {
+    for (const examDate of ["2027-06-25", "2030-01-01"]) {
+      for (const d of [EXAM.tyt, EXAM.ayt]) {
+        const { slots } = E.buildDailyPlan(seed(), [], [], [], [], { ...S, examDate }, [], d);
+        assert.equal(slots.length, 0, `${d} / examDate=${examDate}: akademik görev üretildi`);
+      }
+    }
+  });
+});
+
 describe("sınav günü koruması (H1) — pozitif", () => {
   /** Normal bir günde görev üretildiğini kanıtlar (fixture boş değil). */
   it("fixture normal bir günde görev üretir (referans)", () => {
@@ -1565,14 +2117,18 @@ describe("sınav günü koruması (H1) — pozitif", () => {
     assert.equal(slots.length, 0, `başlangıç öncesi ${slots.length} görev atandı`);
   });
 
-  it("özel examDate: AYT günü korunmaz, TYT günü korunur", () => {
-    // Merkezi takvimden farklı bir examDate verilirse AYT koruması devre dışı
-    // kalır (tasarım): yalnızca `settings.examDate` korunur.
+  it("özel examDate: koruma examDate'e bağlı değildir (10.57-H.1)", () => {
+    // 10.57-H.1: sınav günü koruması DEĞİŞMEZ hedeflerden (`EXAM_TARGETS`) gelir.
+    // Eskiden yalnız `settings.examDate` korunuyordu; bu, sapmış bir `examDate`
+    // kaydında gerçek sınav gününe ders yazılmasına yol açıyordu (bulgu P1-1).
     const custom = { ...S, examDate: "2027-06-25" };
-    const ayt = E.buildDailyPlan(seed(), [], [], [], [], custom, [], TARGETS.aytExam, new Set());
-    assert.ok(ayt.slots.length > 0, "özel examDate'te AYT günü yanlışlıkla boşaltıldı");
-    const tyt = E.buildDailyPlan(seed(), [], [], [], [], custom, [], "2027-06-25", new Set());
-    assert.equal(tyt.slots.length, 0, "özel examDate günü korunmadı");
+    for (const d of [TARGETS.tytExam, TARGETS.aytExam]) {
+      const { slots } = E.buildDailyPlan(seed(), [], [], [], [], custom, [], d, new Set());
+      assert.equal(slots.length, 0, `${d}: özel examDate'te sınav günü korunmadı`);
+    }
+    // Merkezi takvimde olmayan bir tarih artık "sınav günü" sayılmaz.
+    const bogus = E.buildDailyPlan(seed(), [], [], [], [], custom, [], "2027-06-25", new Set());
+    assert.ok(bogus.slots.length > 0, "examDate günü yanlışlıkla sınav günü sayıldı");
   });
 });
 

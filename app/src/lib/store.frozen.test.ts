@@ -302,7 +302,7 @@ describe("store — ayar değişikliği ve frozenPlan/frozenPlanFrom tutarlılı
 
   it("planAffectingChange doğru sınıflandırır", () => {
     assert.equal(S.planAffectingChange({ studyMinutes: 300 }), true);
-    assert.equal(S.planAffectingChange({ programStart: "2026-11-20" }), true);
+    assert.equal(S.planAffectingChange({ programStart: "2026-11-25" }), true);
     assert.equal(S.planAffectingChange({ examDate: "2027-06-20" }), true);
     assert.equal(S.planAffectingChange({ wake: "05:00" }), false);
     assert.equal(S.planAffectingChange({ sportDays: [1, 3] }), false);
@@ -354,7 +354,7 @@ describe("store — ayar değişikliği ve frozenPlan/frozenPlanFrom tutarlılı
     resetStore(start);
     FAKE_TODAY = start;
     st().ensurePlan();
-    st().replanProgram("2026-11-20");
+    st().replanProgram("2026-11-25");
     assert.deepEqual(st().frozenPlan, {}, "replanProgram pencereyi temizlemedi");
     assert.equal(st().frozenPlanFrom, "", "replanProgram çıpayı temizlemedi");
   });

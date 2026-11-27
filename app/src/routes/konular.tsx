@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Input, NumInput } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
+import { IntNumInput } from "@/components/ui/int-input";
 import { HealthBadge, StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SessionDialog } from "@/components/session-dialog";
 import { UnlockDialog } from "@/components/unlock-dialog";
 import { useAppStore } from "@/lib/store";
 import { topicDerived } from "@/lib/stats";
-import { countsIssue } from "@/lib/calc";
+import { countsIssue, topicCountsRule, type TopicCountField } from "@/lib/calc";
+import { topicCountLabel } from "@/lib/field-labels";
 import { topicLocked } from "@/lib/sessions";
-import { topicHealth } from "@/lib/smart/engine";
+import { practiceRowsByKey, topicHealth } from "@/lib/smart/engine";
 import { explainStage, learningStage, STAGE_LABEL } from "@/lib/smart/progress";
 import { formatNet, formatPct, todayISO } from "@/lib/utils";
 import { AYT_SUBJECTS, STATUSES, TYT_SUBJECTS, type Status, type TopicRow } from "@/lib/types";
@@ -21,6 +23,8 @@ function KonularPage() {
   const topics = useAppStore((s) => s.topics);
   const archivedTopics = useAppStore((s) => s.archivedTopics);
   const daily = useAppStore((s) => s.daily);
+  // Trend kayıtları konu kimliğine göre bir kez çözümlenir (motor ile aynı kaynak).
+  const trendByKey = useMemo(() => practiceRowsByKey(topics, daily), [topics, daily]);
   const updateTopic = useAppStore((s) => s.updateTopic);
   const unlockTopic = useAppStore((s) => s.unlockTopic);
   const [exam, setExam] = useState<"Hepsi" | "TYT" | "AYT">("Hepsi");
@@ -41,6 +45,14 @@ function KonularPage() {
 
   const lockedCountOf = (id: string) =>
     daily.filter((d) => d.topicId === id && lockedIds.has(id)).length;
+
+  /**
+   * Alanlar arası kural: reddedilen giriş store'a HİÇ gönderilmez (sessiz
+   * kırpma yok). `IntNumInput` kuralı commit anında çalıştırır, nedenini alan
+   * altında gösterir ve değer düzelince hata kendiliğinden kalkar.
+   */
+  const countsGuard = (t: TopicRow, field: TopicCountField) => (v: number | null) =>
+    topicCountsRule({ total: t.total, correct: t.correct, wrong: t.wrong, [field]: v }, field);
 
   const subjects =
     exam === "AYT"
@@ -173,37 +185,48 @@ function KonularPage() {
                   <td className="px-2 py-1.5">
                     <HealthBadge
                       health={topicHealth(
-                        { total: t.total ?? 0, correct: t.correct ?? 0, wrong: t.wrong ?? 0, lastStudy: t.lastStudy, status: t.status, topic: t.topic },
+                        { total: t.total, correct: t.correct, wrong: t.wrong, lastStudy: t.lastStudy, status: t.status, topic: t.topic },
                         daily,
+                        undefined,
+                        trendByKey.get(`${t.exam}|${t.subject}|${t.topic}`) ?? [],
                       )}
                     />
                   </td>
                   <td className="w-20 px-1 py-1.5">
-                    <NumInput
+                    <IntNumInput
                       value={t.total}
+                      label={topicCountLabel(t, "total")}
                       invalid={issue != null}
                       title={issue ?? undefined}
+                      validate={countsGuard(t, "total")}
                       disabled={lockedIds.has(t.id)}
+                      className="h-8 text-xs"
                       onChange={(v) => updateTopic(t.id, { total: v })}
                     />
                   </td>
                   <td className="w-16 px-1 py-1.5">
-                    <NumInput
+                    <IntNumInput
                       value={t.correct}
-                      max={t.total ?? undefined}
+                      limit={t.total != null && t.total > 0 ? t.total : undefined}
+                      label={topicCountLabel(t, "correct")}
                       invalid={issue != null}
                       title={issue ?? undefined}
+                      validate={countsGuard(t, "correct")}
                       disabled={lockedIds.has(t.id)}
+                      className="h-8 text-xs"
                       onChange={(v) => updateTopic(t.id, { correct: v })}
                     />
                   </td>
                   <td className="w-16 px-1 py-1.5">
-                    <NumInput
+                    <IntNumInput
                       value={t.wrong}
-                      max={t.total ?? undefined}
+                      limit={t.total != null && t.total > 0 ? t.total : undefined}
+                      label={topicCountLabel(t, "wrong")}
                       invalid={issue != null}
                       title={issue ?? undefined}
+                      validate={countsGuard(t, "wrong")}
                       disabled={lockedIds.has(t.id)}
+                      className="h-8 text-xs"
                       onChange={(v) => updateTopic(t.id, { wrong: v })}
                     />
                   </td>

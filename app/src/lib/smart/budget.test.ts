@@ -87,13 +87,6 @@ describe("splitBudget", () => {
       }
     }
   });
-
-  it("gecikmiş kritik tekrar varsa bir yeni konudan feragat eder", () => {
-    const plain = splitBudget(240, 2, 100);
-    const protectedSplit = splitBudget(240, 2, 100, { protectReviews: true });
-    assert.equal(protectedSplit.newTopicReserve, plain.newTopicReserve - 55);
-    assert.ok(protectedSplit.reviewCap > plain.reviewCap);
-  });
 });
 
 describe("slotsPerDay", () => {

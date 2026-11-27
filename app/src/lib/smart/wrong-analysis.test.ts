@@ -104,51 +104,51 @@ describe("yanlış analizi — üretim vs tamamlama", () => {
     // 22.11.2026 Pazar: bütçe düşük. İki konu grubu üretilir ama yalnızca biri
     // plana yerleşir; yerleşmeyen grubun yanlışları işaretlenmemelidir.
     const wrongs = [
-      wrong("f1", "2026-11-21", "Fizik", "Kuvvet ve Hareket"),
-      wrong("f2", "2026-11-21", "Fizik", "Kuvvet ve Hareket"),
-      wrong("k1", "2026-11-21", "Kimya", "Atom"),
-      wrong("k2", "2026-11-21", "Kimya", "Atom"),
+      wrong("f1", "2026-11-28", "Fizik", "Kuvvet ve Hareket"),
+      wrong("f2", "2026-11-28", "Fizik", "Kuvvet ve Hareket"),
+      wrong("k1", "2026-11-28", "Kimya", "Atom"),
+      wrong("k2", "2026-11-28", "Kimya", "Atom"),
     ];
-    const r = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-22", new Set());
+    const r = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-29", new Set());
     const placed = waWrongIds(r.slots);
     assert.ok(placed.length > 0, "hiç yanlış analizi görevi yerleşmedi");
     assert.ok(placed.length < 4, `senaryo kurulamadı: tüm yanlışlar yerleşti (${placed})`);
     // Üretilen/yerleşen görevler yalnızca gerçek yanlışları taşır; hiçbiri işaretli değil.
     assert.equal(r.analyzedWrongIds.length, 0, "tamamlanmayan (hatta yerleşmeyen) görev analiz sayıldı");
     // Yerleşmeyen grubun yanlışları ertesi gün yine görevlendirilebilir.
-    const r2 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-23", new Set(), {});
+    const r2 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-30", new Set(), {});
     const next = new Set(waWrongIds(r2.slots));
     const dropped = placed.length < 4 ? ["f1", "f2", "k1", "k2"].filter((id) => !placed.includes(id)) : [];
     assert.ok(dropped.some((id) => next.has(id)), "ertelenen yanlış ertesi gün geri gelmedi (kayboldu)");
   });
 
   it("2) görev yerleşir ama kullanıcı tamamlamazsa ertesi gün yeniden görevlendirilir", () => {
-    const wrongs = [wrong("w1", "2026-11-20", "Fizik", "Kuvvet ve Hareket"), wrong("w2", "2026-11-20", "Fizik", "Kuvvet ve Hareket")];
-    const day1 = "2026-11-21";
+    const wrongs = [wrong("w1", "2026-11-25", "Fizik", "Kuvvet ve Hareket"), wrong("w2", "2026-11-25", "Fizik", "Kuvvet ve Hareket")];
+    const day1 = "2026-11-27";
     const r1 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], day1, new Set());
     assert.ok(r1.slots.some((s: any) => s.kind === "Yanlış analizi"), "görev yerleşmedi");
     assert.equal(r1.analyzedWrongIds.length, 0, "tamamlanmadan işaretlendi");
     // Tamamlama yok → işaret yok → ertesi gün görev yine üretilir.
-    const r2 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-22", new Set(), {});
+    const r2 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-28", new Set(), {});
     assert.ok(r2.slots.some((s: any) => s.kind === "Yanlış analizi"), "tamamlanmayan görev ertesi gün kayboldu");
     assert.equal(r2.analyzedWrongIds.length, 0, "ertesi gün de işaret olmamalı");
   });
 
   it("3) kullanıcı tamamlayınca wrongIds kaydedilir ve gereksiz tekrar üretilmez", () => {
-    const wrongs = [wrong("w1", "2026-11-20", "Matematik", "Problemler"), wrong("w2", "2026-11-20", "Matematik", "Problemler")];
-    const day1 = "2026-11-21";
+    const wrongs = [wrong("w1", "2026-11-25", "Matematik", "Problemler"), wrong("w2", "2026-11-25", "Matematik", "Problemler")];
+    const day1 = "2026-11-27";
     const r1 = E.buildDailyPlan(seed(), [done(day1, "Matematik", "Problemler")], wrongs, [], [], S, [], day1, new Set());
     assert.deepEqual([...r1.analyzedWrongIds].sort(), ["w1", "w2"], "tamamlanan görev işaretlenmedi");
     // İşaretleri kalıcılaştır (çağıran tarafın yaptığı gibi) ve ertesi günü sor.
     const marks: Record<string, string> = {};
     for (const id of r1.analyzedWrongIds) marks[id] = day1;
-    const r2 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-22", new Set(), marks);
+    const r2 = E.buildDailyPlan(seed(), [], wrongs, [], [], S, [], "2026-11-28", new Set(), marks);
     assert.equal(r2.slots.filter((s: any) => s.kind === "Yanlış analizi").length, 0, "tamamlanan yanlış için tekrar görev üretildi");
   });
 
   it("3b) aynı gün tamamlanan görev ekran yenilenince kaybolmaz", () => {
-    const wrongs = [wrong("w1", "2026-11-20", "Fizik", "Kuvvet ve Hareket"), wrong("w2", "2026-11-20", "Fizik", "Kuvvet ve Hareket")];
-    const day1 = "2026-11-21";
+    const wrongs = [wrong("w1", "2026-11-25", "Fizik", "Kuvvet ve Hareket"), wrong("w2", "2026-11-25", "Fizik", "Kuvvet ve Hareket")];
+    const day1 = "2026-11-27";
     const r1 = E.buildDailyPlan(seed(), [done(day1, "Fizik", "Kuvvet ve Hareket")], wrongs, [], [], S, [], day1, new Set());
     const marks: Record<string, string> = {};
     for (const id of r1.analyzedWrongIds) marks[id] = day1;
@@ -160,7 +160,7 @@ describe("yanlış analizi — üretim vs tamamlama", () => {
 
   it("8) farklı günler ve düşük bütçeli günlerde tamamlanmayan görev kaybolmaz", () => {
     // Yanlış 21.11'de oluştu; 7 günlük pencere içinde hiç tamamlanmadı.
-    const wrongs = [wrong("w1", "2026-11-21", "Fizik", "Kuvvet ve Hareket")];
+    const wrongs = [wrong("w1", "2026-11-25", "Fizik", "Kuvvet ve Hareket")];
     let placedSomeDay = false;
     for (let i = 0; i <= 7; i++) {
       const date = new Date(Date.parse("2026-11-21T12:00:00Z") + i * 86400000).toISOString().slice(0, 10);
@@ -266,7 +266,7 @@ describe("gerçek uygulama akışı (program.tsx useEffect) — uçtan uca", () 
     let daily: any[] = [];
     const perDay: { date: string; waSlots: number; waWrongIds: string[] }[] = [];
     for (let i = 0; i < opts.days; i++) {
-      const date = new Date(Date.parse((opts.start ?? "2026-11-21") + "T12:00:00Z") + i * 86400000)
+      const date = new Date(Date.parse((opts.start ?? S.programStart) + "T12:00:00Z") + i * 86400000)
         .toISOString()
         .slice(0, 10);
       let { slots, analyzedWrongIds } = E.buildDailyPlan(
@@ -293,8 +293,8 @@ describe("gerçek uygulama akışı (program.tsx useEffect) — uçtan uca", () 
 
   it("ertelenen yanlış, kapasite açılınca yeniden görevlendirilir (kaybolmaz)", () => {
     const wrongs = [
-      wrong("f1", "2026-11-21", "Fizik", "Kuvvet ve Hareket"),
-      wrong("k1", "2026-11-21", "Kimya", "Atom"),
+      wrong("f1", "2026-11-28", "Fizik", "Kuvvet ve Hareket"),
+      wrong("k1", "2026-11-28", "Kimya", "Atom"),
     ];
     // Hiçbir gün tamamlama yok; hiçbir yanlış işaretlenmemeli.
     const { marks, perDay } = runDays({ wrongs, days: 7 });
@@ -307,19 +307,19 @@ describe("gerçek uygulama akışı (program.tsx useEffect) — uçtan uca", () 
 
   it("tamamlanan yanlış bir kez işaretlenir ve sonraki günlerde tekrar etmez", () => {
     const wrongs = [
-      wrong("f1", "2026-11-21", "Fizik", "Kuvvet ve Hareket"),
-      wrong("f2", "2026-11-21", "Fizik", "Kuvvet ve Hareket"),
+      wrong("f1", "2026-11-28", "Fizik", "Kuvvet ve Hareket"),
+      wrong("f2", "2026-11-28", "Fizik", "Kuvvet ve Hareket"),
     ];
     // 1. gün kullanıcı Fizik/Kuvvet ve Hareket yanlış analizini tamamlar.
     const complete = (date: string, slots: any[]) => {
       const hasWa = slots.some((s: any) => s.kind === "Yanlış analizi" && s.topic === "Kuvvet ve Hareket");
-      return hasWa && date === "2026-11-21" ? [done(date, "Fizik", "Kuvvet ve Hareket")] : [];
+      return hasWa && date === "2026-11-28" ? [done(date, "Fizik", "Kuvvet ve Hareket")] : [];
     };
     const { marks, perDay } = runDays({ wrongs, days: 7, complete });
     assert.deepEqual(Object.keys(marks).sort(), ["f1", "f2"], "tamamlanan yanlışlar işaretlenmedi");
-    assert.equal(marks.f1, "2026-11-21");
+    assert.equal(marks.f1, "2026-11-28");
     // 1. günden sonra bu yanlışlar için tekrar görev üretilmemeli.
-    for (const d of perDay.slice(1)) {
+    for (const d of perDay.filter((x) => x.date > "2026-11-28")) {
       assert.equal(d.waWrongIds.includes("f1"), false, `${d.date}: tamamlanan yanlış tekrar görevlendirildi`);
     }
   });

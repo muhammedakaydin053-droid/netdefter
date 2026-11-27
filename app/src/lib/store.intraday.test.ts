@@ -528,7 +528,7 @@ describe("intradayChange / planAffectingChange sınıflandırması", () => {
     }
     assert.equal(S.intradayChange({ studyMinutes: 300 }), false);
     assert.equal(S.planAffectingChange({ studyMinutes: 300 }), true);
-    assert.equal(S.intradayChange({ programStart: "2026-11-20" }), false);
+    assert.equal(S.intradayChange({ programStart: "2026-11-25" }), false);
   });
 });
 

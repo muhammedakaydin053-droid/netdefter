@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { examFieldLabel, topicCountLabel } from "../lib/field-labels.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dataDir = here;
@@ -132,5 +133,40 @@ describe("roadmap + guaranteed references", () => {
         assert.equal(Number(kimMatch[1] ?? kimMatch[2]), kim, `${file}: kimya kapısı sayısı yanlış`);
       }
     }
+  });
+});
+
+describe("aria-label tekilliği (erişilebilir alan etiketleri)", () => {
+  it("her müfredat satırı üç sayaç alanı için tekil etiket üretir", () => {
+    for (const field of ["total", "correct", "wrong"] as const) {
+      const labels = curriculum.map((r) => topicCountLabel(r, field));
+      assert.equal(new Set(labels).size, curriculum.length, `${field}: etiketler tekil olmalı`);
+    }
+  });
+
+  it("etiket sınav, ders, konu ve alt konuyu taşır", () => {
+    const row = { exam: "TYT", subject: "Türkçe", topic: "Sözcükte Anlam", subtopic: "Deyimler ve atasözleri" };
+    assert.equal(
+      topicCountLabel(row, "total"),
+      "TYT · Türkçe Sözcükte Anlam – Deyimler ve atasözleri soru sayısı",
+    );
+    assert.equal(
+      topicCountLabel({ ...row, exam: "AYT" }, "wrong"),
+      "AYT · Türkçe Sözcükte Anlam – Deyimler ve atasözleri yanlış sayısı",
+    );
+  });
+
+  it("deneme etiketi aynı alanı TYT/AYT ve satır bazında ayırır", () => {
+    const a = examFieldLabel("TYT", 0, { date: "2027-03-01", name: "" }, "Matematik doğru");
+    const b = examFieldLabel("AYT", 0, { date: "2027-03-01", name: "" }, "Matematik doğru");
+    const c = examFieldLabel("TYT", 1, { date: "2027-03-01", name: "" }, "Matematik doğru");
+    assert.notEqual(a, b);
+    assert.notEqual(a, c);
+    assert.equal(a, "TYT 1. deneme (2027-03-01) · Matematik doğru");
+    assert.equal(examFieldLabel("TYT", 0, { date: "", name: "" }, "Fen yanlış"), "TYT 1. deneme · Fen yanlış");
+    assert.equal(
+      examFieldLabel("AYT", 2, { date: "2027-04-01", name: "Deneme C" }, "Fizik doğru"),
+      "AYT 3. deneme (2027-04-01) – Deneme C · Fizik doğru",
+    );
   });
 });

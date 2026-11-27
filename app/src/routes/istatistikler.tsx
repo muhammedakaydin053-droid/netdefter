@@ -70,9 +70,9 @@ function IstatistikPage() {
                 <td className="px-3 py-2">{r.subject}</td>
                 <td className="px-3 py-2 font-medium">{r.topic}</td>
                 <td className="px-3 py-2 tabular-nums">{r.total || "—"}</td>
-                <td className="px-3 py-2 tabular-nums">{r.total ? r.correct : "—"}</td>
+                <td className="px-3 py-2 tabular-nums">{r.total && r.success != null ? r.correct : "—"}</td>
                 <td className="px-3 py-2 tabular-nums">{r.total ? r.wrong : "—"}</td>
-                <td className="px-3 py-2 tabular-nums">{r.total ? r.blank : "—"}</td>
+                <td className="px-3 py-2 tabular-nums">{r.blank ?? "—"}</td>
                 <td className="px-3 py-2 tabular-nums">{r.total ? formatNet(r.net) : "—"}</td>
                 <td className="px-3 py-2 tabular-nums">{formatPct(r.success)}</td>
               </tr>

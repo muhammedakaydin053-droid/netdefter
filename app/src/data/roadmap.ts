@@ -1,6 +1,7 @@
 import type { DailyRow, TopicRow, TytExam, AytExam } from "@/lib/types";
 import { lecturedKeys } from "@/lib/topic-link";
 import { tytNets, aytNets } from "@/lib/stats";
+import { isCompleteExam, type ExamCountRow } from "@/lib/calc";
 import { learningStage, explainStage, STAGE_LABEL, type LearningStage } from "@/lib/smart/progress";
 import { GARANTI_ROWS, STREAK_ROWS } from "@/data/guaranteed";
 
@@ -249,9 +250,26 @@ export function aytUnlocks(topics: TopicRow[], opts?: { daily?: readonly DailyRo
   };
 }
 
+/**
+ * Bir sınavın en son TAM ve GEÇERLİ denemesini seçer.
+ *
+ * Boş, kısmi ve geçersiz kayıtlar atlanır → önceki tam geçerli kayda dönülür;
+ * hiç yoksa `undefined`. Sıralama `date`, eşitlikte `id` sözlük sırasına göre
+ * yapıldığı için seçim deterministiktir. Kayıtlar SİLİNMEZ, yalnız seçilmezler.
+ */
+function pickLastComplete<T extends ExamCountRow & { date: string; id: string }>(
+  rows: T[],
+  exam: "TYT" | "AYT",
+): T | undefined {
+  return [...rows]
+    .filter((e) => e.date && isCompleteExam(exam, e))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
+    .at(-1);
+}
+
 export function lastExamNet(tytExams: TytExam[], aytExams: AytExam[]) {
-  const tyt = [...tytExams].filter((e) => e.date).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
-  const ayt = [...aytExams].filter((e) => e.date).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const tyt = pickLastComplete(tytExams, "TYT");
+  const ayt = pickLastComplete(aytExams, "AYT");
   return {
     tyt: tyt ? tytNets(tyt).total : null,
     ayt: ayt ? aytNets(ayt).total : null,
@@ -260,9 +278,16 @@ export function lastExamNet(tytExams: TytExam[], aytExams: AytExam[]) {
   };
 }
 
-/** TYT deneme: çekirdek matematiğin ~%40’ı bitince veya ilk deneme girilmişse. */
-export function tytMockReady(topics: TopicRow[], tytExams: TytExam[]) {
-  const mat = gateReady(topics, "Matematik", MAT_AYT_GATE);
+/**
+ * TYT deneme: çekirdek matematiğin ~%40’ı bitince veya ilk deneme girilmişse.
+ *
+ * `daily` verilirse "anlatıldı" ölçütü günlük konu anlatımı kayıtlarını da
+ * kapsar (planlama kapısıyla aynı kaynak). Verilmezse davranış eskisi gibi
+ * yalnız `TopicRow.status` üzerinden hesaplanır.
+ */
+export function tytMockReady(topics: TopicRow[], tytExams: TytExam[], daily?: readonly DailyRow[]) {
+  const lectured = daily ? lecturedKeys(topics, daily) : undefined;
+  const mat = gateReady(topics, "Matematik", MAT_AYT_GATE, lectured);
   if (tytExams.some((e) => e.date && (e.turD != null || e.matD != null))) return true;
   return mat.done / mat.total >= 0.4;
 }
@@ -284,8 +309,22 @@ function subjectCoverageOf(topics: TopicRow[], exam: string, subject: string): n
   return mastered / byTopic.size;
 }
 
+/** AYT deneme kararının gerekçeli çıktısı (bkz. `aytMockStatus`). */
+export interface AytMockStatus {
+  /** Tam AYT denemesi bugün yerleştirilebilir mi? */
+  ready: boolean;
+  /** AYT derslerinin ortalama konu kapsamı (0–1). */
+  coverage: number;
+  /** Açık AYT kapısı sayısı (Mat/Fiz/Kim/Bio). */
+  openGates: number;
+  /** Son TAM TYT denemesinin neti; kayıt yoksa `null`. */
+  net: number | null;
+  /** Hazır değilse gerçek engel; hazırsa `null`. */
+  reason: "coverage" | "net" | null;
+}
+
 /**
- * AYT deneme hazırlığı: AYT konu kapsamı ve kapılar.
+ * AYT deneme hazırlığı: AYT konu kapsamı ve kapılar — kararın tek kaynağı.
  *
  * Eski koşul "son TYT net ≥ 70" idi. Veri bulunmaması (hiç sonuç girilmemesi)
  * başarısızlık gibi yorumlanıyor ve AYT denemeleri hiç açılmıyordu. Artık kapı
@@ -297,29 +336,46 @@ function subjectCoverageOf(topics: TopicRow[], exam: string, subject: string): n
  *    TAMAMEN kapatılmaz; kapsam yeterliyse yine de açılır (veri yokluğu ile
  *    düşük başarı ayrı durumlardır; düşük net yalnızca geciktirir).
  *  - AYT kapsamı yetersizse erken dönemde zorla deneme yerleştirilmez.
+ *
+ * `daily` verilirse kapılar planlama kapısıyla AYNI kaynaktan (`lecturedKeys`,
+ * yani `TopicRow.status` + günlük "Konu anlatımı" kayıtları) hesaplanır; motor
+ * (`engine.ts`) bu parametreyi geçtiği için ekran ile plan çelişmez. `daily`
+ * verilmezse eski davranış (yalnız `status`) korunur.
  */
+export function aytMockStatus(
+  topics: TopicRow[],
+  tytExams: TytExam[],
+  aytExams: AytExam[],
+  daily?: readonly DailyRow[],
+): AytMockStatus {
+  const u = aytUnlocks(topics, daily ? { daily } : undefined);
+  const openGates = [u.mat.ready, u.fiz.ready, u.kim.ready, u.bio.ready].filter(Boolean).length;
+  const aytSubjects = [...new Set(topics.filter((t) => t.exam === "AYT").map((t) => t.subject))];
+  const coverage = aytSubjects.length
+    ? aytSubjects.reduce((acc, s) => acc + subjectCoverageOf(topics, "AYT", s), 0) /
+      aytSubjects.length
+    : 0;
+  const net = lastExamNet(tytExams, aytExams).tyt;
+  const base = { coverage, openGates, net };
+  // Faz 5B: kapılar "anlatıldı" ölçütüyle daha erken açılır. AYT tam denemesi
+  // yine de bir taban kapsam ister; aksi hâlde AYT henüz %3 işlenmişken tam
+  // deneme yerleşip TYT önceliğini bozuyordu.
+  const coverageReady = coverage >= 0.25 || (openGates >= 2 && coverage >= 0.15);
+  if (!coverageReady) return { ...base, ready: false, reason: "coverage" };
+  // Düşük TYT neti (veri VARSA ve < 70) tam AYT denemesini geciktirir; veri
+  // yokluğu engel değildir.
+  if (net != null && net < 70 && coverage < 0.5) return { ...base, ready: false, reason: "net" };
+  return { ...base, ready: true, reason: null };
+}
+
+/** Kararın boolean hâli — formül tek yerde kalsın diye `aytMockStatus`e delege eder. */
 export function aytMockReady(
   topics: TopicRow[],
   tytExams: TytExam[],
   aytExams: AytExam[],
   daily?: readonly DailyRow[],
 ) {
-  const u = aytUnlocks(topics, daily ? { daily } : undefined);
-  const openGates = [u.mat.ready, u.fiz.ready, u.kim.ready, u.bio.ready].filter(Boolean).length;
-  const aytSubjects = [...new Set(topics.filter((t) => t.exam === "AYT").map((t) => t.subject))];
-  const cov = aytSubjects.length
-    ? aytSubjects.reduce((acc, s) => acc + subjectCoverageOf(topics, "AYT", s), 0) / aytSubjects.length
-    : 0;
-  // Faz 5B: kapılar "anlatıldı" ölçütüyle daha erken açılır. AYT tam denemesi
-  // yine de bir taban kapsam ister; aksi hâlde AYT henüz %3 işlenmişken tam
-  // deneme yerleşip TYT önceliğini bozuyordu.
-  const coverageReady = cov >= 0.25 || (openGates >= 2 && cov >= 0.15);
-  if (!coverageReady) return false;
-  // Düşük TYT neti (veri VARSA ve < 70) tam AYT denemesini geciktirir; veri
-  // yokluğu engel değildir.
-  const nets = lastExamNet(tytExams, aytExams);
-  if (nets.tyt != null && nets.tyt < 70 && cov < 0.5) return false;
-  return true;
+  return aytMockStatus(topics, tytExams, aytExams, daily).ready;
 }
 
 export function isGaranti(exam: string, subject: string, topic: string) {
@@ -343,7 +399,7 @@ export const ROADMAP_PHASES = [
   {
     id: "mocks",
     title: "Denemeler",
-    body: "TYT deneme: çekirdek matematiğin ~%40’ı veya ilk deneme kaydı. AYT deneme: son TYT net 70+. Cumartesi deneme; pazar hafif (tekrar + paragraf, yeni konu yok).",
+    body: "TYT deneme: çekirdek matematiğin ~%40’ı veya ilk deneme kaydı. AYT deneme: AYT konu kapsamı yeterli olunca (düşük TYT neti yalnızca geciktirir). Cumartesi deneme; pazar hafif (tekrar + paragraf, yeni konu yok).",
   },
   {
     id: "sustain",

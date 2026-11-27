@@ -361,7 +361,7 @@ function snapshot(s: AppState): DataSnapshot {
  * Kayıtlı (persist) ayarların sürümü. Bir kayıtta bu sürümden eski bir `version`
  * görülürse `migratePersistedState` çalışır.
  */
-export const PERSIST_VERSION = 9;
+export const PERSIST_VERSION = 10;
 
 /**
  * `merge` ile `onRehydrateStorage` arasındaki tek seferlik onarım sinyali.
@@ -389,8 +389,10 @@ export const V6_PROGRAM_START = "2026-11-13";
 export const V7_PROGRAM_START = "2026-11-16";
 /** v8 varsayılanı (artık eski): 17.11.2026 Salı program başlangıcı. */
 export const V8_PROGRAM_START = "2026-11-17";
-/** Güncel varsayılan: 20.11.2026 Cuma program başlangıcı. */
-export const MIGRATED_PROGRAM_START = "2026-11-20";
+/** v9 varsayılanı (artık eski): 26.11.2026 Perşembe program başlangıcı. */
+export const V9_PROGRAM_START = "2026-11-26";
+/** Güncel varsayılan: 27.11.2026 Cuma program başlangıcı. */
+export const MIGRATED_PROGRAM_START = "2026-11-27";
 
 /**
  * Eski kayıtlı durumu güncel şemaya taşır — SAF ve tek seferlik.
@@ -398,7 +400,7 @@ export const MIGRATED_PROGRAM_START = "2026-11-20";
  * Sürümlü zincir, `programStart` TAM OLARAK eski bir varsayılana eşitse
  * ilerletilir: v0 (`2026-11-01`) → v1 (`2026-11-04`) → v2 (`2026-11-05`)
  * → v3 (`2026-11-09`) → v4 (`2026-11-10`) → v5 (`2026-11-11`) → v6 (`2026-11-13`)
- * → v7 (`2026-11-16`) → v8 (`2026-11-17`) → v9 (`2026-11-20`).
+ * → v7 (`2026-11-16`) → v8 (`2026-11-17`) → v9 (`2026-11-26`) → v10 (`2026-11-27`).
  * Kullanıcı başka bir tarihe elle ayarladıysa DOKUNULMAZ; aksi hâlde kişisel plan
  * bozulurdu.
  *
@@ -415,6 +417,9 @@ export function migratePersistedState(persisted: unknown, fromVersion: number): 
 
   if (fromVersion >= PERSIST_VERSION) return p;
 
+  // Takvim kaydırması yalnız eski varsayılanı taşıyan kayıtlarda olur; frozen
+  // plan yalnız o zaman geçersizdir (bkz. `updateSettings` planAffectingKeys).
+  let programStartMoved = false;
   const rawSettings = p.settings;
   if (rawSettings && typeof rawSettings === "object") {
     const settings = { ...(rawSettings as Record<string, unknown>) };
@@ -434,9 +439,20 @@ export function migratePersistedState(persisted: unknown, fromVersion: number): 
     if (settings.programStart === V6_PROGRAM_START) settings.programStart = V7_PROGRAM_START;
     // v7 -> v8: önceki program başlangıcı (17.11.2026 Salı).
     if (settings.programStart === V7_PROGRAM_START) settings.programStart = V8_PROGRAM_START;
-    // v8 -> v9: yeni program başlangıcı (20.11.2026 Cuma).
-    if (settings.programStart === V8_PROGRAM_START) settings.programStart = MIGRATED_PROGRAM_START;
+    // v8 -> v9: program başlangıcı (26.11.2026 Perşembe).
+    if (settings.programStart === V8_PROGRAM_START) settings.programStart = V9_PROGRAM_START;
+    // v9 -> v10: takvim +1 gün (27.11.2026 Cuma).
+    if (settings.programStart === V9_PROGRAM_START) {
+      settings.programStart = MIGRATED_PROGRAM_START;
+      programStartMoved = true;
+    }
     p.settings = settings;
+  }
+  if (programStartMoved) {
+    // Eski pariteyle üretilmiş gelecek planlar korunmamalı: pencere ve çıpası
+    // TEK BİRİM olarak temizlenir (bkz. `updateSettings`, `replanProgram`).
+    p.frozenPlan = {};
+    p.frozenPlanFrom = "";
   }
   return p;
 }

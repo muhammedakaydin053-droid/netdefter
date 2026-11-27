@@ -35,8 +35,8 @@ describe("buildTimeline", () => {
     const final = timeline.at(-1);
     assert.ok(final);
     assert.equal(final.newTopics, false);
-    // Son dönem hedefi (gapFill) ile sınav arası: 13 Mayıs – 19 Haziran.
-    assert.equal(final.from, "2027-05-17");
+    // Son dönem hedefi (gapFill) ile sınav arası: 18 Mayıs – 19 Haziran.
+    assert.equal(final.from, "2027-05-18");
     // deneme fazı da yeni konu açmaz
     assert.equal(timeline.at(-2)?.newTopics, false);
   });
@@ -44,7 +44,7 @@ describe("buildTimeline", () => {
   it("anchors phase boundaries to the user's target dates", () => {
     assert.deepEqual(
       timeline.map((p) => p.from),
-      ["2026-10-28", "2027-02-15", "2027-04-23", "2027-05-07", "2027-05-17"],
+      ["2026-10-28", "2027-02-16", "2027-04-24", "2027-05-08", "2027-05-18"],
     );
   });
 

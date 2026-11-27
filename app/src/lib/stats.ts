@@ -1,4 +1,4 @@
-import { blankOf, netOf, n, pctOf, sanitizeCounts } from "@/lib/calc";
+import { aggregateTopicCounts, netOf, n, sanitizeCounts, topicCounts } from "@/lib/calc";
 import type { TopicRow, TytExam, AytExam, DailyRow, Status } from "@/lib/types";
 import { AYT_SUBJECTS, TYT_SUBJECTS } from "@/lib/types";
 
@@ -8,11 +8,8 @@ function safeCounts(t: Pick<TopicRow, "total" | "correct" | "wrong">) {
 }
 
 export function topicDerived(t: TopicRow) {
-  const { total, correct, wrong } = safeCounts(t);
-  const blank = blankOf(total, correct, wrong);
-  const net = total == null ? null : netOf(correct, wrong);
-  const pct = pctOf(correct, total);
-  return { blank, net, pct };
+  const c = topicCounts(t);
+  return { blank: c.blank, net: c.net, pct: c.success };
 }
 
 export function examBlock(topics: TopicRow[], exam: "TYT" | "AYT") {
@@ -22,8 +19,9 @@ export function examBlock(topics: TopicRow[], exam: "TYT" | "AYT") {
   const totalQ = safe.reduce((a, c) => a + n(c.total), 0);
   const correct = safe.reduce((a, c) => a + n(c.correct), 0);
   const wrong = safe.reduce((a, c) => a + n(c.wrong), 0);
-  const blank = safe.reduce((a, c) => a + (blankOf(c.total, c.correct, c.wrong) ?? 0), 0);
-  const net = safe.reduce((a, c) => a + (c.total == null ? 0 : n(netOf(c.correct, c.wrong))), 0);
+  // Ham sayaçlar toplanır; türetilmiş değerler ortak toplayıcıdan gelir:
+  // soru verisi olan bir satırda doğru bilinmiyorsa başarı/net/boş null kalır.
+  const agg = aggregateTopicCounts(rows);
   const done = count("Bitti");
   return {
     total: rows.length,
@@ -35,9 +33,9 @@ export function examBlock(topics: TopicRow[], exam: "TYT" | "AYT") {
     totalQ,
     correct,
     wrong,
-    blank,
-    net,
-    success: totalQ ? Math.min(1, correct / totalQ) : null,
+    blank: agg.blank,
+    net: agg.net,
+    success: agg.success,
   };
 }
 
@@ -47,16 +45,15 @@ export function subjectProgress(topics: TopicRow[]) {
     for (const subject of subjects) {
       const rows = topics.filter((t) => t.exam === exam && t.subject === subject);
       const done = rows.filter((t) => t.status === "Bitti").length;
-      const safe = rows.map(safeCounts);
-      const totalQ = safe.reduce((a, c) => a + n(c.total), 0);
-      const correct = safe.reduce((a, c) => a + n(c.correct), 0);
+      // Konu bitirme oranı ham veriye dayanır; yalnız başarı ortak kurala bağlı.
+      const success = aggregateTopicCounts(rows).success;
       list.push({
         exam,
         subject,
         total: rows.length,
         done,
         progress: rows.length ? done / rows.length : 0,
-        success: totalQ ? Math.min(1, correct / totalQ) : null,
+        success,
       });
     }
   };
@@ -66,25 +63,27 @@ export function subjectProgress(topics: TopicRow[]) {
 }
 
 export function topicAggregates(topics: TopicRow[]) {
-  const map = new Map<
-    string,
-    { exam: "TYT" | "AYT"; subject: string; topic: string; total: number; correct: number; wrong: number }
-  >();
+  const groups = new Map<string, { exam: "TYT" | "AYT"; subject: string; topic: string; rows: TopicRow[] }>();
   for (const t of topics) {
-    const c = safeCounts(t);
     const key = `${t.exam}|${t.subject}|${t.topic}`;
-    const cur = map.get(key) ?? { exam: t.exam, subject: t.subject, topic: t.topic, total: 0, correct: 0, wrong: 0 };
-    cur.total += n(c.total);
-    cur.correct += n(c.correct);
-    cur.wrong += n(c.wrong);
-    map.set(key, cur);
+    const g = groups.get(key) ?? { exam: t.exam, subject: t.subject, topic: t.topic, rows: [] };
+    g.rows.push(t);
+    groups.set(key, g);
   }
-  return [...map.values()].map((r) => ({
-    ...r,
-    blank: r.total ? Math.max(0, r.total - r.correct - r.wrong) : 0,
-    net: r.total ? Math.max(0, r.correct - r.wrong / 4) : 0,
-    success: r.total ? Math.min(1, r.correct / r.total) : null,
-  }));
+  return [...groups.values()].map(({ exam, subject, topic, rows }) => {
+    const agg = aggregateTopicCounts(rows);
+    return {
+      exam,
+      subject,
+      topic,
+      total: agg.total,
+      correct: agg.correct,
+      wrong: agg.wrong,
+      blank: agg.blank,
+      net: agg.net,
+      success: agg.success,
+    };
+  });
 }
 
 export function tytNets(e: TytExam) {
@@ -111,12 +110,30 @@ export function aytNets(e: AytExam) {
   return { mat, fiz, kim, bio, total };
 }
 
+/**
+ * Günlük kayıttaki doğru sayısı. `correct` girilmemişse yalnız `wrong` ile
+ * tutarlı biçimde türetilebiliyorsa (`questions >= wrong`) hesaplanır; aksi
+ * hâlde `null` döner — "başarı bilinmiyor", "0 doğru" değildir.
+ */
+export function dailyCorrect(row: Pick<DailyRow, "questions" | "correct" | "wrong">): number | null {
+  if (row.correct != null) return Math.max(0, n(row.correct));
+  if (row.wrong == null) return null;
+  const q = n(row.questions);
+  const w = n(row.wrong);
+  if (q <= 0 || w < 0 || w > q) return null;
+  return q - w;
+}
+
 export function dailyTotals(rows: DailyRow[], fromISO: string, toISO: string) {
   const slice = rows.filter((r) => r.date >= fromISO && r.date <= toISO);
   return {
     minutes: slice.reduce((a, r) => a + n(r.minutes), 0),
     questions: slice.reduce((a, r) => a + n(r.questions), 0),
-    net: slice.reduce((a, r) => a + n(netOf(r.correct, r.wrong)), 0),
+    // Başarısı bilinmeyen satır nete katılmaz (eksik veri = başarısızlık değil).
+    net: slice.reduce((a, r) => {
+      const correct = dailyCorrect(r);
+      return correct == null ? a : a + n(netOf(correct, r.wrong));
+    }, 0),
     count: slice.length,
   };
 }

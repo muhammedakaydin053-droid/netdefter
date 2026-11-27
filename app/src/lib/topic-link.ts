@@ -13,6 +13,12 @@
  * Hiçbiri kesin değilse anahtar üretilmez. "İki sınava birden yaz" varsayılanı
  * YOKTUR; iki anahtar yalnız `topicRefs` ile kullanıcı açıkça seçtiğinde döner.
  *
+ * KİMLİK–MÜFREDAT TUTARLILIĞI: yapısal olarak geçerli bir kimlik, canlı
+ * müfredattaki sınavı yanlış yazıyorsa (ör. `TYT|Matematik|Türev`, Türev yalnız
+ * AYT'de) `mismatch` sayılır ve anahtar üretilmez; hayalet anahtar planlamada
+ * sessiz bir "anlatıldı" kaydı yaratırdı. Çift iki sınavda da varsa (belirsiz)
+ * ya da müfredatta hiç yoksa (arşiv) bu denetim uygulanmaz.
+ *
  * Modül SAF ve DETERMİNİSTİKTİR: store, React veya motor bağımlılığı yoktur;
  * girdiyi değiştirmez, yalnız okur.
  */
@@ -119,6 +125,19 @@ function examsOf(topics: readonly TopicRow[], subject: string, topic: string): E
 }
 
 /**
+ * Kimliğin sınavı canlı müfredatla çelişiyor mu?
+ *
+ * Yalnız "çift tek sınavda var ve kimlik öbür sınavı gösteriyor" durumunda true.
+ * Çift iki sınavda da varsa (zaten karantina) ya da müfredatta hiç yoksa
+ * (arşivlenmiş/eski konu) denetim uygulanmaz: eski davranış korunur.
+ */
+function examConflict(key: string, topics: readonly TopicRow[]): boolean {
+  const [exam, subject, topic] = key.split("|");
+  const exams = examsOf(topics, subject, topic);
+  return exams.length === 1 && exams[0] !== exam;
+}
+
+/**
  * Bir günlük kaydının konu anahtarlarını çözer.
  *
  * Kurallar (sırayla):
@@ -129,10 +148,12 @@ function examsOf(topics: readonly TopicRow[], subject: string, topic: string): E
  *  5. Yalnız `topicId` varsa geçerliyse tek anahtar.
  *  6. İkisi de yoksa müfredat: tek sınav → o sınav; iki sınav → `ambiguous`;
  *     hiç yok → `unknown`.
+ *  7. Kimliğin/referansın sınavı canlı müfredatla çelişiyorsa `mismatch`.
  *
- * `topics` güncel (canlı) müfredattır; yalnız 6. kuralda kullanılır. Kimlik
- * alanlarının müfredatta hâlâ var olması aranmaz (arşivlenmiş konu da geçerli
- * bir referanstır); bu, `topicRefs`/`topicId` için yapısal doğrulamayla sınırlıdır.
+ * `topics` güncel (canlı) müfredattır; 6. kuralda bağlama, 7. kuralda sınav
+ * tutarlılığı için okunur. Kimlik alanlarının müfredatta hâlâ var olması
+ * ARANMAZ (arşivlenmiş konu da geçerli referanstır): 7. kural yalnız çiftin
+ * canlı müfredatta TEK sınavda bulunduğu durumda devreye girer.
  */
 export function resolveTopicKeys(row: LinkInput, topics: readonly TopicRow[]): LinkResult {
   const subject = typeof row.subject === "string" ? row.subject : "";
@@ -149,6 +170,10 @@ export function resolveTopicKeys(row: LinkInput, topics: readonly TopicRow[]): L
     if (refs.ok && id.ok) {
       // Uyum: `topicId`'nin konusu seçilen referanslardan biri olmalı.
       if (!refs.value.includes(id.value)) return { keys: [], source: "none", reason: "mismatch" };
+      // Sınav/müfredat tutarlılığı: yanlış sınavlı kimlik hayalet anahtar üretmez.
+      if (refs.value.some((k) => examConflict(k, topics))) {
+        return { keys: [], source: "none", reason: "mismatch" };
+      }
       return { keys: [...refs.value], source: "topicRefs" };
     }
     // En az biri bozuk: hiçbiri kullanılmaz; bozukluk nedeni bildirilir.
@@ -158,11 +183,17 @@ export function resolveTopicKeys(row: LinkInput, topics: readonly TopicRow[]): L
   }
 
   if (refs) {
-    return refs.ok ? { keys: [...refs.value], source: "topicRefs" } : { keys: [], source: "none", reason: refs.reason };
+    if (!refs.ok) return { keys: [], source: "none", reason: refs.reason };
+    if (refs.value.some((k) => examConflict(k, topics))) {
+      return { keys: [], source: "none", reason: "mismatch" };
+    }
+    return { keys: [...refs.value], source: "topicRefs" };
   }
 
   if (id) {
-    return id.ok ? { keys: [id.value], source: "topicId" } : { keys: [], source: "none", reason: id.reason };
+    if (!id.ok) return { keys: [], source: "none", reason: id.reason };
+    if (examConflict(id.value, topics)) return { keys: [], source: "none", reason: "mismatch" };
+    return { keys: [id.value], source: "topicId" };
   }
 
   const exams = examsOf(topics, subject, topic);
@@ -192,15 +223,24 @@ export interface GateResult {
  * `resolveTopicKeys` veri kimliğini çözer; bu fonksiyon onu planlama kapısına
  * çevirir. Aradaki tek fark, kimliği kullanılamayan kayıtlarda müfredatın
  * güvenli bağlama sunmasıdır:
- *  - çift tek sınavda → o sınav (karar: tek sınavlı eski kayıt güvenle bağlanır),
+ *  - çift tek sınavda → o sınav (karar: KİMLİKSİZ eski kayıt güvenle bağlanır),
  *  - çift iki sınavda → iki anahtar da TUTULUR (karantina), atama yapılmaz,
  *  - çift yok → hiçbir anahtar (tahmin yok).
+ *
+ * Açık kimlik taşıyan ama çelişen (`mismatch`) kayıtlar bu bağlamaya GİRMEZ;
+ * hiçbir anahtar üretmez, `unresolvedLectures` listesinde görünür.
  *
  * Veri DEĞİŞTİRİLMEZ; yalnız planlama yorumu üretilir.
  */
 export function gateKeys(row: LinkInput, topics: readonly TopicRow[]): GateResult {
   const resolved = resolveTopicKeys(row, topics);
   if (resolved.keys.length > 0) return { keys: resolved.keys, held: false };
+
+  // AÇIK KİMLİK ÇELİŞKİSİ: yapısal kimlik var ama müfredatla/satırla çelişiyorsa
+  // müfredat bağlaması YAPILMAZ. Aksi hâlde "AYT|Matematik|Temel Kavramlar"
+  // gibi yanlış sınav yazan bir kayıt sessizce TYT anlatımı sayılırdı.
+  // Kimliksiz ve bozuk (legacy) kayıtlar aşağıdaki güvenli bağlamayı kullanır.
+  if (resolved.reason === "mismatch") return { keys: [], held: false, reason: "mismatch" };
 
   const subject = typeof row.subject === "string" ? row.subject : "";
   const topic = typeof row.topic === "string" ? row.topic : "";

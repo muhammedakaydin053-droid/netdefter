@@ -12,10 +12,13 @@
  */
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createServer, type ViteDevServer } from "vite";
 
 let server: ViteDevServer;
 let S: any;
+const START = process.env.PS_OVERRIDE ?? "2026-11-27";
 let E: any;
 let R: any;
 let MP: any;
@@ -23,7 +26,10 @@ let MP: any;
 const DAY = 86400000;
 const ONGOING = new Set(["Paragraf", "Problemler"]);
 const CAP: Record<string, number> = { "2026-11": 330, "2026-12": 390 };
-const TYT_TARGET = "2027-02-08";
+// 2027-02-08 bir TYT bitiş hedefi DEĞİLDİR: üretimdeki AYT_GATE_SAFETY_DATE
+// (engine.ts:27) — AYT kapısının "safety" nedeniyle zorla açıldığı tarihtir.
+// Standart simülasyonda ölçülen TYT bitişi 2027-02-10; iki günlük pay ile 02-12.
+const TYT_TARGET = "2027-02-12";
 const AYT_TARGET = "2027-04-23";
 const addDays = (d: string, n: number) =>
   new Date(Date.parse(d + "T12:00:00Z") + n * DAY).toISOString().slice(0, 10);
@@ -162,7 +168,7 @@ describe("ortak TYT/AYT konusu yanlış sınava bağlanmaz", () => {
   it("TYT anlatımı AYT anahtarı üretmez", () => {
     const topics = S.seedTopics();
     const daily = [{
-      id: "d1", date: "2026-11-20", subject: "Matematik", topic: "Fonksiyonlar",
+      id: "d1", date: "2026-11-25", subject: "Matematik", topic: "Fonksiyonlar",
       kind: "Konu anlatımı", minutes: 55, questions: null, correct: null, wrong: null, note: "",
       topicRefs: ["TYT|Matematik|Fonksiyonlar"],
     }];
@@ -180,7 +186,7 @@ describe("Bitti + total=0 konu pratik alabilir", () => {
         ? { ...t, status: "Bitti", total: null, correct: null, wrong: null }
         : t,
     );
-    const plan = E.buildDailyPlan(topics, [], [], [], [], st().settings, [], "2026-11-20");
+    const plan = E.buildDailyPlan(topics, [], [], [], [], st().settings, [], START);
     const slot = plan.slots.find(
       (s: any) => s.subject === "Matematik" && s.topic === "Temel Kavramlar" && s.kind === "Soru çözümü",
     );
@@ -209,9 +215,17 @@ describe("ikinci tüketici — gerçek AYT anlatımı", () => {
   it("en yeni tarih kazanır", () => {
     const m = E.lastLectureBySubject(S.seedTopics(), [
       lecture({ id: "a", date: "2026-12-01", topicRefs: ["AYT|Matematik|Fonksiyonlar"] }),
-      lecture({ id: "b", date: "2027-01-05", topicRefs: ["AYT|Matematik|Kümeler"] }),
+      // Kimlik ile satırın dersi/konusu TUTARLI olmalı (F3b: çelişen kimlik çözülmez).
+      lecture({ id: "b", date: "2027-01-05", topic: "Kümeler", topicRefs: ["AYT|Matematik|Kümeler"] }),
     ]);
     assert.equal(m.get("Matematik"), "2027-01-05");
+  });
+
+  it("satırıyla çelişen açık kimlik son anlatım tarihine sayılmaz (F3b)", () => {
+    const m = E.lastLectureBySubject(S.seedTopics(), [
+      lecture({ id: "b", date: "2027-01-05", topicRefs: ["AYT|Matematik|Kümeler"] }),
+    ]);
+    assert.equal(m.get("Matematik"), undefined);
   });
 });
 
@@ -285,7 +299,7 @@ function simulate(sc: Scenario): RunResult {
   const stuck = new Set(tytGroups.slice(0, sc.stuckTyt ?? 0));
 
   for (let i = 0; ; i++) {
-    const date = addDays("2026-11-20", i);
+    const date = addDays(START, i);
     if (date > "2027-06-20") break;
     const s = st();
     const plan = E.buildDailyPlan(
@@ -431,5 +445,234 @@ describe("213 gün — öğrenci senaryoları", () => {
     assert.ok(r.never.TYT >= 4, "takılı TYT konuları gerçekten takılı olmalı");
     assert.equal(r.duplicates, 0);
     assert.equal(r.capacity.over, 0);
+  });
+});
+
+// ------------------------------------------- aytMockStatus (tek kaynak)
+
+describe("aytMockStatus — AYT deneme kararının tek kaynağı", () => {
+  const SUBJECTS = ["Matematik", "Fizik", "Kimya", "Biyoloji"];
+  const PER_SUBJECT = 20;
+
+  /** Her AYT dersinde ilk `k` konu "öğrenildi"; kapsam tam olarak k / PER olur. */
+  const aytTopics = (k: number) => {
+    const rows: any[] = [];
+    for (const subject of SUBJECTS) {
+      for (let i = 0; i < PER_SUBJECT; i += 1) {
+        const mastered = i < k;
+        const topic = `${subject} konu ${i + 1}`;
+        rows.push({
+          id: `AYT|${subject}|${topic}|alt`,
+          exam: "AYT",
+          subject,
+          topic,
+          subtopic: "alt",
+          status: mastered ? "Bitti" : "Başlamadım",
+          total: mastered ? 20 : null,
+          correct: mastered ? 16 : null,
+          wrong: mastered ? 4 : null,
+          lastStudy: "",
+          reviewDate: "",
+          source: "",
+          note: "",
+        });
+      }
+    }
+    return rows;
+  };
+
+  /** TYT kapı konuları "anlatıldı" (durum tabanlı); `daily` gerekmez. */
+  const tytGates = (subjects: string[]) => {
+    const rows: any[] = [];
+    for (const subject of subjects) {
+      const names = subject === "Matematik" ? R.MAT_AYT_GATE : R.FIZ_AYT_GATE;
+      for (const name of names) {
+        rows.push({
+          id: `TYT|${subject}|${name}|alt`,
+          exam: "TYT",
+          subject,
+          topic: name,
+          subtopic: "alt",
+          status: "Çalışıyorum",
+          total: null,
+          correct: null,
+          wrong: null,
+          lastStudy: "",
+          reviewDate: "",
+          source: "",
+          note: "",
+        });
+      }
+    }
+    return rows;
+  };
+
+  /** Netleri tam bilinen TYT satırları: [turD, turY, matD, matY, sosD, sosY, fenD, fenY]. */
+  const NET_ROWS: Record<string, number[]> = {
+    "60": [25, 0, 20, 0, 10, 0, 5, 0],
+    "69.75": [30, 1, 25, 0, 10, 0, 5, 0],
+    "70": [30, 0, 25, 0, 10, 0, 5, 0],
+    "77.75": [30, 5, 25, 5, 15, 3, 12, 4],
+  };
+  const tyt = (net: string | null) => {
+    if (net == null) return [];
+    const [turD, turY, matD, matY, sosD, sosY, fenD, fenY] = NET_ROWS[net];
+    return [{ id: "t1", date: "2027-03-01", name: "", turD, turY, matD, matY, sosD, sosY, fenD, fenY, note: "" }];
+  };
+
+  const status = (k: number, gates: string[], net: string | null) =>
+    R.aytMockStatus([...aytTopics(k), ...tytGates(gates)], tyt(net), []);
+
+  it("1) kapsam yetersiz + TYT neti yok → coverage", () => {
+    const st = status(0, [], null);
+    assert.equal(st.reason, "coverage");
+    assert.equal(st.ready, false);
+    assert.equal(st.coverage, 0);
+    assert.equal(st.openGates, 0);
+    assert.equal(st.net, null);
+  });
+
+  it("2) kapsam yetersiz + TYT neti 77.75 → coverage (net suçlanmaz)", () => {
+    const st = status(4, [], "77.75"); // %20: kapsam eşiğinin altı, 0 kapı
+    assert.equal(st.reason, "coverage");
+    assert.equal(st.net, 77.75);
+  });
+
+  it("3) kapsam yeterli + TYT neti 60 + kapsam %50 altında → net", () => {
+    const st = status(6, [], "60"); // %30
+    assert.equal(st.reason, "net");
+    assert.equal(st.ready, false);
+    assert.equal(st.net, 60);
+  });
+
+  it("4) kapsam yeterli + TYT neti 77.75 → null", () => {
+    const st = status(7, [], "77.75");
+    assert.equal(st.reason, null);
+    assert.equal(st.ready, true);
+  });
+
+  it("5) kapsam %50 + TYT neti 60 → null (düşük net geciktirmez)", () => {
+    const st = status(10, [], "60");
+    assert.equal(st.coverage, 0.5);
+    assert.equal(st.reason, null);
+    assert.equal(st.ready, true);
+  });
+
+  it("6) kapsam yeterli + TYT neti yok → null (veri yokluğu engel değil)", () => {
+    const st = status(6, [], null);
+    assert.equal(st.net, null);
+    assert.equal(st.reason, null);
+    assert.equal(st.ready, true);
+  });
+
+  it("sınır: %15 tam eşik iki kapıyla açar, tek kapıyla açmaz", () => {
+    const two = status(3, ["Matematik", "Fizik"], null);
+    assert.equal(two.coverage, 0.15);
+    assert.equal(two.openGates, 2);
+    assert.equal(two.reason, null);
+    const one = status(3, ["Matematik"], null);
+    assert.equal(one.openGates, 1);
+    assert.equal(one.reason, "coverage");
+  });
+
+  it("sınır: %25 tam eşik kapısız açar, %10 iki kapıyla açmaz", () => {
+    assert.equal(status(5, [], null).coverage, 0.25);
+    assert.equal(status(5, [], null).reason, null);
+    assert.equal(status(2, ["Matematik", "Fizik"], null).reason, "coverage");
+  });
+
+  it("sınır: net 70 engellemez, 69.75 engeller (karşılaştırma yönü korunur)", () => {
+    const at70 = status(6, [], "70");
+    assert.equal(at70.net, 70);
+    assert.equal(at70.reason, null);
+    const below = status(6, [], "69.75");
+    assert.equal(below.net, 69.75);
+    assert.equal(below.reason, "net");
+  });
+
+  it("sınır: kapsam %50'nin hemen altında net engeli sürer", () => {
+    assert.equal(status(9, [], "60").coverage, 0.45);
+    assert.equal(status(9, [], "60").reason, "net");
+    assert.equal(status(10, [], "60").reason, null);
+  });
+
+  it("7) her senaryoda aytMockReady === aytMockStatus().ready", () => {
+    for (const k of [0, 2, 3, 5, 6, 9, 10, 20]) {
+      for (const gates of [[], ["Matematik"], ["Matematik", "Fizik"]]) {
+        for (const net of [null, "60", "69.75", "70", "77.75"]) {
+          const topics = [...aytTopics(k), ...tytGates(gates)];
+          const st = R.aytMockStatus(topics, tyt(net), []);
+          assert.equal(
+            R.aytMockReady(topics, tyt(net), []),
+            st.ready,
+            `k=${k} gates=${gates.length} net=${net}`,
+          );
+        }
+      }
+    }
+  });
+
+  it("10) kapı sayısı aytUnlocks ile aynı girdiden gelir", () => {
+    for (const gates of [[], ["Matematik"], ["Matematik", "Fizik"], ["Matematik", "Fizik", "Kimya"]]) {
+      const topics = [...aytTopics(6), ...tytGates(gates)];
+      const u = R.aytUnlocks(topics);
+      const open = [u.mat.ready, u.fiz.ready, u.kim.ready, u.bio.ready].filter(Boolean).length;
+      assert.equal(R.aytMockStatus(topics, [], []).openGates, open, `gates=${gates.length}`);
+    }
+  });
+
+  it("formül korundu: eski karar koduyla ızgarada birebir aynı", () => {
+    // Bağımsız yeniden yazım (eski gövde): kapsam ortalaması + kapı eşiği + net.
+    const legacyReady = (topics: any[], tytExams: any[]) => {
+      const u = R.aytUnlocks(topics);
+      const openGates = [u.mat.ready, u.fiz.ready, u.kim.ready, u.bio.ready].filter(Boolean).length;
+      const subs = [...new Set(topics.filter((t: any) => t.exam === "AYT").map((t: any) => t.subject))];
+      const cov = subs.length
+        ? subs.reduce((acc: number, s: any) => {
+            const rows = topics.filter((t: any) => t.exam === "AYT" && t.subject === s);
+            const byTopic = new Map<string, any[]>();
+            for (const r of rows) byTopic.set(r.topic, [...(byTopic.get(r.topic) ?? []), r]);
+            let mastered = 0;
+            for (const list of byTopic.values()) if (list.every((r) => r.status === "Bitti")) mastered += 1;
+            return acc + mastered / byTopic.size;
+          }, 0) / subs.length
+        : 0;
+      const coverageReady = cov >= 0.25 || (openGates >= 2 && cov >= 0.15);
+      if (!coverageReady) return false;
+      const net = R.lastExamNet(tytExams, []).tyt;
+      if (net != null && net < 70 && cov < 0.5) return false;
+      return true;
+    };
+    for (const k of [0, 2, 3, 5, 6, 9, 10, 20]) {
+      for (const gates of [[], ["Matematik"], ["Matematik", "Fizik"]]) {
+        for (const net of [null, "60", "69.75", "70", "77.75"]) {
+          const topics = [...aytTopics(k), ...tytGates(gates)];
+          assert.equal(R.aytMockStatus(topics, tyt(net), []).ready, legacyReady(topics, tyt(net)),
+            `k=${k} gates=${gates.length} net=${net}`);
+        }
+      }
+    }
+  });
+});
+
+// ------------------------------------------- UI / motor girdi eşitliği
+
+describe("ekran ile motor aynı girdiyi kullanır (Faz 10.57-F.1)", () => {
+  const src = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
+
+  it("8) program.tsx günlük kayıtlarını kapı ve deneme kararına verir", () => {
+    const program = src("../../routes/program.tsx");
+    assert.match(program, /aytMockStatus\s*\(/);
+    assert.doesNotMatch(program, /aytMockReady\s*\(/);
+    assert.match(program, /aytUnlocks\(topics, \{ daily \}\)/);
+    assert.match(program, /aytMockStatus\(topics, tytExams, aytExams, daily\)/);
+    assert.match(program, /tytMockReady\(topics, tytExams, daily\)/);
+    assert.match(program, /gateBlockers\(topics, "[^"]+", [A-Z_]+, lectured\)/);
+  });
+
+  it("9) engine.ts deneme kararını aynı kaynakla verir", () => {
+    const engine = src("./engine.ts");
+    assert.match(engine, /tytMockReady\(topics, tytExams, daily\)/);
+    assert.match(engine, /aytMockReady\(topics, tytExams, aytExams, daily\)/);
   });
 });
