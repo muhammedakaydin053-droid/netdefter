@@ -1933,7 +1933,7 @@ describe("görev ve tekrar tavanları (Faz 10.57-H.3-B.1)", () => {
     assert.equal(E.dailyTaskCap(true), 5);
     assert.equal(E.DAILY_TASK_CAP, 8);
     assert.equal(E.SUNDAY_TASK_CAP, 5);
-    assert.equal(E.DAILY_REVIEW_CAP, 3);
+    assert.equal(E.DAILY_REVIEW_CAP, 4);
     assert.equal(E.REVIEW_CANDIDATE_LIMIT, 8);
     assert.equal(E.WEEK_GRID_LIMIT, 4);
     // Aday havuzu ve grid önizlemesi günlük tavanla aynı sabite bağlanmamalı.
@@ -1975,13 +1975,14 @@ describe("görev ve tekrar tavanları (Faz 10.57-H.3-B.1)", () => {
     assert.equal(maxSlots, 8, `hafta içi tavan hiç dolmadı (maks ${maxSlots}) — test anlamsız olurdu`);
   });
 
-  it("3) tekrar tavanı 2 → 3, 4. aday eklenmez (3'te keser)", () => {
+  it("3) tekrar tavanı 2 → 4, 5. aday eklenmez (4'te keser)", () => {
     assert.equal(reviewsOf(planOf(dueState(2), "2027-03-01")).length, 2);
     assert.equal(reviewsOf(planOf(dueState(3), "2027-03-01")).length, 3);
-    const four = reviewsOf(planOf(dueState(4), "2027-03-01"));
-    assert.equal(four.length, 3, `4 adayda ${four.length} tekrar yerleşti`);
-    // Aday havuzunda 4 kişi var: tavandan değil, bütçeden düşmediğini kanıtla.
-    assert.equal(E.dueReviews(dueState(4), [], "2027-03-01").length, 4);
+    assert.equal(reviewsOf(planOf(dueState(4), "2027-03-01")).length, 4);
+    const five = reviewsOf(planOf(dueState(5), "2027-03-01"));
+    assert.equal(five.length, 4, `5 adayda ${five.length} tekrar yerleşti`);
+    // Aday havuzunda 5 kişi var: 4'ü tavandan yerleşti, 5.'si bütçeden düşmedi.
+    assert.equal(E.dueReviews(dueState(5), [], "2027-03-01").length, 5);
   });
 
   it("4) aynı derse ikinci tekrar yazılmaz; farklı dersler ayrı sayılır", () => {
@@ -2016,7 +2017,7 @@ describe("görev ve tekrar tavanları (Faz 10.57-H.3-B.1)", () => {
     const rows = dueState(10);
     const pool = E.dueReviews(rows, [], "2027-03-01");
     assert.equal(pool.length, 8);
-    assert.equal(reviewsOf(planOf(rows, "2027-03-01")).length, 3, "günlük tekrar tavanı 3 olmalı");
+    assert.equal(reviewsOf(planOf(rows, "2027-03-01")).length, 4, "günlük tekrar tavanı 4 olmalı");
   });
 
   it("6) haftalık grid önizlemesi 4 satırı aşmaz (plan tavanı 8'den bağımsız)", () => {

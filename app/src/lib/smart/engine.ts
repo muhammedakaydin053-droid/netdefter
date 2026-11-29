@@ -89,7 +89,7 @@ export function dailyTaskCap(sunday: boolean): number {
 }
 
 /** Günlük "Tekrar" slotu tavanı. Recovery türleri (anlatım/pratik/yanlış) sayılmaz. */
-export const DAILY_REVIEW_CAP = 3;
+export const DAILY_REVIEW_CAP = 4;
 
 /** Tekrar ADAYI havuzu tavanı — ders adaleti için; günlük görev tavanı değil. */
 export const REVIEW_CANDIDATE_LIMIT = 8;
@@ -1105,7 +1105,7 @@ export function buildDailyPlan(
   avoidExternal?: Set<string>,
   analyzedWrongs?: Record<string, string>,
   branchHistory?: Record<string, string>,
-  opts?: { reviewReserve?: boolean },
+  opts?: { reviewReserve?: boolean; pendingPractice?: Map<string, string> },
 ): {
   slots: PlanSlot[];
   life: PlanSlot[];
@@ -1178,8 +1178,11 @@ export function buildDailyPlan(
   // Eksik kapatma sırası: EN UZUN SÜREDİR dokunulmayan takılı konu önce
   // (eşitlikte düşük başarı); salt başarı sırası tek konuyu sürekli öne alıyordu.
   const startedRows = ranked.filter((r) => r.status !== "Başlamadım");
+  // Q4: uzun konu pratiği pencerede "borç" olarak tutulur; `total` DEĞİŞMEZ.
+  const pendingPractice = opts?.pendingPractice;
+  const keyOfRow = (r: { exam: string; subject: string; topic: string }) => `${r.exam}|${r.subject}|${r.topic}`;
   const awaitingPractice = startedRows
-    .filter((r) => (r.total ?? 0) === 0)
+    .filter((r) => (r.total ?? 0) === 0 || pendingPractice?.has(keyOfRow(r)) === true)
     .sort((a, b) => (a.lastStudy || "").localeCompare(b.lastStudy || ""));
   const recoveryRows = startedRows
     .filter((r) => (r.total ?? 0) > 0 && r.success != null && r.success < 0.7)
@@ -1880,15 +1883,12 @@ export function buildDailyPlan(
 
   // 1.25 geçiş: KISA konuların pratiğini aynı gün tamamla.
   //
-  // Kullanıcı kuralı: anlatım + soru çözümü günlük kapasiteye sığıyorsa kısa/
-  // orta konu aynı gün biter. Uzun konular (>=3 alt konu) ertesi güne taşar.
-  // Zorlama yoktur: kapasite yetmezse görev yerleştirme aşamasında düşer.
+  // Kullanıcı kuralı: anlatım + soru çözümü günlük kapasiteye sığıyorsa konu
+  // AYNI GÜN biter. Uzun konular (>=3 alt konu) da aynı gün pratik alır (Q4/C):
+  // bekleme yoktur; sığmazsa görev yerleştirme aşamasında düşer ve
+  // `pendingPractice` (Faz 1) pratiği sonraki ilk uygun güne taşır.
   const lecturedToday = tasks.filter((t) => t.kind === "Konu anlatımı");
   for (const lt of lecturedToday) {
-    const rows = topics.filter(
-      (t) => t.exam === lt.exam && t.subject === lt.subject && t.topic === lt.topic,
-    );
-    if (rows.length > 2) continue; // uzun konu: gerçek iş yükü gereği bölünür
     tasks.push({
       exam: lt.exam,
       subject: lt.subject,
@@ -1900,6 +1900,27 @@ export function buildDailyPlan(
       reason: "Kısa konu: anlatımla aynı gün tamamlanır",
       tier: 0,
     });
+  }
+
+  // 1.5 geçiş: UZUN KONU PRATİK BORCU (Q4).
+  // 1.25 geçiş uzun konulara da aynı gün pratik yazar; pratik kapasite
+  // nedeniyle yerleşemezse borç buradan sonraki İLK uygun güne taşınır:
+  // `ensureFrozen`ın pencere-lokal `pendingPractice` haritasındaki konulara
+  // pratik yazılır. Harita kalıcı değildir ve
+  // her pencere kurulumunda plan verisinden yeniden üretilir.
+  if (pendingPractice && pendingPractice.size > 0) {
+    const pendingRows = ranked.filter((r) => pendingPractice.has(keyOfRow(r)));
+    for (const r of interleaveBySubject(pendingRows)) {
+      if (tasks.length >= dailyTaskCap(sunday)) break;
+      if (tasks.some((t) => t.exam === r.exam && t.subject === r.subject && t.topic === r.topic)) continue;
+      const since = pendingPractice.get(keyOfRow(r)) ?? "";
+      addTask(r, "Soru çözümü", {
+        targetQ: 18,
+        minutes: TOPIC_MINUTES,
+        reason: `Uzun konu pratiği (anlatım: ${since}).`,
+        tier: 0,
+      });
+    }
   }
 
   // 2. geçiş: tekrarlar, kalan paya sığdığı kadar.

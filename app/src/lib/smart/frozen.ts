@@ -71,6 +71,91 @@ export function frozenWindowStart(inputs: PlanInputs, today = todayISO()): strin
 }
 
 /**
+ * Pratik kayıtlarının tarih dizini — sınav bilgisi varsa `real`, yoksa `legacy`.
+ */
+export interface PracticeIndex {
+  real: Map<string, string>;
+  legacy: Map<string, string>;
+}
+
+/** `daily` içindeki `Soru çözümü` satırlarından en son pratik tarihlerini çıkarır. */
+export function practiceIndex(daily: DailyRow[]): PracticeIndex {
+  const real = new Map<string, string>();
+  const legacy = new Map<string, string>();
+  for (const d of daily) {
+    if (d.kind !== "Soru çözümü" || !d.date) continue;
+    const ref = d.topicRefs?.find((r) => r.startsWith("TYT|") || r.startsWith("AYT|"));
+    const exam = ref ? ref.slice(0, ref.indexOf("|")) : "";
+    const bucket = exam ? real : legacy;
+    const k = exam ? `${exam}|${d.subject}|${d.topic}` : `${d.subject}|${d.topic}`;
+    const prev = bucket.get(k);
+    if (!prev || d.date > prev) bucket.set(k, d.date);
+  }
+  return { real, legacy };
+}
+
+/** Konu anahtarı başına müfredat satır sayısı — uzun konu eşiği (`>= 3`). */
+export function topicRowCount(topics: { exam: string; subject: string; topic: string }[]) {
+  const counts = new Map<string, number>();
+  for (const t of topics) {
+    const k = `${t.exam}|${t.subject}|${t.topic}`;
+    counts.set(k, (counts.get(k) ?? 0) + 1);
+  }
+  return counts;
+}
+
+interface PendingSlotLike {
+  kind: string;
+  exam: string;
+  subject: string;
+  topic: string;
+  life?: boolean;
+}
+
+/**
+ * Bir günün slotlarını bekleyen-pratik haritasına işler (yerinde günceller).
+ *
+ * - Yalnızca sınavı AYT olan ve `>= 3` satırlı uzun konu anlatımı borç açar.
+ * - Anahtar `sınav|ders|konu`: TYT pratiği AYT borcunu KAPATMAZ.
+ * - Kapatma `date >= since`; anlatımdan önceki eski pratik borcu kapatmaz.
+ */
+export function applyPendingDay(
+  pending: Map<string, string>,
+  day: { date: string; slots: PendingSlotLike[] },
+  rowCount: Map<string, number>,
+  practice: PracticeIndex,
+  longTopicMinRows = 3,
+): void {
+  for (const sl of day.slots) {
+    if (sl.life) continue;
+    const key = `${sl.exam}|${sl.subject}|${sl.topic}`;
+    if (sl.kind === "Konu anlatımı") {
+      if (sl.exam !== "AYT") continue;
+      if ((rowCount.get(key) ?? 0) >= longTopicMinRows) {
+        const real =
+          practice.real.get(key) ?? practice.legacy.get(`${sl.subject}|${sl.topic}`) ?? "";
+        if (!(real && real > day.date)) pending.set(key, day.date);
+      }
+    } else if (sl.kind === "Soru çözümü") {
+      const since = pending.get(key);
+      if (since && day.date >= since) pending.delete(key);
+    }
+  }
+}
+
+/** Günleri kronolojik işleyerek bekleyen-pratik haritasını üretir (saf). */
+export function pendingPracticeFrom(
+  days: { date: string; slots: PendingSlotLike[] }[],
+  rowCount: Map<string, number>,
+  practice: PracticeIndex,
+  longTopicMinRows = 3,
+): Map<string, string> {
+  const pending = new Map<string, string>();
+  for (const day of days) applyPendingDay(pending, day, rowCount, practice, longTopicMinRows);
+  return pending;
+}
+
+/**
  * `from`'dan başlayarak `FRESH_DAYS` günlük pencereyi döndürür (sınav tarihini
  * aşmaz). `existing` içindeki dolu günler AYNEN korunur; yalnızca eksik günler
  * üretilir. Zincirleme tutarlılık için dolu günlerin anlatımları da zincire
@@ -95,11 +180,29 @@ export function ensureFrozen(
   // ilerler; aksi hâlde zayıf konular 30 gün boyunca her gün yeniden seçilir.
   const windowDaily: DailyRow[] = [...inputs.daily];
 
+  // Q4 — UZUN KONU PRATİK BORCU (pencere-lokal, kalıcı DEĞİL).
+  //
+  // Anahtar `exam|subject|topic`, değer anlatım tarihi. Harita her kurulumda
+  // sıfırdan kurulur ve pencere içindeki TÜM günler (önceden dondurulmuş
+  // `existing` günler dahil) kronolojik sırayla işlenerek güncellenir; böylece
+  // eski bir `Soru çözümü` yeni bir anlatımın kaydını kapatamaz.
+  // `topics.total/correct/wrong` DEĞİŞMEZ; localStorage'a yazılmaz.
+  const rowCount = topicRowCount(inputs.topics);
+  // Anahtar `sınav|ders|konu`: TYT ve AYT aynı adlı konuları (ör. `Matematik|Kümeler`)
+  // birbirinin pratiğiyle eşleşmemeli. Sınav bilgisi taşımayan eski kayıtlar
+  // `legacyPracticeAt` üzerinden eski davranışı korur.
+  const practice = practiceIndex(inputs.daily);
+  const pendingPractice = new Map<string, string>();
+
   for (let i = 0; i < FRESH_DAYS; i++) {
     const date = addDaysISO(from, i);
     if (date > exam) break;
-    const day = existing[date] ?? buildFrozenDay(inputs, workingTopics, used, date, windowDaily);
+    const day =
+      existing[date] ??
+      buildFrozenDay(inputs, workingTopics, used, date, windowDaily, { pendingPractice });
     fresh[date] = day;
+    // Pencere günlüğünü kronolojik işle (existing günler de dahil).
+    applyPendingDay(pendingPractice, { date, slots: day.slots }, rowCount, practice);
     workingTopics = replayDay(
       day,
       used,
@@ -293,6 +396,7 @@ function buildFrozenDay(
   used: Set<string>,
   date: string,
   daily: DailyRow[],
+  q4?: { pendingPractice: Map<string, string> },
 ): FrozenDay {
   const { slots, life } = buildDailyPlan(
     workingTopics,
@@ -306,7 +410,7 @@ function buildFrozenDay(
     used,
     undefined,
     undefined,
-    { reviewReserve: true },
+    { reviewReserve: true, pendingPractice: q4?.pendingPractice },
   );
   return {
     slots: slots.map((s, n) => ({ ...s, id: `frozen-${date}-s${n}` })),
