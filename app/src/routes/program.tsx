@@ -395,7 +395,11 @@ function ProgramPage() {
           Fazlar bu tarihlere çapalanır. TYT önce bitmeli; AYT dersleri kapı konuları bittikçe açar.
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Kpi label="TYT ilk tur hedefi" value={formatDate(TARGETS.tytRound1)} />
+          <Kpi
+            label="TYT ilk tur hedefi"
+            value={formatDate(TARGETS.tytRound1)}
+            hint={`Tempo çapası: ${formatDate(TARGETS.tytPaceAnchor)}`}
+          />
           <Kpi label="AYT ilk tur hedefi" value={formatDate(TARGETS.aytRound1)} />
           <Kpi label="Eksik kapatma" value={formatDate(TARGETS.gapFill)} />
           <Kpi label="Sınav" value={formatDate(TARGETS.tytExam)} />
