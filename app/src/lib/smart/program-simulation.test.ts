@@ -322,7 +322,7 @@ describe("tam dönem simülasyonu (27.11.2026 – 20.06.2027)", () => {
 
   it("senaryo 1 — deneme döngüsü çalışır", () => {
     assert.ok(A.mockType.tam >= 20, `tam deneme az: ${A.mockType.tam}`);
-    assert.equal(A.kinds["Konu anlatımı"], 184, "öğretilebilir konu sayısı 184 olmalı");
+    assert.equal(A.kinds["Konu anlatımı"], 188, "öğretilebilir konu sayısı 188 olmalı");
   });
 
   it("senaryo 2 — girilen yanlışlar görevlendirilir ve tamamlanınca analiz edilir", () => {
@@ -421,8 +421,8 @@ describe("AYT ders devamlılığı (maksimum bekleme)", () => {
     for (const [label, m] of [["senaryo 1", A], ["senaryo 2", B]] as const) {
       assert.equal(
         m.kinds["Konu anlatımı"],
-        184,
-        `${label}: konu anlatımı sayısı 184 değil (${m.kinds["Konu anlatımı"]}) — tekrar anlatım olabilir`,
+        188,
+        `${label}: konu anlatımı sayısı 188 değil (${m.kinds["Konu anlatımı"]}) — tekrar anlatım olabilir`,
       );
     }
   });

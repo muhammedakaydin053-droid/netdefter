@@ -17,6 +17,7 @@ import { Route as GunlukRouteImport } from './routes/gunluk'
 import { Route as IstatistiklerRouteImport } from './routes/istatistikler'
 import { Route as KonularRouteImport } from './routes/konular'
 import { Route as NotlarRouteImport } from './routes/notlar'
+import { Route as OncelikRouteImport } from './routes/oncelik'
 import { Route as ProgramRouteImport } from './routes/program'
 import { Route as TekrarlarRouteImport } from './routes/tekrarlar'
 import { Route as YanlislarRouteImport } from './routes/yanlislar'
@@ -61,6 +62,11 @@ const NotlarRoute = NotlarRouteImport.update({
   path: '/notlar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OncelikRoute = OncelikRouteImport.update({
+  id: '/oncelik',
+  path: '/oncelik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramRoute = ProgramRouteImport.update({
   id: '/program',
   path: '/program',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/istatistikler': typeof IstatistiklerRoute
   '/konular': typeof KonularRoute
   '/notlar': typeof NotlarRoute
+  '/oncelik': typeof OncelikRoute
   '/program': typeof ProgramRoute
   '/tekrarlar': typeof TekrarlarRoute
   '/yanlislar': typeof YanlislarRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/istatistikler': typeof IstatistiklerRoute
   '/konular': typeof KonularRoute
   '/notlar': typeof NotlarRoute
+  '/oncelik': typeof OncelikRoute
   '/program': typeof ProgramRoute
   '/tekrarlar': typeof TekrarlarRoute
   '/yanlislar': typeof YanlislarRoute
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/istatistikler': typeof IstatistiklerRoute
   '/konular': typeof KonularRoute
   '/notlar': typeof NotlarRoute
+  '/oncelik': typeof OncelikRoute
   '/program': typeof ProgramRoute
   '/tekrarlar': typeof TekrarlarRoute
   '/yanlislar': typeof YanlislarRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
     | '/istatistikler'
     | '/konular'
     | '/notlar'
+    | '/oncelik'
     | '/program'
     | '/tekrarlar'
     | '/yanlislar'
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/istatistikler'
     | '/konular'
     | '/notlar'
+    | '/oncelik'
     | '/program'
     | '/tekrarlar'
     | '/yanlislar'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
     | '/istatistikler'
     | '/konular'
     | '/notlar'
+    | '/oncelik'
     | '/program'
     | '/tekrarlar'
     | '/yanlislar'
@@ -168,6 +180,7 @@ export interface RootRouteChildren {
   IstatistiklerRoute: typeof IstatistiklerRoute
   KonularRoute: typeof KonularRoute
   NotlarRoute: typeof NotlarRoute
+  OncelikRoute: typeof OncelikRoute
   ProgramRoute: typeof ProgramRoute
   TekrarlarRoute: typeof TekrarlarRoute
   YanlislarRoute: typeof YanlislarRoute
@@ -231,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotlarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/oncelik': {
+      id: '/oncelik'
+      path: '/oncelik'
+      fullPath: '/oncelik'
+      preLoaderRoute: typeof OncelikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/program': {
       id: '/program'
       path: '/program'
@@ -264,6 +284,7 @@ const rootRouteChildren: RootRouteChildren = {
   IstatistiklerRoute: IstatistiklerRoute,
   KonularRoute: KonularRoute,
   NotlarRoute: NotlarRoute,
+  OncelikRoute: OncelikRoute,
   ProgramRoute: ProgramRoute,
   TekrarlarRoute: TekrarlarRoute,
   YanlislarRoute: YanlislarRoute,

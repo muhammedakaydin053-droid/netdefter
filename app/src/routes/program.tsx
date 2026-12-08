@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { topicLabel } from "@/lib/topic-label";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -323,7 +324,7 @@ function ProgramPage() {
                         {s.start}
                         {s.unplaced ? " (eski)" : ""}
                       </span>{" "}
-                      {s.topic}
+                      {topicLabel(s)}
                       <span className="text-muted"> · {kindShort(s)}</span>
                       {s.unplaced ? <span className="text-warn"> · sığmadı</span> : null}
                     </li>
@@ -368,7 +369,7 @@ function ProgramPage() {
                 {s.unplaced ? " (eski saat)" : ""}
               </span>
               <span className="ml-2">
-                {s.life ? s.topic : `${s.exam} ${s.subject} — ${s.topic}`}
+                {s.life ? topicLabel(s) : `${s.exam} ${s.subject} — ${topicLabel(s)}`}
               </span>
               {!s.life ? (
                 <span className="ml-2 text-xs text-muted">
@@ -444,7 +445,7 @@ function ProgramPage() {
             <li key={`${f.exam}-${f.topic}`} className="flex flex-wrap items-center gap-2 text-sm">
               <HealthBadge health={f.health} />
               <span>
-                {f.exam} {f.subject} — {f.topic}
+                {f.exam} {f.subject} — {topicLabel(f)}
               </span>
               <span className="text-xs text-muted">{f.reasons[0]}</span>
             </li>
@@ -452,7 +453,7 @@ function ProgramPage() {
         </ul>
         {week.weakest ? (
           <p className="mt-4 text-sm text-muted">
-            En zayıf ölçülen alan: {week.weakest.exam} {week.weakest.subject} — {week.weakest.topic}
+            En zayıf ölçülen alan: {week.weakest.exam} {week.weakest.subject} — {topicLabel(week.weakest)}
             {week.nextWeekExtra ? ` · Gelecek hafta ek ağırlık: ${week.nextWeekExtra}` : ""}
           </p>
         ) : (

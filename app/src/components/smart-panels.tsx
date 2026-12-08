@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { topicLabel } from "@/lib/topic-label";
 import { Link } from "@tanstack/react-router";
 import { HealthBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -75,7 +76,7 @@ export function TodayPlanPanel() {
                     {s.unplaced ? " (eski saat)" : ""}
                   </span>
                   <span className="ml-2 font-normal text-fg">
-                    {s.exam ? `${s.exam} ${s.subject}` : s.subject} — {s.topic}
+                    {s.exam ? `${s.exam} ${s.subject}` : s.subject} — {topicLabel(s)}
                   </span>
                 </div>
                 <span className="text-xs text-muted">
@@ -114,7 +115,7 @@ export function ReviewTodayPanel() {
               <HealthBadge health={r.health} />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-medium">
-                  {r.exam} {r.subject} — {r.topic}
+                  {r.exam} {r.subject} — {topicLabel(r)}
                 </div>
                 <div className="text-xs text-muted">{r.reason}</div>
               </div>
@@ -152,7 +153,7 @@ export function SmartAdvicePanel() {
             <div className="mt-1 flex items-center gap-2">
               <HealthBadge health={c.health} />
               <h3 className="font-medium">
-                {c.exam} {c.subject} — {c.topic}
+                {c.exam} {c.subject} — {topicLabel(c)}
               </h3>
             </div>
             <p className="mt-2 text-sm text-muted">

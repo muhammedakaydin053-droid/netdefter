@@ -1,0 +1,44 @@
+{
+  "layerVersion": "0.2.0-p0",
+  "generatedAt": "2026-12-03T15:02:03Z",
+  "sourceSha256": [
+    "681cced4c4ec9a13f080fadc43bf4fd1cd8c5801da04dca8c5a458a3f15430ec",
+    "2624790a09131f6de4914faf743042cc786ef4d622cc6f232a98a996d70a1830"
+  ],
+  "counts": {
+    "records": 117,
+    "priorityBasis": {
+      "individual": 0,
+      "rule-derived": 6,
+      "unknown": 111
+    },
+    "sourceRelation": {
+      "own-row": 0,
+      "shared-row": 2,
+      "combined-row": 20,
+      "unknown": 95
+    },
+    "provenanceStatus": {
+      "verified": 0,
+      "second-hand": 116,
+      "conflicting": 1,
+      "unknown": 0
+    },
+    "viewScope": {
+      "TYT": 111,
+      "AYT_ADAYI": 2,
+      "DISARIDA": 4
+    },
+    "links": 132,
+    "linkConfidence": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 132
+    }
+  },
+  "unexplainedDelta": 2,
+  "unexplainedDeltaMeaning": "count-difference",
+  "unexplainedDeltaVerified": false,
+  "note": "Sayimlar records.json/links.json uzerinden turetilir; elle duzenlenmez. unexplainedDelta, 94/96/117 sayim modelleri arasindaki aritmetik farktir; iki eksik kayit anlamina gelmez."
+}

@@ -29,7 +29,10 @@ const CAP: Record<string, number> = { "2026-11": 330, "2026-12": 390 };
 // 2027-02-08 bir TYT bitiş hedefi DEĞİLDİR: üretimdeki AYT_GATE_SAFETY_DATE
 // (engine.ts:27) — AYT kapısının "safety" nedeniyle zorla açıldığı tarihtir.
 // Standart simülasyonda ölçülen TYT bitişi 2027-02-10; iki günlük pay ile 02-12.
-const TYT_TARGET = "2027-02-12";
+// 08.12.2026: müfredat birleştirmesi + 3 yeni TYT görevi (Felsefe Tarihi,
+// Gönül Coğrafyamız, Din ve Hayat) TYT ilk turunu 3 gün uzattı; kullanıcı
+// 15.02.2027 sonucunu onayladı (konu silme/sıkıştırma yapılmadı).
+const TYT_TARGET = "2027-02-15";
 const AYT_TARGET = "2027-04-23";
 const addDays = (d: string, n: number) =>
   new Date(Date.parse(d + "T12:00:00Z") + n * DAY).toISOString().slice(0, 10);

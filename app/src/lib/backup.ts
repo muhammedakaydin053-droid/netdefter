@@ -9,7 +9,7 @@
  * aktarılan dosya ayrı bir zarftır. Böylece mevcut yedek/sıfırlama akışı
  * bozulmadan kalır ve eski yedekler okunmaya devam eder.
  */
-import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow } from "@/lib/types";
+import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow, MigrationState } from "@/lib/types";
 import type { CarryItem, ScheduleSettings } from "@/lib/smart/types";
 import { isCompleteExam } from "./calc.ts";
 
@@ -32,6 +32,11 @@ export interface BackupData {
   analyzedWrongs: Record<string, string>;
   /** `exam|subject` → son branş denemesi tarihi. */
   branchMockHistory: Record<string, string>;
+  /**
+   * 7 grup birleştirmesinin journal'ı. Varsa kayıpsız taşınır; şema burada
+   * doğrulanır, veriyle çapraz kontrol `store.importData` tarafındadır.
+   */
+  migration?: MigrationState;
 }
 
 /** Yedeğe/içe aktarmaya konu, eksik veya geçersiz deneme kaydı (salt okunur rapor). */
@@ -97,6 +102,7 @@ export function toBackupData(s: BackupData): BackupData {
     carry: s.carry ?? [],
     analyzedWrongs: s.analyzedWrongs ?? {},
     branchMockHistory: s.branchMockHistory ?? {},
+    ...(s.migration ? { migration: s.migration } : {}),
   };
 }
 
@@ -136,6 +142,32 @@ function isObject(v: unknown): v is Record<string, unknown> {
 }
 
 /** Bir dizi alanı: dizi değilse boş dizi, dizi ise yalnızca nesne öğeleri. */
+/**
+ * Migration journal'ının YAPISAL doğrulaması (veriyle çapraz kontrol store'da).
+ * `null` → geçerli; aksi hâlde kısa neden.
+ */
+function migrationShapeError(raw: unknown): string | null {
+  if (!isObject(raw)) return "nesne değil";
+  if (typeof raw.migrationVersion !== "number" || !Number.isFinite(raw.migrationVersion)) {
+    return "sürüm okunamadı";
+  }
+  if (!isObject(raw.groups)) return "`groups` nesne değil";
+  const isStrArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
+  for (const [key, rec] of Object.entries(raw.groups as Record<string, unknown>)) {
+    if (!isObject(rec)) return `${key}: kayıt nesne değil`;
+    if (rec.canonicalId !== key) return `${key}: canonicalId uyuşmuyor`;
+    if (!isStrArray(rec.sourceIds)) return `${key}: sourceIds geçersiz`;
+    if (!isStrArray(rec.archivedIds)) return `${key}: archivedIds geçersiz`;
+    if (!isStrArray(rec.mergedFrom)) return `${key}: mergedFrom geçersiz`;
+    if (rec.dailyRemapped !== null && typeof rec.dailyRemapped !== "number") return `${key}: dailyRemapped geçersiz`;
+    if (typeof rec.reconstructed !== "boolean") return `${key}: reconstructed geçersiz`;
+    if (rec.appliedAt !== null && typeof rec.appliedAt !== "string") return `${key}: appliedAt geçersiz`;
+    if (rec.deferredAuto !== undefined && !Array.isArray(rec.deferredAuto)) return `${key}: deferredAuto geçersiz`;
+    if (!isObject(rec.result)) return `${key}: result nesne değil`;
+  }
+  return null;
+}
+
 function asArray<T>(v: unknown): T[] {
   if (!Array.isArray(v)) return [];
   return v.filter((x) => isObject(x)) as T[];
@@ -190,6 +222,13 @@ export function parseBackup(raw: string): ParseResult {
     return { ok: false, error: "Yedekte konu listesi bulunamadı." };
   }
 
+  let migration: MigrationState | undefined;
+  if (data.migration !== undefined) {
+    const err = migrationShapeError(data.migration);
+    if (err) return { ok: false, error: `Migration journal geçersiz: ${err}.` };
+    migration = data.migration as unknown as MigrationState;
+  }
+
   const settings = isObject(data.settings) ? (data.settings as unknown as ScheduleSettings) : ({} as ScheduleSettings);
   const exportedAt = typeof parsed.exportedAt === "string" ? parsed.exportedAt : "";
 
@@ -207,6 +246,7 @@ export function parseBackup(raw: string): ParseResult {
       carry: asArray<CarryItem>(data.carry),
       analyzedWrongs: asRecord(data.analyzedWrongs),
       branchMockHistory: asRecord(data.branchMockHistory),
+      ...(migration ? { migration } : {}),
     },
   };
 }

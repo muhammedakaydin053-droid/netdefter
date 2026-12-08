@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { topicLabel } from "@/lib/topic-label";
 import { Button } from "@/components/ui/button";
 import { Input, NumInput } from "@/components/ui/input";
 import { useAppStore } from "@/lib/store";
@@ -83,7 +84,7 @@ export function SessionDialog({
           Çalışma ekle
         </h2>
         <p className="mt-1 text-sm text-muted">
-          {topic.exam} · {topic.subject} · {topic.topic}
+          {topic.exam} · {topic.subject} · {topicLabel(topic)}
           {topic.subtopic ? ` · ${topic.subtopic}` : ""}
         </p>
 

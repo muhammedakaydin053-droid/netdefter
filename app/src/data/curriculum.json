@@ -3,25 +3,13 @@
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Sözcükte Anlam",
-    "subtopic": "Gerçek, mecaz ve terim anlam"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözcükte Anlam",
-    "subtopic": "Eş anlam, zıt anlam, eş seslilik"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözcükte Anlam",
-    "subtopic": "Deyimler ve atasözleri"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözcükte Anlam",
-    "subtopic": "Söz yorumu"
+    "subtopic": "Gerçek, mecaz ve terim anlam",
+    "mergedFrom": [
+      "Gerçek, mecaz ve terim anlam",
+      "Eş anlam, zıt anlam, eş seslilik",
+      "Deyimler ve atasözleri",
+      "Söz yorumu"
+    ]
   },
   {
     "exam": "TYT",
@@ -33,61 +21,35 @@
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Cümlede Anlam",
-    "subtopic": "Cümle yorumu"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Cümlede Anlam",
-    "subtopic": "Anlatım özellikleri"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Cümlede Anlam",
-    "subtopic": "Anlam ilişkileri (neden-sonuç, amaç, koşul)"
+    "subtopic": "Cümle yorumu",
+    "mergedFrom": [
+      "Cümle yorumu",
+      "Anlatım özellikleri",
+      "Anlam ilişkileri (neden-sonuç, amaç, koşul)"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Paragraf",
-    "subtopic": "Konu ve ana düşünce"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Paragraf",
-    "subtopic": "Yardımcı düşünce"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Paragraf",
-    "subtopic": "Paragrafta yapı"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Paragraf",
-    "subtopic": "Anlatım teknikleri"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Paragraf",
-    "subtopic": "Düşünceyi geliştirme yolları"
+    "subtopic": "Konu ve ana düşünce",
+    "mergedFrom": [
+      "Konu ve ana düşünce",
+      "Yardımcı düşünce",
+      "Paragrafta yapı",
+      "Anlatım teknikleri",
+      "Düşünceyi geliştirme yolları"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Ses Bilgisi",
-    "subtopic": "Ünlü ve ünsüz olayları"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Ses Bilgisi",
-    "subtopic": "Hece bilgisi"
+    "subtopic": "Ünlü ve ünsüz olayları",
+    "mergedFrom": [
+      "Ünlü ve ünsüz olayları",
+      "Hece bilgisi"
+    ]
   },
   {
     "exam": "TYT",
@@ -111,55 +73,31 @@
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Sözcük Türleri",
-    "subtopic": "İsimler"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözcük Türleri",
-    "subtopic": "Zamirler"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözcük Türleri",
-    "subtopic": "Sıfatlar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözcük Türleri",
-    "subtopic": "Zarflar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözcük Türleri",
-    "subtopic": "Edat, bağlaç, ünlem"
+    "subtopic": "İsimler",
+    "mergedFrom": [
+      "İsimler",
+      "Zamirler",
+      "Sıfatlar",
+      "Zarflar",
+      "Edat, bağlaç, ünlem"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Fiiller",
-    "subtopic": "Kip, kişi ve yapı"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Fiiller",
-    "subtopic": "Ek fiil"
+    "subtopic": "Kip, kişi ve yapı",
+    "mergedFrom": [
+      "Kip, kişi ve yapı",
+      "Ek fiil",
+      "Fiilde çatı"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Fiiller",
     "subtopic": "Fiilimsi"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Fiiller",
-    "subtopic": "Fiilde çatı"
   },
   {
     "exam": "TYT",
@@ -183,13 +121,11 @@
     "exam": "TYT",
     "subject": "Türkçe",
     "topic": "Sözel Mantık",
-    "subtopic": "Tablo ve grafik"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Türkçe",
-    "topic": "Sözel Mantık",
-    "subtopic": "Akıl yürütme"
+    "subtopic": "Tablo ve grafik",
+    "mergedFrom": [
+      "Tablo ve grafik",
+      "Akıl yürütme"
+    ]
   },
   {
     "exam": "TYT",
@@ -393,19 +329,12 @@
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Özel Üçgenler",
-    "subtopic": "Dik üçgen"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Özel Üçgenler",
-    "subtopic": "İkizkenar üçgen"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Özel Üçgenler",
-    "subtopic": "Eşkenar üçgen"
+    "subtopic": "Dik üçgen",
+    "mergedFrom": [
+      "Dik üçgen",
+      "İkizkenar üçgen",
+      "Eşkenar üçgen"
+    ]
   },
   {
     "exam": "TYT",
@@ -447,79 +376,46 @@
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Özel Dörtgenler",
-    "subtopic": "Paralelkenar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Özel Dörtgenler",
-    "subtopic": "Dikdörtgen ve kare"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Özel Dörtgenler",
-    "subtopic": "Eşkenar dörtgen ve deltoid"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Özel Dörtgenler",
-    "subtopic": "Yamuk"
+    "subtopic": "Paralelkenar",
+    "mergedFrom": [
+      "Paralelkenar",
+      "Dikdörtgen ve kare",
+      "Eşkenar dörtgen ve deltoid",
+      "Yamuk"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Çember ve Daire",
-    "subtopic": "Çemberde açı"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Çember ve Daire",
-    "subtopic": "Çemberde uzunluk"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Çember ve Daire",
-    "subtopic": "Dairede çevre ve alan"
+    "subtopic": "Çemberde açı",
+    "mergedFrom": [
+      "Çemberde açı",
+      "Çemberde uzunluk",
+      "Dairede çevre ve alan"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Analitik Geometri",
-    "subtopic": "Noktanın analitiği"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Analitik Geometri",
-    "subtopic": "Doğrunun analitiği"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Katı Cisimler",
-    "subtopic": "Prizma ve küp"
+    "subtopic": "Noktanın analitiği",
+    "mergedFrom": [
+      "Noktanın analitiği",
+      "Doğrunun analitiği"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Katı Cisimler",
-    "subtopic": "Silindir"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Katı Cisimler",
-    "subtopic": "Piramit ve koni"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Geometri",
-    "topic": "Katı Cisimler",
-    "subtopic": "Küre"
+    "subtopic": "Prizma ve küp",
+    "mergedFrom": [
+      "Prizma ve küp",
+      "Silindir",
+      "Piramit ve koni",
+      "Küre"
+    ]
   },
   {
     "exam": "TYT",
@@ -531,25 +427,21 @@
     "exam": "TYT",
     "subject": "Fizik",
     "topic": "Madde ve Özellikleri",
-    "subtopic": "Kütle, hacim, özkütle"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Fizik",
-    "topic": "Madde ve Özellikleri",
-    "subtopic": "Dayanıklılık, adezyon, kohezyon, yüzey gerilimi"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Fizik",
-    "topic": "Hareket ve Kuvvet",
-    "subtopic": "Konum, yer değiştirme, sürat, hız"
+    "subtopic": "Kütle, hacim, özkütle",
+    "mergedFrom": [
+      "Kütle, hacim, özkütle",
+      "Dayanıklılık, adezyon, kohezyon, yüzey gerilimi"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Fizik",
     "topic": "Hareket ve Kuvvet",
-    "subtopic": "Kuvvet, denge, Newton yasaları"
+    "subtopic": "Konum, yer değiştirme, sürat, hız",
+    "mergedFrom": [
+      "Konum, yer değiştirme, sürat, hız",
+      "Kuvvet, denge, Newton yasaları"
+    ]
   },
   {
     "exam": "TYT",
@@ -561,13 +453,11 @@
     "exam": "TYT",
     "subject": "Fizik",
     "topic": "Isı ve Sıcaklık",
-    "subtopic": "Isı, sıcaklık, genleşme"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Fizik",
-    "topic": "Isı ve Sıcaklık",
-    "subtopic": "Hal değişimi, ısı alışverişi"
+    "subtopic": "Isı, sıcaklık, genleşme",
+    "mergedFrom": [
+      "Isı, sıcaklık, genleşme",
+      "Hal değişimi, ısı alışverişi"
+    ]
   },
   {
     "exam": "TYT",
@@ -591,13 +481,11 @@
     "exam": "TYT",
     "subject": "Fizik",
     "topic": "Basınç ve Kaldırma Kuvveti",
-    "subtopic": "Katı, sıvı ve gaz basıncı"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Fizik",
-    "topic": "Basınç ve Kaldırma Kuvveti",
-    "subtopic": "Kaldırma kuvveti"
+    "subtopic": "Katı, sıvı ve gaz basıncı",
+    "mergedFrom": [
+      "Katı, sıvı ve gaz basıncı",
+      "Kaldırma kuvveti"
+    ]
   },
   {
     "exam": "TYT",
@@ -609,19 +497,12 @@
     "exam": "TYT",
     "subject": "Fizik",
     "topic": "Optik",
-    "subtopic": "Aydınlanma ve gölge"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Fizik",
-    "topic": "Optik",
-    "subtopic": "Yansıma, düzlem ve küresel aynalar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Fizik",
-    "topic": "Optik",
-    "subtopic": "Kırılma, mercekler, renk"
+    "subtopic": "Aydınlanma ve gölge",
+    "mergedFrom": [
+      "Aydınlanma ve gölge",
+      "Yansıma, düzlem ve küresel aynalar",
+      "Kırılma, mercekler, renk"
+    ]
   },
   {
     "exam": "TYT",
@@ -633,25 +514,21 @@
     "exam": "TYT",
     "subject": "Kimya",
     "topic": "Atom ve Periyodik Sistem",
-    "subtopic": "Atomun yapısı ve modeller"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Kimya",
-    "topic": "Atom ve Periyodik Sistem",
-    "subtopic": "Periyodik sistem ve periyodik özellikler"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Kimya",
-    "topic": "Kimyasal Türler Arası Etkileşimler",
-    "subtopic": "Güçlü etkileşimler (iyonik, kovalent, metalik)"
+    "subtopic": "Atomun yapısı ve modeller",
+    "mergedFrom": [
+      "Atomun yapısı ve modeller",
+      "Periyodik sistem ve periyodik özellikler"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Kimya",
     "topic": "Kimyasal Türler Arası Etkileşimler",
-    "subtopic": "Zayıf etkileşimler (hidrojen bağı, van der Waals)"
+    "subtopic": "Güçlü etkileşimler (iyonik, kovalent, metalik)",
+    "mergedFrom": [
+      "Güçlü etkileşimler (iyonik, kovalent, metalik)",
+      "Zayıf etkileşimler (hidrojen bağı, van der Waals)"
+    ]
   },
   {
     "exam": "TYT",
@@ -711,37 +588,23 @@
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "İnorganik bileşikler (su, mineraller)"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Karbonhidratlar ve yağlar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Proteinler, enzimler, nükleik asitler, vitaminler"
+    "subtopic": "İnorganik bileşikler (su, mineraller)",
+    "mergedFrom": [
+      "İnorganik bileşikler (su, mineraller)",
+      "Karbonhidratlar ve yağlar",
+      "Proteinler, enzimler, nükleik asitler, vitaminler"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Hücre",
-    "subtopic": "Hücre teorisi, prokaryot ve ökaryot"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Hücre",
-    "subtopic": "Organeller"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Hücre",
-    "subtopic": "Hücre zarından madde geçişi"
+    "subtopic": "Hücre teorisi, prokaryot ve ökaryot",
+    "mergedFrom": [
+      "Hücre teorisi, prokaryot ve ökaryot",
+      "Organeller",
+      "Hücre zarından madde geçişi"
+    ]
   },
   {
     "exam": "TYT",
@@ -753,13 +616,11 @@
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Hücre Bölünmeleri",
-    "subtopic": "Mitoz ve eşeysiz üreme"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Hücre Bölünmeleri",
-    "subtopic": "Mayoz ve eşeyli üreme"
+    "subtopic": "Mitoz ve eşeysiz üreme",
+    "mergedFrom": [
+      "Mitoz ve eşeysiz üreme",
+      "Mayoz ve eşeyli üreme"
+    ]
   },
   {
     "exam": "TYT",
@@ -795,61 +656,43 @@
     "exam": "TYT",
     "subject": "Tarih",
     "topic": "Orta Çağ'da Dünya",
-    "subtopic": "Orta Çağ'da siyasi ve sosyal yapılar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "Orta Çağ'da Dünya",
-    "subtopic": "Orta Çağ'da tarım ve ticaret"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "Orta Çağ'da Dünya",
-    "subtopic": "Orta Çağ'da askerî organizasyon ve yaşam tarzları"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "Orta Çağ'da Dünya",
-    "subtopic": "İlk Çağ'ın sonlarından itibaren hukuki düzenlemeler"
+    "subtopic": "Orta Çağ'da siyasi ve sosyal yapılar",
+    "mergedFrom": [
+      "Orta Çağ'da siyasi ve sosyal yapılar",
+      "Orta Çağ'da tarım ve ticaret",
+      "Orta Çağ'da askerî organizasyon ve yaşam tarzları",
+      "İlk Çağ'ın sonlarından itibaren hukuki düzenlemeler"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Tarih",
     "topic": "İlk ve Orta Çağlarda Türk Dünyası",
-    "subtopic": "Orta Asya Türk devletleri"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "İlk ve Orta Çağlarda Türk Dünyası",
-    "subtopic": "Göktürk, Uygur ve diğerleri"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "İslam Tarihi",
-    "subtopic": "İslam medeniyetinin doğuşu"
+    "subtopic": "Orta Asya Türk devletleri",
+    "mergedFrom": [
+      "Orta Asya Türk devletleri",
+      "Göktürk, Uygur ve diğerleri"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Tarih",
     "topic": "İslam Tarihi",
-    "subtopic": "İlk İslam devletleri"
+    "subtopic": "İslam medeniyetinin doğuşu",
+    "mergedFrom": [
+      "İslam medeniyetinin doğuşu",
+      "İlk İslam devletleri"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Tarih",
     "topic": "Türk-İslam Devletleri",
-    "subtopic": "Türklerin İslamiyet'i kabulü"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "Türk-İslam Devletleri",
-    "subtopic": "Karahanlı, Gazneli, Büyük Selçuklu"
+    "subtopic": "Türklerin İslamiyet'i kabulü",
+    "mergedFrom": [
+      "Türklerin İslamiyet'i kabulü",
+      "Karahanlı, Gazneli, Büyük Selçuklu"
+    ]
   },
   {
     "exam": "TYT",
@@ -861,37 +704,31 @@
     "exam": "TYT",
     "subject": "Tarih",
     "topic": "Osmanlı Kuruluş ve Yükselme",
-    "subtopic": "Beylikten devlete"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "Osmanlı Kuruluş ve Yükselme",
-    "subtopic": "Dünya gücü Osmanlı"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "Osmanlı Yönetim ve Toplum",
-    "subtopic": "Merkez teşkilatı, timar, millet sistemi"
+    "subtopic": "Beylikten devlete",
+    "mergedFrom": [
+      "Beylikten devlete",
+      "Dünya gücü Osmanlı"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Tarih",
     "topic": "Osmanlı Yönetim ve Toplum",
-    "subtopic": "Klasik çağda toplum ve kültür"
+    "subtopic": "Merkez teşkilatı, timar, millet sistemi",
+    "mergedFrom": [
+      "Merkez teşkilatı, timar, millet sistemi",
+      "Klasik çağda toplum ve kültür"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Tarih",
     "topic": "Osmanlı'da Değişim",
-    "subtopic": "Gerileme dönemi siyaseti"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Tarih",
-    "topic": "Osmanlı'da Değişim",
-    "subtopic": "Islahatlar ve Tanzimat"
+    "subtopic": "Gerileme dönemi siyaseti",
+    "mergedFrom": [
+      "Gerileme dönemi siyaseti",
+      "Islahatlar ve Tanzimat"
+    ]
   },
   {
     "exam": "TYT",
@@ -939,25 +776,21 @@
     "exam": "TYT",
     "subject": "Coğrafya",
     "topic": "Atmosfer ve İklim",
-    "subtopic": "Atmosfer, sıcaklık, basınç, rüzgar, nem"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Coğrafya",
-    "topic": "Atmosfer ve İklim",
-    "subtopic": "İklim tipleri, Türkiye iklimi"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Coğrafya",
-    "topic": "Yerin Yapısı",
-    "subtopic": "İç kuvvetler, levha tektoniği, deprem"
+    "subtopic": "Atmosfer, sıcaklık, basınç, rüzgar, nem",
+    "mergedFrom": [
+      "Atmosfer, sıcaklık, basınç, rüzgar, nem",
+      "İklim tipleri, Türkiye iklimi"
+    ]
   },
   {
     "exam": "TYT",
     "subject": "Coğrafya",
     "topic": "Yerin Yapısı",
-    "subtopic": "Dış kuvvetler, kayaçlar"
+    "subtopic": "İç kuvvetler, levha tektoniği, deprem",
+    "mergedFrom": [
+      "İç kuvvetler, levha tektoniği, deprem",
+      "Dış kuvvetler, kayaçlar"
+    ]
   },
   {
     "exam": "TYT",
@@ -987,13 +820,11 @@
     "exam": "TYT",
     "subject": "Coğrafya",
     "topic": "Ekonomik Faaliyetler",
-    "subtopic": "Tarım, hayvancılık, ormancılık"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Coğrafya",
-    "topic": "Ekonomik Faaliyetler",
-    "subtopic": "Sanayi, enerji, turizm, ulaşım"
+    "subtopic": "Tarım, hayvancılık, ormancılık",
+    "mergedFrom": [
+      "Tarım, hayvancılık, ormancılık",
+      "Sanayi, enerji, turizm, ulaşım"
+    ]
   },
   {
     "exam": "TYT",
@@ -1057,6 +888,36 @@
   },
   {
     "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Felsefe Tarihi",
+    "subtopic": "İlk Çağ felsefesi"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Felsefe Tarihi",
+    "subtopic": "Orta Çağ felsefesi"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Felsefe Tarihi",
+    "subtopic": "Rönesans felsefesi"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Felsefe Tarihi",
+    "subtopic": "Aydınlanma felsefesi"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Felsefe Tarihi",
+    "subtopic": "Çağdaş felsefe"
+  },
+  {
+    "exam": "TYT",
     "subject": "Din Kültürü",
     "topic": "Bilgi ve İnanç",
     "subtopic": "İman esasları, inanç-bilgi ilişkisi"
@@ -1104,6 +965,18 @@
     "subtopic": "Yaşayan dinler, ortak değerler"
   },
   {
+    "exam": "TYT",
+    "subject": "Din Kültürü",
+    "topic": "Gönül Coğrafyamız",
+    "subtopic": "Gönül coğrafyamız (İslam medeniyetinin coğrafyası ve kültürel miras)"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Din Kültürü",
+    "topic": "Din ve Hayat",
+    "subtopic": "Din ve hayat (dinin hayattaki yeri ve etkileri)"
+  },
+  {
     "exam": "AYT",
     "subject": "Matematik",
     "topic": "Mantık",
@@ -1119,31 +992,22 @@
     "exam": "AYT",
     "subject": "Matematik",
     "topic": "Fonksiyonlar",
-    "subtopic": "Fonksiyon kavramı ve türleri"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "Fonksiyonlar",
-    "subtopic": "Bileşke ve ters fonksiyon"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "Fonksiyonlar",
-    "subtopic": "Fonksiyonlarda dönüşümler"
+    "subtopic": "Fonksiyon kavramı ve türleri",
+    "mergedFrom": [
+      "Fonksiyon kavramı ve türleri",
+      "Bileşke ve ters fonksiyon",
+      "Fonksiyonlarda dönüşümler"
+    ]
   },
   {
     "exam": "AYT",
     "subject": "Matematik",
     "topic": "Polinomlar",
-    "subtopic": "Polinom işlemleri"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "Polinomlar",
-    "subtopic": "Çarpanlara ayırma, kökler"
+    "subtopic": "Polinom işlemleri",
+    "mergedFrom": [
+      "Polinom işlemleri",
+      "Çarpanlara ayırma, kökler"
+    ]
   },
   {
     "exam": "AYT",
@@ -1161,13 +1025,11 @@
     "exam": "AYT",
     "subject": "Matematik",
     "topic": "Eşitsizlikler ve Sistemler",
-    "subtopic": "2. dereceden eşitsizlikler"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "Eşitsizlikler ve Sistemler",
-    "subtopic": "Denklem ve eşitsizlik sistemleri"
+    "subtopic": "2. dereceden eşitsizlikler",
+    "mergedFrom": [
+      "2. dereceden eşitsizlikler",
+      "Denklem ve eşitsizlik sistemleri"
+    ]
   },
   {
     "exam": "AYT",
@@ -1179,19 +1041,12 @@
     "exam": "AYT",
     "subject": "Matematik",
     "topic": "Trigonometri",
-    "subtopic": "Yönlü açılar, trigonometrik fonksiyonlar"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "Trigonometri",
-    "subtopic": "Toplam-fark ve iki kat açı"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "Trigonometri",
-    "subtopic": "Trigonometrik denklemler"
+    "subtopic": "Yönlü açılar, trigonometrik fonksiyonlar",
+    "mergedFrom": [
+      "Yönlü açılar, trigonometrik fonksiyonlar",
+      "Toplam-fark ve iki kat açı",
+      "Trigonometrik denklemler"
+    ]
   },
   {
     "exam": "AYT",
@@ -1221,25 +1076,21 @@
     "exam": "AYT",
     "subject": "Matematik",
     "topic": "Türev",
-    "subtopic": "Türev tanımı, polinomsal fonksiyonların türevi"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "Türev",
-    "subtopic": "Türev uygulamaları (artan-azalan, ekstremum)"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Matematik",
-    "topic": "İntegral",
-    "subtopic": "Belirsiz integral (polinomsal)"
+    "subtopic": "Türev tanımı, polinomsal fonksiyonların türevi",
+    "mergedFrom": [
+      "Türev tanımı, polinomsal fonksiyonların türevi",
+      "Türev uygulamaları (artan-azalan, ekstremum)"
+    ]
   },
   {
     "exam": "AYT",
     "subject": "Matematik",
     "topic": "İntegral",
-    "subtopic": "Belirli integral ve alan"
+    "subtopic": "Belirsiz integral (polinomsal)",
+    "mergedFrom": [
+      "Belirsiz integral (polinomsal)",
+      "Belirli integral ve alan"
+    ]
   },
   {
     "exam": "AYT",
@@ -1263,31 +1114,14 @@
     "exam": "AYT",
     "subject": "Geometri",
     "topic": "Üçgenler",
-    "subtopic": "Eşlik"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Üçgenler",
-    "subtopic": "Benzerlik"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Üçgenler",
-    "subtopic": "Yardımcı elemanlar (açıortay, kenarortay, yükseklik)"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Üçgenler",
-    "subtopic": "Üçgende alan"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Üçgenler",
-    "subtopic": "Dik üçgen ve trigonometrik bağıntılar"
+    "subtopic": "Eşlik",
+    "mergedFrom": [
+      "Eşlik",
+      "Benzerlik",
+      "Yardımcı elemanlar (açıortay, kenarortay, yükseklik)",
+      "Üçgende alan",
+      "Dik üçgen ve trigonometrik bağıntılar"
+    ]
   },
   {
     "exam": "AYT",
@@ -1299,43 +1133,32 @@
     "exam": "AYT",
     "subject": "Geometri",
     "topic": "Özel Dörtgenler",
-    "subtopic": "Paralelkenar, dikdörtgen, kare"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Özel Dörtgenler",
-    "subtopic": "Eşkenar dörtgen, deltoid, yamuk"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Çember ve Daire",
-    "subtopic": "Çemberde açılar"
+    "subtopic": "Paralelkenar, dikdörtgen, kare",
+    "mergedFrom": [
+      "Paralelkenar, dikdörtgen, kare",
+      "Eşkenar dörtgen, deltoid, yamuk"
+    ]
   },
   {
     "exam": "AYT",
     "subject": "Geometri",
     "topic": "Çember ve Daire",
-    "subtopic": "Teğet ve kiriş"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Çember ve Daire",
-    "subtopic": "Dairenin çevresi ve alanı"
+    "subtopic": "Çemberde açılar",
+    "mergedFrom": [
+      "Çemberde açılar",
+      "Teğet ve kiriş",
+      "Dairenin çevresi ve alanı"
+    ]
   },
   {
     "exam": "AYT",
     "subject": "Geometri",
     "topic": "Analitik Geometri",
-    "subtopic": "Doğrunun analitik incelenmesi"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Analitik Geometri",
-    "subtopic": "Çemberin analitiği"
+    "subtopic": "Doğrunun analitik incelenmesi",
+    "mergedFrom": [
+      "Doğrunun analitik incelenmesi",
+      "Çemberin analitiği"
+    ]
   },
   {
     "exam": "AYT",
@@ -1347,13 +1170,11 @@
     "exam": "AYT",
     "subject": "Geometri",
     "topic": "Katı Cisimler",
-    "subtopic": "Prizma, küp, silindir"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Geometri",
-    "topic": "Katı Cisimler",
-    "subtopic": "Piramit, koni, küre"
+    "subtopic": "Prizma, küp, silindir",
+    "mergedFrom": [
+      "Prizma, küp, silindir",
+      "Piramit, koni, küre"
+    ]
   },
   {
     "exam": "AYT",
@@ -1377,13 +1198,11 @@
     "exam": "AYT",
     "subject": "Fizik",
     "topic": "Hareket",
-    "subtopic": "Bir boyutta sabit ivmeli hareket"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Hareket",
-    "subtopic": "Atışlar (yatay, eğik, dikey)"
+    "subtopic": "Bir boyutta sabit ivmeli hareket",
+    "mergedFrom": [
+      "Bir boyutta sabit ivmeli hareket",
+      "Atışlar (yatay, eğik, dikey)"
+    ]
   },
   {
     "exam": "AYT",
@@ -1406,8 +1225,50 @@
   {
     "exam": "AYT",
     "subject": "Fizik",
+    "topic": "Tork ve Denge",
+    "subtopic": "Basit makineler"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
     "topic": "Çembersel Hareket",
     "subtopic": "Düzgün çembersel hareket, merkezcil kuvvet"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
+    "topic": "Dönme Hareketi",
+    "subtopic": "Dönerek öteleme hareketi"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
+    "topic": "Dönme Hareketi",
+    "subtopic": "Eylemsizlik momenti"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
+    "topic": "Dönme Hareketi",
+    "subtopic": "Dönme kinetik enerjisi"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
+    "topic": "Dönme Hareketi",
+    "subtopic": "Açısal momentum"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
+    "topic": "Dönme Hareketi",
+    "subtopic": "Açısal ivme"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
+    "topic": "Dönme Hareketi",
+    "subtopic": "Açısal momentumun korunumu"
   },
   {
     "exam": "AYT",
@@ -1430,6 +1291,12 @@
   {
     "exam": "AYT",
     "subject": "Fizik",
+    "topic": "Dalga Mekaniği",
+    "subtopic": "Elektromanyetik dalgalar"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Fizik",
     "topic": "Elektrik Alan",
     "subtopic": "Coulomb, alan, potansiyel, sığaçlar"
   },
@@ -1443,13 +1310,11 @@
     "exam": "AYT",
     "subject": "Fizik",
     "topic": "İndüksiyon ve Alternatif Akım",
-    "subtopic": "İndüksiyon, Faraday, Lenz"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "İndüksiyon ve Alternatif Akım",
-    "subtopic": "Transformatör, alternatör, AA devreleri"
+    "subtopic": "İndüksiyon, Faraday, Lenz",
+    "mergedFrom": [
+      "İndüksiyon, Faraday, Lenz",
+      "Transformatör, alternatör, AA devreleri"
+    ]
   },
   {
     "exam": "AYT",
@@ -1467,13 +1332,11 @@
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Modern Atom Teorisi",
-    "subtopic": "Kuantum sayıları, orbitaller"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Kimya",
-    "topic": "Modern Atom Teorisi",
-    "subtopic": "Elektron dizilimi, periyodik özellikler"
+    "subtopic": "Kuantum sayıları, orbitaller",
+    "mergedFrom": [
+      "Kuantum sayıları, orbitaller",
+      "Elektron dizilimi, periyodik özellikler"
+    ]
   },
   {
     "exam": "AYT",
@@ -1491,13 +1354,11 @@
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Sıvı Çözeltiler",
-    "subtopic": "Derişim birimleri"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Kimya",
-    "topic": "Sıvı Çözeltiler",
-    "subtopic": "Çözünürlük, koligatif özellikler"
+    "subtopic": "Derişim birimleri",
+    "mergedFrom": [
+      "Derişim birimleri",
+      "Çözünürlük, koligatif özellikler"
+    ]
   },
   {
     "exam": "AYT",
@@ -1533,25 +1394,21 @@
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Kimya ve Elektrik",
-    "subtopic": "Redoks, elektrot potansiyeli"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Kimya",
-    "topic": "Kimya ve Elektrik",
-    "subtopic": "Elektroliz, Faraday yasaları"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Kimya",
-    "topic": "Organik Kimyaya Giriş",
-    "subtopic": "Karbon kimyası, hibritleşme, izomeri (optik izomeri hariç)"
+    "subtopic": "Redoks, elektrot potansiyeli",
+    "mergedFrom": [
+      "Redoks, elektrot potansiyeli",
+      "Elektroliz, Faraday yasaları"
+    ]
   },
   {
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Organik Kimyaya Giriş",
-    "subtopic": "Fonksiyonel gruplar"
+    "subtopic": "Karbon kimyası, hibritleşme, izomeri (optik izomeri hariç)",
+    "mergedFrom": [
+      "Karbon kimyası, hibritleşme, izomeri (optik izomeri hariç)",
+      "Fonksiyonel gruplar"
+    ]
   },
   {
     "exam": "AYT",
@@ -1563,19 +1420,12 @@
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Organik Bileşikler",
-    "subtopic": "Alkoller ve eterler"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Kimya",
-    "topic": "Organik Bileşikler",
-    "subtopic": "Aldehitler ve ketonlar"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Kimya",
-    "topic": "Organik Bileşikler",
-    "subtopic": "Karboksilli asitler"
+    "subtopic": "Alkoller ve eterler",
+    "mergedFrom": [
+      "Alkoller ve eterler",
+      "Aldehitler ve ketonlar",
+      "Karboksilli asitler"
+    ]
   },
   {
     "exam": "AYT",
@@ -1617,13 +1467,11 @@
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Dolaşım ve Bağışıklık",
-    "subtopic": "Kalp, damar, kan"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Biyoloji",
-    "topic": "Dolaşım ve Bağışıklık",
-    "subtopic": "Lenf, bağışıklık"
+    "subtopic": "Kalp, damar, kan",
+    "mergedFrom": [
+      "Kalp, damar, kan",
+      "Lenf, bağışıklık"
+    ]
   },
   {
     "exam": "AYT",
@@ -1652,6 +1500,12 @@
   {
     "exam": "AYT",
     "subject": "Biyoloji",
+    "topic": "Komünite Ekolojisi",
+    "subtopic": "Popülasyon ekolojisi"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
     "topic": "Nükleik Asitler",
     "subtopic": "DNA, RNA, nükleotit yapısı"
   },
@@ -1664,37 +1518,41 @@
   {
     "exam": "AYT",
     "subject": "Biyoloji",
-    "topic": "Canlılık ve Enerji",
-    "subtopic": "ATP, metabolizma"
+    "topic": "Genden Proteine",
+    "subtopic": "Biyoteknoloji ve gen mühendisliği"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Canlılık ve Enerji",
-    "subtopic": "Fotosentez"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Biyoloji",
-    "topic": "Canlılık ve Enerji",
-    "subtopic": "Hücresel solunum"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Biyoloji",
-    "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitkisel dokular ve organlar"
+    "subtopic": "ATP, metabolizma",
+    "mergedFrom": [
+      "ATP, metabolizma",
+      "Fotosentez",
+      "Hücresel solunum"
+    ]
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
-    "subtopic": "Madde taşınması"
+    "subtopic": "Bitkisel dokular ve organlar",
+    "mergedFrom": [
+      "Bitkisel dokular ve organlar",
+      "Madde taşınması",
+      "Bitkilerde eşeyli üreme"
+    ]
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitkilerde eşeyli üreme"
+    "subtopic": "Bitkisel hormonlar"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Bitki Biyolojisi",
+    "subtopic": "Bitkide hareket"
   }
 ]

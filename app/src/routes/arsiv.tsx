@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { topicLabel } from "@/lib/topic-label";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Archive } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -120,7 +121,7 @@ function ArsivPage() {
                     <tr key={t.id} className="border-t border-border odd:bg-bg-elevated">
                       <td className="px-2 py-1.5 text-xs text-muted">{t.exam}</td>
                       <td className="px-2 py-1.5">{t.subject}</td>
-                      <td className="px-2 py-1.5 font-medium">{t.topic}</td>
+                      <td className="px-2 py-1.5 font-medium">{topicLabel(t)}</td>
                       <td className="px-2 py-1.5 text-muted">{t.subtopic}</td>
                       <td className="px-2 py-1.5">
                         <StatusBadge status={t.status} />

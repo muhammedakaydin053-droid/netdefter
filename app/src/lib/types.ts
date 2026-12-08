@@ -49,6 +49,53 @@ export interface TopicRow {
   reviewSource?: "auto" | "manual";
   source: string;
   note: string;
+  /**
+   * Birleştirilmiş konuda kaynak alt konu adları (kaynak sırasıyla).
+   * YALNIZ yapısal metadata'dır; migration'ın tamamlandığının kanıtı DEĞİLDİR
+   * (kanıt `MigrationState`). `curriculum.json`'dan veya kullanıcı verisinden gelir.
+   */
+  mergedFrom?: string[];
+}
+
+/**
+ * Birleştirme journal'ı — 7 grubun tek tek kaydı.
+ *
+ * Journal, migration'ın uygulandığının TEK kanıtıdır; `TopicRow.mergedFrom`
+ * tek başına kanıt sayılmaz.
+ */
+export interface MigrationGroupRecord {
+  migrationVersion: number;
+  canonicalId: string;
+  /** Kanonik + arşive taşınan kaynaklar (kanonik ilk sırada). */
+  sourceIds: string[];
+  /** Kaynak alt konu adları (kaynak sırasıyla; kanonik dâhil). */
+  mergedFrom: string[];
+  /** Aktif listeden arşive taşınan kimlikler. */
+  archivedIds: string[];
+  /** Birleştirmede `daily.topicId` kaç kez eşlendi; journal'sız yeniden üretimde `null`. */
+  dailyRemapped: number | null;
+  /** Birleşme sonucu (kanonik satırın değerleri). */
+  result: {
+    status: Status;
+    total: number | null;
+    correct: number | null;
+    wrong: number | null;
+    lastStudy: string;
+    reviewDate: string;
+    reviewSource: "auto" | "manual";
+  };
+  /** R5: manuel tarih korunurken ertelenen otomatik tarihler. */
+  deferredAuto: { subtopic: string; reviewDate: string; reviewSource: "auto" }[];
+  /** Uygulandığı an (ISO). Yeniden üretilmiş kayıtta `null`. */
+  appliedAt: string | null;
+  /** Kayıt sonradan yeniden üretildiyse `true`; orijinal uygulama kaydı değildir. */
+  reconstructed: boolean;
+}
+
+/** Yedek/state içinde taşınan migration journal'ı. */
+export interface MigrationState {
+  migrationVersion: number;
+  groups: Record<string, MigrationGroupRecord>;
 }
 
 export interface WrongRow {

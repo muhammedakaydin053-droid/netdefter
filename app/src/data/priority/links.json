@@ -1,0 +1,2387 @@
+[
+  {
+    "strategyId": "TYT-TR-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Paragraf"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Konu ve ana düşünce • Yardımcı düşünce • Paragrafta yapı • Anlatım teknikleri • Düşünceyi geliştirme yolları"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Cümlede Anlam"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Cümle yorumu • Anlatım özellikleri • Anlam ilişkileri (neden-sonuç, amaç, koşul)"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Sözcükte Anlam"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Gerçek, mecaz ve terim anlam • Eş anlam, zıt anlam, eş seslilik • Deyimler ve atasözleri • Söz yorumu"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Yazım Kuralları"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Büyük harf, birleşik kelimeler, kısaltmalar"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Noktalama İşaretleri"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Nokta, virgül, noktalı virgül ve diğerleri"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Sözcükte Yapı"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek \"Dil Bilgisi\" kaydı NetDefter'de 4 ayrı konuya dağılmış.",
+      "curriculumSubtopic": "Kök, gövde, yapım ve çekim ekleri"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Sözcük Türleri"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek \"Dil Bilgisi\" kaydı NetDefter'de 4 ayrı konuya dağılmış.",
+      "curriculumSubtopic": "İsimler • Zamirler • Sıfatlar • Zarflar • Edat, bağlaç, ünlem"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Fiiller"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek \"Dil Bilgisi\" kaydı NetDefter'de 4 ayrı konuya dağılmış.",
+      "curriculumSubtopic": "Kip, kişi ve yapı • Ek fiil • Fiilimsi • Fiilde çatı"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Cümle Bilgisi"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek \"Dil Bilgisi\" kaydı NetDefter'de 4 ayrı konuya dağılmış.",
+      "curriculumSubtopic": "Cümlenin ögeleri • Cümle türleri (yapısına göre) • Anlatım bozukluğu"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Ses Bilgisi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Ünlü ve ünsüz olayları • Hece bilgisi"
+    }
+  },
+  {
+    "strategyId": "TYT-TR-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Türkçe",
+      "topic": "Cümle Bilgisi"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": null,
+    "transferAllowed": false,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [
+      "kısmi kapsam: sınıf aktarılmadı"
+    ],
+    "evidence": {
+      "note": "NetDefter'de ayrı konu yok; yalnız Cümle Bilgisi alt konusu (\"Anlatım bozukluğu\")."
+    }
+  },
+  {
+    "strategyId": "TYT-MA-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Problemler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Sayı problemleri • Kesir problemleri • Yaş problemleri • Hareket ve hız • İşçi ve emek • Yüzde problemleri • Kar – zarar • Karışım • Grafik ve tablo • Rutin olmayan problemler"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Temel Kavramlar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Sayı kümeleri, işlem özellikleri, aralık"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Rasyonel Sayılar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Kesirler, ondalık gösterim, işlemler"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Sayı Basamakları"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Basamak ve rakam değeri"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Fonksiyonlar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Fonksiyon kavramı, değer, tanım kümesi"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Mutlak Değer"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Mutlak değer denklem ve eşitsizlikleri"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Kümeler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Küme işlemleri, kartezyen çarpım"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Olasılık"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Basit olayların olasılığı"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-009",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Permütasyon – Kombinasyon"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Aynı konu; NetDefter'de tire ile yazılmış.",
+      "curriculumSubtopic": "Sıralama ve seçme"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-010",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Köklü Sayılar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Kök kuralları, iç içe kökler"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-011",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Bölme ve Bölünebilme"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Bölme, kalan, bölünebilme kuralları"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-012",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Üslü Sayılar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Üs kuralları ve denklemler"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-013",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Basit Eşitsizlikler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Birinci dereceden eşitsizlikler"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-014",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Oran – Orantı"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "\"ve\" yerine tire kullanılmış.",
+      "curriculumSubtopic": "Oran, doğru ve ters orantı"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-015",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Mantık"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Önermeler, niceleyiciler"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-016",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Veri ve İstatistik"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Merkezi eğilim, grafik okuma"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-017",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Denklem Çözme"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı (NetDefter: birinci dereceden denklemler).",
+      "curriculumSubtopic": "Birinci dereceden denklemler"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-018",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Polinomlar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Polinom işlemleri, çarpanlara ayırma"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-019",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "EBOB – EKOK"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Yalnız boşluk/tire biçimi farklı.",
+      "curriculumSubtopic": "EBOB, EKOK ve problemleri"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-020",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Çarpanlara Ayırma"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Özdeşlikler, çarpanlara ayırma"
+    }
+  },
+  {
+    "strategyId": "TYT-MA-021",
+    "target": {
+      "exam": "TYT",
+      "subject": "Matematik",
+      "topic": "Kümeler"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": null,
+    "transferAllowed": false,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [
+      "kısmi kapsam: sınıf aktarılmadı"
+    ],
+    "evidence": {
+      "note": "NetDefter'de ayrı konu yok; Kümeler'in alt konusu (\"Küme işlemleri, kartezyen çarpım\")."
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Doğruda Açılar"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "Açılar, paralel doğrular, yöndeş-ters açılar"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Üçgende Açılar"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "İç ve dış açılar, açı bağıntıları"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Özel Üçgenler"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "Dik üçgen • İkizkenar üçgen • Eşkenar üçgen"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Açıortay"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "İç ve dış açıortay"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Kenarortay"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "Kenarortay, ağırlık merkezi"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Eşlik ve Benzerlik"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "Üçgende eşlik ve benzerlik"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Üçgende Alan"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "Alan bağıntıları"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Açı – Kenar Bağıntıları"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de 8 ayrı üçgen konusuna karşılık geliyor.",
+      "curriculumSubtopic": "Pisagor, Öklid, dik üçgen bağıntıları"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Özel Dörtgenler"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu: \"Dikdörtgen ve kare\".",
+      "curriculumSubtopic": "Paralelkenar • Dikdörtgen ve kare • Eşkenar dörtgen ve deltoid • Yamuk"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Katı Cisimler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Prizma ve küp • Silindir • Piramit ve koni • Küre"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Çokgenler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "İç-dış açı, düzgün çokgen"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Özel Dörtgenler"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu: \"Yamuk\".",
+      "curriculumSubtopic": "Paralelkenar • Dikdörtgen ve kare • Eşkenar dörtgen ve deltoid • Yamuk"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Özel Dörtgenler"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu: \"Dikdörtgen ve kare\".",
+      "curriculumSubtopic": "Paralelkenar • Dikdörtgen ve kare • Eşkenar dörtgen ve deltoid • Yamuk"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Analitik Geometri"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Noktanın analitiği • Doğrunun analitiği"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Çember ve Daire"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Çemberde açı • Çemberde uzunluk • Dairede çevre ve alan"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-009",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Özel Dörtgenler"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu: \"Eşkenar dörtgen ve deltoid\".",
+      "curriculumSubtopic": "Paralelkenar • Dikdörtgen ve kare • Eşkenar dörtgen ve deltoid • Yamuk"
+    }
+  },
+  {
+    "strategyId": "TYT-GE-010",
+    "target": {
+      "exam": "TYT",
+      "subject": "Geometri",
+      "topic": "Özel Dörtgenler"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu: \"Eşkenar dörtgen ve deltoid\".",
+      "curriculumSubtopic": "Paralelkenar • Dikdörtgen ve kare • Eşkenar dörtgen ve deltoid • Yamuk"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Optik"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Aydınlanma ve gölge • Yansıma, düzlem ve küresel aynalar • Kırılma, mercekler, renk"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Hareket ve Kuvvet"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Konum, yer değiştirme, sürat, hız • Kuvvet, denge, Newton yasaları"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Isı ve Sıcaklık"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Genleşme, aynı konunun alt konusu (\"Isı, sıcaklık, genleşme\").",
+      "curriculumSubtopic": "Isı, sıcaklık, genleşme • Hal değişimi, ısı alışverişi"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Madde ve Özellikleri"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Kütle, hacim, özkütle • Dayanıklılık, adezyon, kohezyon, yüzey gerilimi"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Dalgalar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Dalga türleri, yay, su ve ses dalgaları"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Elektrik ve Manyetizma"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Akım, potansiyel fark, direnç, Ohm yasası • Manyetik alan ve elektromıknatıs"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Basınç ve Kaldırma Kuvveti"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "NetDefter'de basınç ve kaldırma tek konu; alt konu \"Kaldırma kuvveti\".",
+      "curriculumSubtopic": "Katı, sıvı ve gaz basıncı • Kaldırma kuvveti"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Elektrostatik"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "D",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Yük, Coulomb yasası, elektrik alan"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-009",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Basınç ve Kaldırma Kuvveti"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Aynı konu; alt konu \"Katı, sıvı ve gaz basıncı\".",
+      "curriculumSubtopic": "Katı, sıvı ve gaz basıncı • Kaldırma kuvveti"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-010",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "Fizik Bilimine Giriş"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Bilimsel yöntem, birimler, vektörel-skaler"
+    }
+  },
+  {
+    "strategyId": "TYT-FI-011",
+    "target": {
+      "exam": "TYT",
+      "subject": "Fizik",
+      "topic": "İş, Güç ve Enerji"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "İş, güç, kinetik-potansiyel enerji, verim"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Kimyasal Türler Arası Etkileşimler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Güçlü etkileşimler (iyonik, kovalent, metalik) • Zayıf etkileşimler (hidrojen bağı, van der Waals)"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Maddenin Halleri"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Yalnız \"â\" / \"a\" yazım farkı.",
+      "curriculumSubtopic": "Katı, sıvı, gaz ve plazma"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Asit, Baz ve Tuz"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tekil/çoğul ve bağlaç biçimi farklı.",
+      "curriculumSubtopic": "Asit-baz teorileri, pH, tuzlar"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Karışımlar"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Homojen-heterojen karışımlar, çözeltiler, derişim"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Kimya Bilimi"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Kaynaktaki birleşik başlık iki NetDefter konusuna denk geliyor.",
+      "curriculumSubtopic": "Kimyanın alt dalları, laboratuvar güvenliği"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Doğa ve Kimya"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Kaynaktaki birleşik başlık iki NetDefter konusuna denk geliyor.",
+      "curriculumSubtopic": "Su ve hayat, doğal kimyasallar"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Atom ve Periyodik Sistem"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu \"Atomun yapısı ve modeller\".",
+      "curriculumSubtopic": "Atomun yapısı ve modeller • Periyodik sistem ve periyodik özellikler"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Atom ve Periyodik Sistem"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu \"Periyodik sistem ve periyodik özellikler\".",
+      "curriculumSubtopic": "Atomun yapısı ve modeller • Periyodik sistem ve periyodik özellikler"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Mol ve Kimyasal Hesaplamalar"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "NetDefter adı daha uzun.",
+      "curriculumSubtopic": "Mol, Avogadro sayısı, mol kütlesi • Tepkime denklemleri, verim"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-009",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Kimyanın Temel Kanunları"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Kütlenin korunumu, sabit ve katlı oranlar"
+    }
+  },
+  {
+    "strategyId": "TYT-KI-010",
+    "target": {
+      "exam": "TYT",
+      "subject": "Kimya",
+      "topic": "Kimya Her Yerde"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "D",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Polimerler, sabun-deterjan, ilaçlar"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Hücre Bölünmeleri"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "\"Üreme\" alt konularda (mitoz/eşeysiz, mayoz/eşeyli üreme).",
+      "curriculumSubtopic": "Mitoz ve eşeysiz üreme • Mayoz ve eşeyli üreme"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Kalıtım"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Mendel ilkeleri, tek ve dihibrit çaprazlama"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Canlıların Sınıflandırılması"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Sınıflandırma basamakları, hayvanlar alemi"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Canlıların Temel Bileşenleri"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "İnorganik bileşikler (su, mineraller) • Karbonhidratlar ve yağlar • Proteinler, enzimler, nükleik asitler, vitaminler"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Ekosistem Ekolojisi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Besin zinciri, enerji akışı, madde döngüleri"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Hücre"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "NetDefter konu adı \"Hücre\"; organeller alt konu.",
+      "curriculumSubtopic": "Hücre teorisi, prokaryot ve ökaryot • Organeller • Hücre zarından madde geçişi"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Güncel Çevre Sorunları"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Kirlilik, iklim, biyoçeşitlilik"
+    }
+  },
+  {
+    "strategyId": "TYT-BI-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Hücre"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [],
+    "evidence": {
+      "note": "Yalnız \"Hücre\" konusunun alt konusu."
+    }
+  },
+  {
+    "strategyId": "TYT-BI-009",
+    "target": {
+      "exam": "TYT",
+      "subject": "Biyoloji",
+      "topic": "Canlıların Ortak Özellikleri"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Ortak özellikler ve sınıflandırma ilkesi"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "İlk ve Orta Çağlarda Türk Dünyası"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Orta Asya Türk devletleri • Göktürk, Uygur ve diğerleri"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Türk-İslam Devletleri"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Aynı içerik; alt konularda Türklerin İslamiyet'i kabulü.",
+      "curriculumSubtopic": "Türklerin İslamiyet'i kabulü • Karahanlı, Gazneli, Büyük Selçuklu"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Milli Mücadele"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Yalnız \"î\" / \"i\" yazım farkı.",
+      "curriculumSubtopic": "Mondros'tan Lozan'a"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Atatürkçülük ve İnkılap"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "\"Türk İnkılabı\" ↔ \"İnkılap\".",
+      "curriculumSubtopic": "İnkılaplar, Atatürk ilkeleri"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Selçuklu Türkiyesi"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Kaynakta iki dönem tek satırdı; NetDefter'de iki konu (Osmanlı alt konusu \"Beylikten devlete\").",
+      "curriculumSubtopic": "Anadolu'nun Türkleşmesi, Türkiye Selçukluları"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Osmanlı Kuruluş ve Yükselme"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Kaynakta iki dönem tek satırdı; NetDefter'de iki konu (Osmanlı alt konusu \"Beylikten devlete\").",
+      "curriculumSubtopic": "Beylikten devlete • Dünya gücü Osmanlı"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Osmanlı'da Değişim"
+    },
+    "matchType": "BELIRSIZ",
+    "priorityForTarget": null,
+    "transferAllowed": false,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [
+      "belirsiz eşleşme: sınıf gösterilmez"
+    ],
+    "evidence": {
+      "note": "19. yy denge siyaseti; NetDefter'de birebir başlık yok, iki aday var. Kanıt yetersiz, manuel karar gerekir.",
+      "curriculumSubtopic": "Gerileme dönemi siyaseti • Islahatlar ve Tanzimat"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Osmanlı Yönetim ve Toplum"
+    },
+    "matchType": "BELIRSIZ",
+    "priorityForTarget": null,
+    "transferAllowed": false,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [
+      "belirsiz eşleşme: sınıf gösterilmez"
+    ],
+    "evidence": {
+      "note": "19. yy denge siyaseti; NetDefter'de birebir başlık yok, iki aday var. Kanıt yetersiz, manuel karar gerekir.",
+      "curriculumSubtopic": "Merkez teşkilatı, timar, millet sistemi • Klasik çağda toplum ve kültür"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "XX. Yüzyıl Başları"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "D",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Kısaltılmış ad; alt konu \"Osmanlı'nın son dönemi, I. Dünya Savaşı\".",
+      "curriculumSubtopic": "Osmanlı'nın son dönemi, I. Dünya Savaşı"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Osmanlı Kuruluş ve Yükselme"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "D",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu olarak \"Dünya gücü Osmanlı\".",
+      "curriculumSubtopic": "Beylikten devlete • Dünya gücü Osmanlı"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-009",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Tarih ve Zaman"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Tarih bilimi, takvim, kronoloji"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-010",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "İnsanlığın İlk Dönemleri"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "\"İnsan\" ↔ \"İnsanlığın\".",
+      "curriculumSubtopic": "Tarih öncesi ve ilk uygarlıklar"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-011",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Orta Çağ'da Dünya"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Orta Çağ'da siyasi ve sosyal yapılar • Orta Çağ'da tarım ve ticaret • Orta Çağ'da askerî organizasyon ve yaşam tarzları • İlk Çağ'ın sonlarından itibaren hukuki düzenlemeler"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-012",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "İslam Tarihi"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [
+      "kısmi kapsam: yalnız alt konu kapsanıyor"
+    ],
+    "evidence": {
+      "note": "Yalnız \"İslam Tarihi\" konusunun alt konusu (\"İslam medeniyetinin doğuşu\")."
+    }
+  },
+  {
+    "strategyId": "TYT-TA-013",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Selçuklu Türkiyesi"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Uzun ad; NetDefter'de kısaltılmış.",
+      "curriculumSubtopic": "Anadolu'nun Türkleşmesi, Türkiye Selçukluları"
+    }
+  },
+  {
+    "strategyId": "TYT-TA-014",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "Osmanlı'da Değişim"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [
+      "kısmi kapsam: \"Avrupa\" ayağı karşılıksız"
+    ],
+    "evidence": {
+      "note": "Yalnız Osmanlı ayağı; \"Avrupa\" bölümü karşılıksız."
+    }
+  },
+  {
+    "strategyId": "TYT-TA-015",
+    "target": {
+      "exam": "TYT",
+      "subject": "Tarih",
+      "topic": "XX. Yüzyıl Başları"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": null,
+    "transferAllowed": false,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [
+      "kısmi kapsam: sınıf aktarılmadı"
+    ],
+    "evidence": {
+      "note": "Yalnız alt konu düzeyinde."
+    }
+  },
+  {
+    "strategyId": "TYT-CO-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Atmosfer ve İklim"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "İklim, atmosfer konusunun alt konusu (\"İklim tipleri, Türkiye iklimi\").",
+      "curriculumSubtopic": "Atmosfer, sıcaklık, basınç, rüzgar, nem • İklim tipleri, Türkiye iklimi"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Nüfus ve Yerleşme"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de iki konuya ayrılmış.",
+      "curriculumSubtopic": "Dünya ve Türkiye nüfusu, yerleşme"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Göç"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek kayıt NetDefter'de iki konuya ayrılmış.",
+      "curriculumSubtopic": "Göç türleri, nedenleri, sonuçları"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Çevre ve Afetler"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": null,
+    "transferAllowed": false,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [
+      "kısmi kapsam: sınıf aktarılmadı",
+      "hedefte farklı sınıflı ikinci kayıt var (ND-TYT-CO-13)"
+    ],
+    "evidence": {
+      "note": "Konunun yalnız afet bölümü."
+    }
+  },
+  {
+    "strategyId": "TYT-CO-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Bölgeler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Coğrafi bölgeler, bölgesel kalkınma"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Harita Bilgisi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Ölçek, projeksiyon, izohips"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Yerin Yapısı"
+    },
+    "matchType": "ISIM_FARKI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Aynı içerik (iç/dış kuvvetler, tektonik, kayaçlar); ad farklı.",
+      "curriculumSubtopic": "İç kuvvetler, levha tektoniği, deprem • Dış kuvvetler, kayaçlar"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Doğa ve İnsan"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Coğrafyanın konuları, coğrafi bakış"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Türkiye'nin Yer Şekilleri"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Dağlar, ovalar, platolar, kıyılar"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-009",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Ekonomik Faaliyetler"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Tarım, hayvancılık, ormancılık • Sanayi, enerji, turizm, ulaşım"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-010",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Dünya'nın Şekli ve Hareketleri"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Şekil, günlük ve yıllık hareket"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-011",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Coğrafi Konum"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Mutlak ve göreceli konum, Türkiye'nin konumu"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-012",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Atmosfer ve İklim"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Aynı konunun alt birimi.",
+      "curriculumSubtopic": "Atmosfer, sıcaklık, basınç, rüzgar, nem • İklim tipleri, Türkiye iklimi"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-013",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Atmosfer ve İklim"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Alt konu düzeyinde (\"basınç, rüzgar\").",
+      "curriculumSubtopic": "Atmosfer, sıcaklık, basınç, rüzgar, nem • İklim tipleri, Türkiye iklimi"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-014",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Atmosfer ve İklim"
+    },
+    "matchType": "BIRLESTIRILMIS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "NetDefter \"Atmosfer ve İklim\" alt konusu \"… nem\" (nem ve yağış).",
+      "curriculumSubtopic": "Atmosfer, sıcaklık, basınç, rüzgar, nem • İklim tipleri, Türkiye iklimi"
+    }
+  },
+  {
+    "strategyId": "TYT-CO-015",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Su, Toprak ve Bitki"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [],
+    "evidence": {
+      "note": "Konunun yalnız su bölümü (\"Akarsu, göl, yeraltı suyu\")."
+    }
+  },
+  {
+    "strategyId": "TYT-CO-016",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Su, Toprak ve Bitki"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [],
+    "evidence": {
+      "note": "Konunun toprak/bitki bölümü."
+    }
+  },
+  {
+    "strategyId": "TYT-CO-017",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Ekonomik Faaliyetler"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [],
+    "evidence": {
+      "note": "Yalnız alt konu (\"Sanayi, enerji, turizm, ulaşım\")."
+    }
+  },
+  {
+    "strategyId": "TYT-CO-018",
+    "target": {
+      "exam": "TYT",
+      "subject": "Coğrafya",
+      "topic": "Çevre ve Afetler"
+    },
+    "matchType": "KISMI",
+    "priorityForTarget": null,
+    "transferAllowed": false,
+    "confidence": "unknown",
+    "coverage": "partial",
+    "warnings": [
+      "kısmi kapsam: sınıf aktarılmadı",
+      "hedefte farklı sınıflı ikinci kayıt var (ND-TYT-CO-13)"
+    ],
+    "evidence": {
+      "note": "Konunun çevre bölümü."
+    }
+  },
+  {
+    "strategyId": "TYT-FE-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Bilgi Felsefesi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Bilginin imkânı, kaynağı, doğruluk"
+    }
+  },
+  {
+    "strategyId": "TYT-FE-002",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Felsefenin Konusu"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "A",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Felsefi düşünce, felsefenin alanları"
+    }
+  },
+  {
+    "strategyId": "TYT-FE-003",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Ahlak Felsefesi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Erdem, ödev, mutluluk, özgürlük"
+    }
+  },
+  {
+    "strategyId": "TYT-FE-004",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Varlık Felsefesi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Varlık, madde-idealizm, ontoloji"
+    }
+  },
+  {
+    "strategyId": "TYT-FE-005",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Din Felsefesi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "C",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Tanrı, inanç, din-felsefe ilişkisi"
+    }
+  },
+  {
+    "strategyId": "TYT-FE-006",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Bilim Felsefesi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "D",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Bilimsel yöntem, sınır, değer"
+    }
+  },
+  {
+    "strategyId": "TYT-FE-007",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Siyaset Felsefesi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Devlet, adalet, özgürlük, sözleşme"
+    }
+  },
+  {
+    "strategyId": "TYT-FE-008",
+    "target": {
+      "exam": "TYT",
+      "subject": "Felsefe",
+      "topic": "Sanat Felsefesi"
+    },
+    "matchType": "BIREBIR",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Ad birebir aynı.",
+      "curriculumSubtopic": "Güzel, estetik yargı"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "Bilgi ve İnanç"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "İman esasları, inanç-bilgi ilişkisi"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "Din ve İslam"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "Dinin tanımı, İslam'ın temel özellikleri"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "İslam ve İbadet"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "İbadetler, namaz, oruç, zekât, hac"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "Hz. Muhammed"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "Örnekliği, ahlakı, sünnet"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "Gençlik ve Değerler"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "Ahlaki tutumlar, helal-haram"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "İslam Düşüncesinde Yorumlar"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "Mezhepler, yorum gelenekleri"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "Din ve Laiklik"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "Laiklik, din-devlet, din özgürlüğü"
+    }
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "target": {
+      "exam": "TYT",
+      "subject": "Din Kültürü",
+      "topic": "Dinler ve Evrensel Öğretiler"
+    },
+    "matchType": "BOLUNMUS",
+    "priorityForTarget": "B",
+    "transferAllowed": true,
+    "confidence": "unknown",
+    "coverage": "full",
+    "warnings": [],
+    "evidence": {
+      "note": "Tek toplu kayıt; NetDefter'de 8 ayrı konu.",
+      "curriculumSubtopic": "Yaşayan dinler, ortak değerler"
+    }
+  }
+]

@@ -1,0 +1,2547 @@
+[
+  {
+    "strategyId": "TYT-TR-001",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Paragraf",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 182,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 71",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TR-002",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Cümlede Anlam",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 27,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 72",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TR-003",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Sözcükte Anlam",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 25,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 73",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TR-004",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Yazım Kuralları",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 14,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 74",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TR-005",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Noktalama İşaretleri",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 14,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 75",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TR-006",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Dil Bilgisi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 16,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 76",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TR-007",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Ses Bilgisi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 77",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TR-008",
+    "exam": "TYT",
+    "subject": "Türkçe",
+    "topic": "Anlatım Bozukluğu",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "soru (dönem belirsiz)",
+      "status": "zero"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3A satır 78",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-001",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Problemler",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 85,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 86",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-002",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Temel Kavramlar",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 13,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 87",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-003",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Rasyonel Sayılar",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 11,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 88",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-004",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Sayı Basamakları",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 9,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 89",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-005",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Fonksiyonlar",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 8,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 90",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-006",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Mutlak Değer",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 8,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 91",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-007",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Kümeler",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 92",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-008",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Olasılık",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 93",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-009",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Permütasyon ve Kombinasyon",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 8,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 94",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-010",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Köklü Sayılar",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 95",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-011",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Bölme ve Bölünebilme",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 96",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-012",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Üslü Sayılar",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 97",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-013",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Basit Eşitsizlikler",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 98",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-014",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Oran ve Orantı",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 99",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-015",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Mantık",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 100",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-016",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Veri ve İstatistik",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 101",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-017",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Denklem Çözme",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 4,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 102",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-018",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Polinomlar",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 103",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-019",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "EBOB–EKOK",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 104",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-020",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Çarpanlara Ayırma",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "soru (dönem belirsiz)",
+      "status": "zero"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 105",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-MA-021",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Kartezyen Çarpım",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "shared-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 106",
+    "notes": [
+      "MA-021/MA-022 aynı kaynak satırını paylaşır"
+    ]
+  },
+  {
+    "strategyId": "TYT-MA-022",
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Binom",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "shared-row",
+    "displayMarker": null,
+    "viewScope": "AYT_ADAYI",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3B satır 107",
+    "notes": [
+      "MA-021/MA-022 aynı kaynak satırını paylaşır",
+      "NetDefter TYT müfredatında Binom başlığı yok (alt konu olarak da)."
+    ]
+  },
+  {
+    "strategyId": "TYT-GE-001",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Açılar ve Üçgenler",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 28,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 115",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-002",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Dikdörtgen",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 8,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 116",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-003",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Katı Cisimler",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 14,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 117",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-004",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Çokgenler",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 118",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-005",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Yamuk",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": {
+      "tableClass": "C",
+      "listClass": "B",
+      "status": "unresolved",
+      "evidenceLevel": "second-hand"
+    },
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 119",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-006",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Kare",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": {
+      "tableClass": "C",
+      "listClass": "B",
+      "status": "unresolved",
+      "evidenceLevel": "second-hand"
+    },
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 120",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-007",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Analitik Geometri",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 121",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-008",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Çember ve Daire",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "soru (dönem belirsiz)",
+      "status": "zero"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 122",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-009",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Deltoid",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": {
+      "tableClass": "C",
+      "listClass": "B",
+      "status": "unresolved",
+      "evidenceLevel": "second-hand"
+    },
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 123",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-010",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Eşkenar Dörtgen",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": {
+      "tableClass": "C",
+      "listClass": "B",
+      "status": "unresolved",
+      "evidenceLevel": "second-hand"
+    },
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 124",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-GE-011",
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Dönüşüm Geometrisi",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "AYT_ADAYI",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3C satır 125",
+    "notes": [
+      "NetDefter TYT'de dönüşüm konusu yok; yalnız AYT'de \"Dönüşümler\" var."
+    ]
+  },
+  {
+    "strategyId": "TYT-FI-001",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Optik",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 8,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 133",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-002",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Hareket ve Kuvvet",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 134",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-003",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Isı, Sıcaklık ve Genleşme",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 135",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-004",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Madde ve Özellikleri",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 136",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-005",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Dalgalar",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 137",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-006",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Elektrik ve Manyetizma",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 5,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 138",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-007",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Kaldırma Kuvveti",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 4,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 139",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-008",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Elektrostatik",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 3,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 140",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-009",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Basınç",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 3,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 141",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-010",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "Fizik Bilimine Giriş",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 142",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FI-011",
+    "exam": "TYT",
+    "subject": "Fizik",
+    "topic": "İş, Güç ve Enerji",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "soru (dönem belirsiz)",
+      "status": "zero"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3D satır 143",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-001",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Kimyasal Türler Arası Etkileşimler",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 8,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 151",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-002",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Maddenin Hâlleri",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 152",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-003",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Asitler, Bazlar ve Tuzlar",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 153",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-004",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Karışımlar",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 154",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-005",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Simyadan Kimyaya / Doğa ve Kimya",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 155",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-006",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Atomun Yapısı",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 4,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 156",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-007",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Periyodik Sistem",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 3,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 157",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-008",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Kimyasal Hesaplamalar",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 4,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 158",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-009",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Kimyanın Temel Kanunları",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 159",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-KI-010",
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Kimya Her Yerde",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "soru (dönem belirsiz)",
+      "status": "zero"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3E satır 160",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-001",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Hücre Bölünmeleri ve Üreme",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 168",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-002",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Kalıtım",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 169",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-003",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Sınıflandırılması",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 170",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-004",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 5,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 171",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-005",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Ekosistem Ekolojisi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 4,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 172",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-006",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Hücre ve Organeller",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 173",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-007",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Güncel Çevre Sorunları",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 3,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 174",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-008",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Hücre Zarından Madde Geçişleri",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 175",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-BI-009",
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Ortak Özellikleri",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3F satır 176",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-001",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "İlk ve Orta Çağlarda Türk Dünyası",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 184",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-002",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Türklerin İslamiyeti ve İlk Türk İslam Devletleri",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 185",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-003",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Millî Mücadele",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 186",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-004",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Atatürkçülük ve Türk İnkılabı",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 187",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-005",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Beylikten Devlete Osmanlı / Selçuklu",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 3,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 188",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-006",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Uluslararası İlişkilerde Denge Stratejisi",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 3,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": {
+      "tableClass": "D",
+      "listClass": "C",
+      "status": "unresolved",
+      "evidenceLevel": "second-hand"
+    },
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 189",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-007",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "XX. Yüzyıl Başlarında Osmanlı Devleti ve Dünya",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 190",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-008",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Dünya Gücü Osmanlı",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 191",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-TA-009",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Tarih ve Zaman",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": "birleşik satırda adı geçiyor",
+    "sourceRef": "strateji v2 §3G satır 192",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-010",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "İnsan İlk Dönemleri",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": "birleşik satırda adı geçiyor",
+    "sourceRef": "strateji v2 §3G satır 193",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-011",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Orta Çağ'da Dünya",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": "birleşik satırda adı geçiyor",
+    "sourceRef": "strateji v2 §3G satır 194",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-012",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "İslam Medeniyeti Doğuşu",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": "birleşik satırda adı geçiyor",
+    "sourceRef": "strateji v2 §3G satır 195",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-013",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Yerleşme Devletleşme Sürecinde Selçuklu Türkiyesi",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "conflicting",
+    "sourceRelation": "combined-row",
+    "displayMarker": "C*",
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 196",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "KAPSAM 128 \"bireysel\"; DUZELTILMIS 352 ve SON_DENETIM 119 \"kural\""
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-014",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Değişim Çağında Avrupa ve Osmanlı",
+    "curriculumPriority": "C",
+    "priorityBasis": "rule-derived",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 197",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "birleşik satır kuralı: kolay olanlar B, diğerleri C"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-015",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "I. Dünya Savaşı",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 198",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-016",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "II. Dünya Savaşı",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "DISARIDA",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 199",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "NetDefter TYT Tarih müfredatında II. Dünya Savaşı başlığı yok."
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-017",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Soğuk Savaş",
+    "curriculumPriority": "C",
+    "priorityBasis": "rule-derived",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "DISARIDA",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 200",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "NetDefter TYT Tarih müfredatında karşılığı yok.",
+      "birleşik satır kuralı: kolay olanlar B, diğerleri C"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-018",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Yumuşama Dönemi",
+    "curriculumPriority": "C",
+    "priorityBasis": "rule-derived",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "DISARIDA",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 201",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "NetDefter TYT Tarih müfredatında karşılığı yok.",
+      "birleşik satır kuralı: kolay olanlar B, diğerleri C"
+    ]
+  },
+  {
+    "strategyId": "TYT-TA-019",
+    "exam": "TYT",
+    "subject": "Tarih",
+    "topic": "Küreselleşen Dünya",
+    "curriculumPriority": "C",
+    "priorityBasis": "rule-derived",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "DISARIDA",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3G satır 202",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "NetDefter TYT Tarih müfredatında karşılığı yok.",
+      "birleşik satır kuralı: kolay olanlar B, diğerleri C"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-001",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "İklimler (İklim Bilgisi)",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 210",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-002",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Nüfus, Göç, Yerleşme",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 211",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-003",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Doğal Afetler",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 5,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 212",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-004",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Bölgeler",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 213",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-005",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Harita Bilgisi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 4,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 214",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-006",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "İç ve Dış Kuvvetler",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 4,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 215",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-007",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Doğa ve İnsan",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "soru (dönem belirsiz)",
+      "status": "zero"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 216",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-008",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Türkiye'nin Yer Şekilleri",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": {
+      "tableClass": "C",
+      "listClass": "D",
+      "status": "unresolved",
+      "evidenceLevel": "second-hand"
+    },
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 217",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-009",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Ekonomik Faaliyetler",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 218",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-CO-010",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Dünya'nın Şekli ve Hareketleri",
+    "curriculumPriority": "C",
+    "priorityBasis": "rule-derived",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 219",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "birleşik satır kuralı: kolay olanlar B, diğerleri C"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-011",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Coğrafi Konum",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": "birleşik satırda adı geçiyor",
+    "sourceRef": "strateji v2 §3H satır 220",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-012",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Atmosfer ve Sıcaklık",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": "birleşik satırda adı geçiyor",
+    "sourceRef": "strateji v2 §3H satır 221",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-013",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Basınç ve Rüzgar",
+    "curriculumPriority": "C",
+    "priorityBasis": "rule-derived",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 222",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık",
+      "birleşik satır kuralı: kolay olanlar B, diğerleri C"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-014",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Nem ve Yağış",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": "birleşik satırda adı geçiyor",
+    "sourceRef": "strateji v2 §3H satır 223",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-015",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Su Kaynakları",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 224",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-016",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Toprak ve Bitki",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 225",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-017",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Ulaşım",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 226",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-CO-018",
+    "exam": "TYT",
+    "subject": "Coğrafya",
+    "topic": "Çevre ve Toplum",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "combined-row",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3H satır 227",
+    "notes": [
+      "kaynakta tek satırda birleştirilmiş başlık"
+    ]
+  },
+  {
+    "strategyId": "TYT-FE-001",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Bilgi Felsefesi",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 10,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 235",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FE-002",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Felsefenin Konusu",
+    "curriculumPriority": "A",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 7,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 236",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FE-003",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Ahlak Felsefesi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 6,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 237",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FE-004",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Varlık Felsefesi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 5,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 238",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FE-005",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Din Felsefesi",
+    "curriculumPriority": "C",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 2,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 239",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FE-006",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Bilim Felsefesi",
+    "curriculumPriority": "D",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 240",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FE-007",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Siyaset Felsefesi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 241",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-FE-008",
+    "exam": "TYT",
+    "subject": "Felsefe",
+    "topic": "Sanat Felsefesi",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 1,
+      "unit": "soru (dönem belirsiz)",
+      "status": "reported"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3I satır 242",
+    "notes": []
+  },
+  {
+    "strategyId": "TYT-DI-001",
+    "exam": "TYT",
+    "subject": "Din Kültürü",
+    "topic": "Din Kültürü (ders düzeyinde toplu kayıt)",
+    "curriculumPriority": "B",
+    "priorityBasis": "unknown",
+    "provenanceStatus": "second-hand",
+    "sourceRelation": "unknown",
+    "displayMarker": null,
+    "viewScope": "TYT",
+    "questionData": {
+      "value": 0,
+      "unit": "veri yok",
+      "status": "no-data"
+    },
+    "sourceConflict": null,
+    "evidenceNote": null,
+    "sourceRef": "strateji v2 §3J satır 250",
+    "notes": []
+  }
+]

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { topicLabel } from "@/lib/topic-label";
 import { createFileRoute } from "@tanstack/react-router";
 import { Input } from "@/components/ui/input";
 import { IntNumInput } from "@/components/ui/int-input";
@@ -132,7 +133,7 @@ function KonularPage() {
                 <tr key={t.id} className="border-t border-border odd:bg-bg-elevated">
                   <td className="px-2 py-1.5 text-xs text-muted">{t.exam}</td>
                   <td className="px-2 py-1.5">{t.subject}</td>
-                  <td className="px-2 py-1.5 font-medium">{t.topic}</td>
+                  <td className="px-2 py-1.5 font-medium">{topicLabel(t)}</td>
                   <td className="px-2 py-1.5 text-muted">{t.subtopic}</td>
                   <td className="px-2 py-1.5">
                     <select
@@ -320,7 +321,7 @@ function KonularPage() {
       <SessionDialog open={!!sessionTopic} topic={sessionTopic} onClose={() => setSessionTopic(null)} />
       <UnlockDialog
         open={!!unlockTopic_}
-        topicLabel={unlockTopic_ ? `${unlockTopic_.exam} · ${unlockTopic_.subject} · ${unlockTopic_.topic}` : ""}
+        topicLabel={unlockTopic_ ? `${unlockTopic_.exam} · ${unlockTopic_.subject} · ${topicLabel(unlockTopic_)}` : ""}
         sessionCount={unlockTopic_ ? lockedCountOf(unlockTopic_.id) : 0}
         onCancel={() => setUnlockTopic_(null)}
         onConfirm={() => {

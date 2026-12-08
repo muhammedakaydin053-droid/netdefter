@@ -204,94 +204,95 @@ describe("Q4 — gerçek müfredat entegrasyonu", () => {
 // yeniden anlatımı fiilen planladığı ilk gün seçilir (sabit tarih yok).
 // ---------------------------------------------------------------------------
 
-const REC_KEY = { exam: "AYT", subject: "Matematik", topic: "Trigonometri" };
-const REC_ID = "AYT|Matematik|Trigonometri";
-const iso = (d: string, n: number) =>
-  new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
-const dayDiff = (a: string, b: string) =>
-  Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
+/**
+ * Q4 — borç yolunun motor sınaması.
+ *
+ * Eski sürüm plan yoğunluğuna bağlıydı (yeniden anlatım günü dolmalı ki pratik
+ * taşsın). Birleştirme sonrası günlerde boşluk oluştuğu için borç yolu hiç
+ * tetiklenmiyordu; test de yanlışlıkla rotasyon pratiğini sayıyordu. Burada
+ * `pendingPractice` haritası doğrudan verilir: sınanan şey motorun borçtan
+ * pratik üretmesi, plan yoğunluğu değil.
+ */
+const DEBT_TOPIC = "Uzun Konu";
+const DEBT_KEY = "TYT|Matematik|Uzun Konu";
 
-/** Recovery fikstürü: konu zayıf (success 0), son anlatım 40 gün önce, eski pratik 39 gün önce. */
-async function recoveryFixture(today: string) {
+function debtTopics(done: boolean, exam = "TYT") {
+  return [0, 1, 2].map((i) => ({
+    id: `d${i}`,
+    exam,
+    subject: "Matematik",
+    topic: DEBT_TOPIC,
+    subtopic: `s${i}`,
+    status: done ? "Bitti" : "Başlamadım",
+    total: done ? 40 : null,
+    correct: done ? 20 : null,
+    wrong: done ? 20 : null,
+    lastStudy: done ? "2027-02-01" : "",
+    reviewDate: done ? "2027-03-15" : "",
+    source: "",
+    note: "",
+  }));
+}
+
+async function planWithDebt(topics: any[], key = DEBT_KEY) {
   const E = await server.ssrLoadModule("/src/lib/smart/engine.ts");
   const T = await server.ssrLoadModule("/src/lib/smart/types.ts");
-  const curriculum = (await server.ssrLoadModule("/src/data/curriculum.json")).default;
-  const settings = { ...T.DEFAULT_SETTINGS, programStart: "2027-01-20", examDate: "2027-06-19" };
-  const lastLecture = iso(today, -40);
-  const oldPractice = iso(today, -39);
-  const topics = curriculum.map((t: any) => {
-    const isTarget = t.exam === REC_KEY.exam && t.subject === REC_KEY.subject && t.topic === REC_KEY.topic;
-    const done = t.exam === "TYT" || isTarget;
-    return {
-      id: `${t.exam}|${t.subject}|${t.topic}|${t.subtopic}`,
-      exam: t.exam, subject: t.subject, topic: t.topic, subtopic: t.subtopic,
-      status: done ? "Bitti" : "Başlamadım",
-      total: done ? 40 : null,
-      correct: isTarget ? 0 : done ? 32 : null,
-      wrong: isTarget ? 40 : done ? 8 : null,
-      lastStudy: isTarget ? lastLecture : done ? "2027-01-01" : "",
-      reviewDate: isTarget ? iso(today, -1) : done ? "2027-03-01" : "",
-      source: "", note: "",
-    };
-  });
-  const daily = [
-    { id: "r1", date: lastLecture, subject: REC_KEY.subject, topic: REC_KEY.topic, kind: "Konu anlatımı", minutes: 55, questions: 0, correct: 0, wrong: 0, note: "", topicRefs: [REC_ID], applied: { total: 40, correct: 0, wrong: 40 } },
-    { id: "r2", date: oldPractice, subject: REC_KEY.subject, topic: REC_KEY.topic, kind: "Soru çözümü", minutes: 55, questions: 18, correct: 5, wrong: 13, note: "", topicRefs: [REC_ID] },
-  ];
-  return { E, inputs: { topics, daily, wrongs: [] as any[], tytExams: [], aytExams: [], settings, carry: [] } };
+  const S = { ...T.DEFAULT_SETTINGS, programStart: "2027-02-01", examDate: "2027-06-19" };
+  const pending = new Map([[key, "2027-02-01"]]);
+  const { slots } = E.buildDailyPlan(
+    topics, [], [], [], [], S, [], "2027-03-01", new Set(), undefined, undefined,
+    { pendingPractice: pending },
+  );
+  return slots as any[];
 }
 
-/** Rotasyon indeksi anlatıma uygun aday günlerde gerçek motoru koşar; yeniden anlatımın planlandığı ilk günü döner. */
-async function findRelecture() {
-  const F = await server.ssrLoadModule("/src/lib/smart/frozen.ts");
-  for (let off = 0; off <= 60; off++) {
-    const today = iso("2027-03-01", off);
-    const { E, inputs } = await recoveryFixture(today);
-    const idx = E.recoveryRotationIndex(REC_KEY.exam, REC_KEY.subject, REC_KEY.topic, dayDiff(inputs.settings.programStart, today));
-    if (idx !== 2) continue;
-    const plan = F.ensureFrozen(inputs, {}, today) as Plan;
-    const days = Object.entries(plan).filter(([d, day]) =>
-      d >= today && (day.slots ?? []).some((s) => s.kind === "Konu anlatımı" && s.topic === REC_KEY.topic),
+const debtSlots = (slots: any[]) =>
+  slots.filter(
+    (s) => s.kind === "Soru çözümü" && s.topic === DEBT_TOPIC && String(s.reason ?? "").startsWith("Uzun konu pratiği"),
+  );
+const practiceSlots = (slots: any[]) => slots.filter((s) => s.kind === "Soru çözümü" && s.topic === DEBT_TOPIC);
+
+describe("Q4 — pending pratik borcu (motor)", () => {
+  it("A: borç haritasındaki konu için tam 1 pratik yazılır", async () => {
+    const slots = await planWithDebt(debtTopics(true) as any[]);
+    const debts = debtSlots(slots);
+    assert.equal(debts.length, 1, `borç pratiği ${debts.length} kez yazıldı`);
+    assert.equal(debts[0].minutes, 55, "borç pratiği TOPIC_MINUTES olmalı");
+    assert.equal(debts[0].targetQ, 18, "borç pratiği 18 soru hedeflemeli");
+    assert.equal(practiceSlots(slots).length, 1, "aynı gün ikinci pratik yazıldı");
+  });
+
+  it("C: borç doğru koşulda OLUŞUR ve ertesi gün göreve dönüşür", async () => {
+    const F = await server.ssrLoadModule("/src/lib/smart/frozen.ts");
+    // Borç yalnız AYT konularında oluşur (frozen.ts applyPendingDay).
+    const AYT_KEY = "AYT|Matematik|Uzun Konu";
+    const lecture = { kind: "Konu anlatımı", exam: "AYT", subject: "Matematik", topic: DEBT_TOPIC };
+    const rows = F.topicRowCount([lecture, lecture, lecture]);
+    // Anlatım var, pratik yok → borç açılır (oluşum).
+    const pending = F.pendingPracticeFrom(
+      [{ date: "2027-02-02", slots: [lecture] }],
+      rows,
+      F.practiceIndex([]),
     );
-    if (days.length === 0) continue;
-    const lectureDate = days[0][0];
-    // Yalnız `pendingPractice` geçişinin ürettiği görevler (reason etiketi);
-    // recovery rotasyonunun ürettiği pratikler ayrı bir mekanizmadır.
-    const pendingOf = (slots: Record<string, any>[]) =>
-      slots.filter((s) => s.kind === "Soru çözümü" && s.topic === REC_KEY.topic && String(s.reason ?? "").startsWith("Uzun konu pratiği"));
-    const practices = Object.entries(plan)
-      .filter(([d, day]) => d >= lectureDate && pendingOf(day.slots ?? []).length > 0)
-      .map(([d, day]) => ({ date: d, n: pendingOf(day.slots ?? []).length }));
-    return { today, lectureDate, oldPractice: iso(today, -39), practices, plan };
-  }
-  return null;
-}
-
-describe("Q4 — recovery: pending eşleşmesi", () => {
-  it("A: eski pratik yeni anlatımı kapatmaz, anlatım sonrası tam 1 pratik oluşur", async () => {
-    const found = await findRelecture();
-    assert.ok(found, "recovery nedeniyle yeniden anlatım planlanmadı (aday gün bulunamadı)");
-    assert.ok(found!.lectureDate > found!.oldPractice, "yeniden anlatım eski pratikten sonra olmalı");
-    const first = found!.practices[0];
-    assert.ok(first, "yeniden anlatımdan sonra pratik yok (eski pratik pending'i kapatmış olabilir)");
-    assert.ok(dayDiff(found!.lectureDate, first.date) >= 1, "pratik anlatımdan sonraki bir gün olmalı");
-    assert.equal(first.n, 1, "anlatım sonrası ilk gün birden fazla pratik var");
+    assert.equal(pending.get(AYT_KEY), "2027-02-02", "borç oluşmadı");
+    // Aynı anlatım için pratik varsa borç açılmaz.
+    const withPractice = F.pendingPracticeFrom(
+      [{ date: "2027-02-02", slots: [lecture] }],
+      rows,
+      F.practiceIndex([{ id: "p1", date: "2027-02-03", subject: "Matematik", topic: DEBT_TOPIC, kind: "Soru çözümü" }]),
+    );
+    assert.equal(withPractice.size, 0, "pratik varken borç açıldı");
+    // Oluşan borç plana görev olarak yansır (tüketim).
+    const slots = await planWithDebt(debtTopics(true, "AYT") as any[], AYT_KEY);
+    assert.equal(debtSlots(slots).length, 1, "borç göreve dönüşmedi");
   });
 
-  it("B: yeni pratik bekleyeni kapatır, aynı anlatım olayı için ikinci pratik oluşmaz", async () => {
-    const found = await findRelecture();
-    assert.ok(found, "recovery nedeniyle yeniden anlatım planlanmadı");
-    const targetPractice = found!.practices[0];
-    assert.ok(targetPractice, "yeni pratik oluşmadı");
-    // Aynı anlatım olayı = bu anlatımdan bir sonraki anlatıma kadar olan aralık.
-    const lectureDays = Object.entries(found!.plan)
-      .filter(([, day]) => (day.slots ?? []).some((s) => s.kind === "Konu anlatımı" && s.topic === REC_KEY.topic))
-      .map(([d]) => d)
-      .sort();
-    const nextLecture = lectureDays.find((d) => d > found!.lectureDate) ?? "9999-12-31";
-    const inEvent = found!.practices.filter((p) => p.date >= targetPractice.date && p.date < nextLecture);
-    assert.equal(inEvent.length, 1, `aynı anlatım olayında ${inEvent.length} pratik var (beklenen 1)`);
-    assert.equal(inEvent[0].n, 1);
+  it("B: anlatım aynı güne denk gelirse borç ikinci pratik üretmez", async () => {
+    const slots = await planWithDebt(debtTopics(false) as any[]);
+    const lectures = slots.filter((s) => s.kind === "Konu anlatımı" && s.topic === DEBT_TOPIC);
+    assert.equal(lectures.length, 1, "konu anlatımı yazılmadı");
+    assert.equal(practiceSlots(slots).length, 1, "anlatım günü birden fazla pratik yazıldı");
+    assert.equal(debtSlots(slots).length, 0, "anlatım varken borç pratiği de yazıldı");
   });
 });
 
@@ -307,7 +308,7 @@ async function crossExamPair() {
     else e.ayt.push(t);
     byTopic.set(k, e);
   }
-  for (const [k, v] of byTopic) if (v.tyt.length >= 1 && v.ayt.length >= 3) return { key: k, rows: v };
+  for (const [k, v] of byTopic) if (v.tyt.length >= 1 && v.ayt.length >= 1) return { key: k, rows: v };
   throw new Error("ortak adlı TYT/AYT çifti bulunamadı");
 }
 

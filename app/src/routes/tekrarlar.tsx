@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { topicLabel } from "@/lib/topic-label";
 import { HealthBadge, StatusBadge } from "@/components/ui/badge";
 import { useAppStore } from "@/lib/store";
 import { addDaysISO, formatDate, todayISO } from "@/lib/utils";
@@ -36,7 +37,7 @@ function TekrarlarPage() {
             {smart.map((r) => (
               <li key={`${r.exam}-${r.topic}`} className="flex flex-wrap items-center gap-2 text-sm">
                 <HealthBadge health={r.health} />
-                <span>{r.exam} {r.subject} — {r.topic}</span>
+                <span>{r.exam} {r.subject} — {topicLabel(r)}</span>
                 <span className="text-xs text-muted">{r.reason}</span>
               </li>
             ))}
@@ -93,7 +94,7 @@ function Section({
                   {t.exam} · {t.subject}
                 </div>
                 <div className="font-medium">
-                  {t.topic}
+                  {topicLabel(t)}
                   <span className="font-normal text-muted"> — {t.subtopic}</span>
                 </div>
               </div>

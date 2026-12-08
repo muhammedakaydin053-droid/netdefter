@@ -15,6 +15,7 @@ import {
   Moon,
   NotebookPen,
   RotateCcw,
+  Target,
   Sun,
   Table2,
   XCircle,
@@ -25,6 +26,7 @@ import { useAppStore } from "@/lib/store";
 const NAV = [
   { to: "/", label: "Özet", icon: LayoutDashboard },
   { to: "/program", label: "Program", icon: CalendarClock },
+  { to: "/oncelik", label: "Öncelik", icon: Target },
   { to: "/konular", label: "Konular", icon: BookOpen },
   { to: "/yanlislar", label: "Yanlışlar", icon: XCircle },
   { to: "/denemeler", label: "Denemeler", icon: ClipboardList },

@@ -3,7 +3,8 @@ import { persist } from "zustand/middleware";
 import curriculum from "@/data/curriculum.json";
 import { uid, todayISO } from "@/lib/utils";
 import { clampTopicPatch, n, sanitizeCounts } from "@/lib/calc";
-import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow, Status } from "@/lib/types";
+import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow, Status, MigrationState } from "@/lib/types";
+import { STATUSES } from "@/lib/types";
 import {
   addCounts,
   classifyDaily,
@@ -38,7 +39,7 @@ import type { BackupData } from "@/lib/backup";
 const successOf = (t: { total: number | null; correct: number | null }) =>
   t.total && t.total > 0 ? (t.correct ?? 0) / t.total : null;
 
-type TopicJson = { exam: "TYT" | "AYT"; subject: string; topic: string; subtopic: string };
+type TopicJson = { exam: "TYT" | "AYT"; subject: string; topic: string; subtopic: string; mergedFrom?: string[] };
 
 function topicId(t: TopicJson) {
   return `${t.exam}|${t.subject}|${t.topic}|${t.subtopic}`;
@@ -59,6 +60,7 @@ export function seedTopics(): TopicRow[] {
     reviewDate: "",
     source: "",
     note: "",
+    ...(t.mergedFrom ? { mergedFrom: [...t.mergedFrom] } : {}),
   }));
 }
 
@@ -113,6 +115,285 @@ export function mergeTopics(existing: TopicRow[]): TopicRow[] {
   return mergeTopicsWithArchive(existing).topics;
 }
 
+/** Birleştirme journal'ının şema sürümü (migration betiğiyle aynı). */
+export const MIGRATION_VERSION = 1;
+
+/** İçe aktarma sonucu. `ok: false` ise store state'i HİÇ değişmemiştir. */
+export type ImportResult = { ok: true } | { ok: false; error: string };
+
+/** Anahtar sırasından bağımsız, deterministik JSON (karşılaştırma için). */
+function canonicalJson(value: unknown): string {
+  if (value === null) return "null";
+  const t = typeof value;
+  if (t === "number") return Number.isFinite(value as number) ? String(value) : "null";
+  if (t === "string" || t === "boolean") return JSON.stringify(value);
+  if (t !== "object") return "null";
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  const obj = value as Record<string, unknown>;
+  const keys = Object.keys(obj)
+    .filter((k) => obj[k] !== undefined)
+    .sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(obj[k])}`).join(",")}}`;
+}
+
+/**
+ * Gelen arşiv kayıtlarıyla mevcut arşiv aynı kimlikte FARKLI içerik taşıyorsa
+ * çakışma döndürür. Import için sessiz "son kazanır" davranışı kabul edilmez.
+ */
+function findArchiveConflict(incoming: TopicRow[], existing: TopicRow[]): string | null {
+  const byId = new Map(existing.map((t) => [t.id, t]));
+  for (const row of incoming) {
+    const old = byId.get(row.id);
+    if (old && canonicalJson(old) !== canonicalJson(row)) {
+      return `Arşiv kaydı çakışıyor: ${row.id} (dosyadaki ve mevcut kayıt farklı).`;
+    }
+  }
+  return null;
+}
+
+/**
+ * Onaylı birleştirme grupları — TEK kaynak: `curriculum.json` (`mergedFrom`
+ * taşıyan seed satırları). Grup listesi başka hiçbir yerde kopyalanmaz.
+ */
+export interface MergedGroupSpec {
+  canonicalId: string;
+  exam: string;
+  subject: string;
+  topic: string;
+  prefix: string;
+  /** Kanonik ilk sırada; `mergedFrom` ile aynı sırada. */
+  sourceIds: string[];
+  subtopics: string[];
+}
+
+export function mergedGroupSpecs(): MergedGroupSpec[] {
+  return seedTopics()
+    .filter((t) => (t.mergedFrom?.length ?? 0) > 0)
+    .map((t) => {
+      const prefix = `${t.exam}|${t.subject}|${t.topic}|`;
+      const subtopics = [...(t.mergedFrom ?? [])];
+      return {
+        canonicalId: t.id,
+        exam: t.exam,
+        subject: t.subject,
+        topic: t.topic,
+        prefix,
+        sourceIds: subtopics.map((st) => `${prefix}${st}`),
+        subtopics,
+      };
+    });
+}
+
+const sameStringArray = (a: string[], b: string[]): boolean =>
+  a.length === b.length && a.every((v, i) => v === b[i]);
+
+/** Onaylı birleştirme kümesinin beklenen büyüklüğü (7 grup / 30 kaynak). */
+const EXPECTED_MERGED_GROUPS = 53;
+const EXPECTED_MERGED_SOURCES = 136;
+
+export type MergedGroupsCheck =
+  | { ok: true; specs: MergedGroupSpec[] }
+  | { ok: false; error: string };
+
+/**
+ * Curriculum birleştirme tanımının TEK güvenilir kapısı.
+ *
+ * Tanım eksik/bozuksa `ok: false` döner ve çağıran taraf **fail-closed** davranır:
+ * journal doğrulaması yapılamaz, journal'sız veri tespiti yapılamaz, import
+ * reddedilir. Boş liste dönen bir tespit fonksiyonunun journal'sız yedeği
+ * sessizce kabul etmesi bu kapıyla engellenir.
+ */
+export function checkedMergedGroups(): MergedGroupsCheck {
+  const specs = mergedGroupSpecs();
+  if (specs.length !== EXPECTED_MERGED_GROUPS) {
+    return { ok: false, error: `${specs.length} grup bulundu, beklenen ${EXPECTED_MERGED_GROUPS}` };
+  }
+  let total = 0;
+  for (const spec of specs) {
+    if (!spec.canonicalId || spec.subtopics.length === 0) {
+      return { ok: false, error: `${spec.canonicalId || "?"}: kanonik/kaynak tanımı boş` };
+    }
+    if (spec.sourceIds[0] !== spec.canonicalId) {
+      return { ok: false, error: `${spec.canonicalId}: kanonik kimlik kaynak listesinin başında değil` };
+    }
+    if (spec.subtopics.length !== spec.sourceIds.length) {
+      return { ok: false, error: `${spec.canonicalId}: mergedFrom ile kaynak sayısı uyuşmuyor` };
+    }
+    if (new Set(spec.sourceIds).size !== spec.sourceIds.length) {
+      return { ok: false, error: `${spec.canonicalId}: kaynak kimlikleri tekrarlı` };
+    }
+    for (const id of spec.sourceIds) {
+      if (!id.startsWith(spec.prefix)) {
+        return { ok: false, error: `${spec.canonicalId}: ${id} grup ön ekiyle uyuşmuyor` };
+      }
+    }
+    total += spec.sourceIds.length;
+  }
+  if (total !== EXPECTED_MERGED_SOURCES) {
+    return { ok: false, error: `${total} kaynak kimliği bulundu, beklenen ${EXPECTED_MERGED_SOURCES}` };
+  }
+  const all = specs.flatMap((spec) => spec.sourceIds);
+  if (new Set(all).size !== all.length) {
+    return { ok: false, error: "gruplar arasında kaynak kimliği çakışması" };
+  }
+  return { ok: true, specs };
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Birleştirme öncesi / journal'sız birleştirilmiş yedek tespiti.
+ *  - Kaynak satır AKTİF listede  → "pre-migration" (283 satırlık eski biçim).
+ *  - Kaynak satır yalnız ARŞİVDE → "merged-no-journal" (260 + 23, kanıt yok).
+ * `mergedFrom` kanıt sayılmaz; müfredatın yapısal bilgisi kullanılır.
+ */
+function detectPreMigrationBackup(
+  topics: TopicRow[],
+  archived: TopicRow[],
+  specs: MergedGroupSpec[],
+): { kind: "pre-migration" | "merged-no-journal"; label: string } | null {
+  const active = new Set(topics.map((t) => t.id));
+  const arch = new Set(archived.map((t) => t.id));
+  for (const g of specs) {
+    const others = g.sourceIds.filter((id) => id !== g.canonicalId);
+    const inActive = others.filter((id) => active.has(id)).length;
+    const inArchive = others.filter((id) => arch.has(id)).length;
+    if (inActive > 0) {
+      return { kind: "pre-migration", label: `${g.subject} — ${g.topic} (${inActive} kaynak satır aktif)` };
+    }
+    if (inArchive > 0) {
+      return { kind: "merged-no-journal", label: `${g.subject} — ${g.topic} (${inArchive} kaynak satır arşivde)` };
+    }
+  }
+  return null;
+}
+
+/** Journal `result` alanının alan bazında doğrulaması. */
+function validateMigrationResult(key: string, result: unknown): string | null {
+  if (!result || typeof result !== "object" || Array.isArray(result)) return `${key}: result nesne değil`;
+  const r = result as Record<string, unknown>;
+  if (typeof r.status !== "string" || !(STATUSES as readonly string[]).includes(r.status)) {
+    return `${key}: result.status geçersiz`;
+  }
+  for (const f of ["total", "correct", "wrong"] as const) {
+    const v = r[f];
+    if (v === null) continue;
+    if (typeof v !== "number" || !Number.isFinite(v) || !Number.isInteger(v) || v < 0) {
+      return `${key}: result.${f} geçersiz`;
+    }
+  }
+  for (const f of ["lastStudy", "reviewDate"] as const) {
+    const v = r[f];
+    if (typeof v !== "string") return `${key}: result.${f} metin değil`;
+    if (v !== "" && !ISO_DATE.test(v)) return `${key}: result.${f} tarih biçimi geçersiz`;
+  }
+  if (r.reviewSource !== "auto" && r.reviewSource !== "manual") {
+    return `${key}: result.reviewSource geçersiz`;
+  }
+  return null;
+}
+
+/** `deferredAuto` kayıtlarının alan/tür doğrulaması. */
+function validateDeferredAuto(key: string, value: unknown): string | null {
+  if (value === undefined) return null;
+  if (!Array.isArray(value)) return `${key}: deferredAuto dizi değil`;
+  for (const d of value) {
+    if (!d || typeof d !== "object" || Array.isArray(d)) return `${key}: deferredAuto kaydı nesne değil`;
+    const e = d as Record<string, unknown>;
+    if (typeof e.subtopic !== "string" || e.subtopic.trim() === "") {
+      return `${key}: deferredAuto.subtopic geçersiz`;
+    }
+    if (typeof e.reviewDate !== "string" || !ISO_DATE.test(e.reviewDate)) {
+      return `${key}: deferredAuto.reviewDate geçersiz`;
+    }
+    if (e.reviewSource !== "auto") return `${key}: deferredAuto.reviewSource "auto" olmalı`;
+  }
+  return null;
+}
+
+/**
+ * Journal ↔ veri tutarlılığı. `null` dönerse tutarlı.
+ *
+ * Journal, migration'ın uygulandığının TEK kanıtıdır; `mergedFrom` kanıt
+ * sayılmaz. Grup kümesi müfredattan (tek kaynak) türetilir: 7 grubun tamamı
+ * bulunmalı, fazladan/ilgisiz grup kabul edilmez.
+ */
+function validateMigrationJournal(
+  journal: MigrationState,
+  topics: TopicRow[],
+  archived: TopicRow[],
+  specs: MergedGroupSpec[],
+): string | null {
+  if (journal.migrationVersion !== MIGRATION_VERSION) {
+    return `journal sürümü ${journal.migrationVersion}; beklenen ${MIGRATION_VERSION}`;
+  }
+  const groups = journal.groups;
+  if (!groups || typeof groups !== "object" || Array.isArray(groups)) return "`groups` nesne değil";
+
+  const byCanonical = new Map(specs.map((s) => [s.canonicalId, s]));
+  const keys = Object.keys(groups);
+  for (const k of keys) if (!byCanonical.has(k)) return `${k}: onaylı birleştirme grubu değil`;
+  if (keys.length !== byCanonical.size) {
+    const missing = [...byCanonical.keys()].filter((k) => !(k in groups));
+    return `journal ${keys.length}/${byCanonical.size} grup içeriyor (eksik: ${missing.join(", ")})`;
+  }
+
+  const topicIds = new Set(topics.map((t) => t.id));
+  const archIds = new Set(archived.map((t) => t.id));
+  const owner = new Map<string, string>();
+
+  for (const [key, rec] of Object.entries(groups)) {
+    const spec = byCanonical.get(key);
+    if (!spec) return `${key}: onaylı birleştirme grubu değil`;
+    if (!rec || typeof rec !== "object") return `${key}: kayıt nesne değil`;
+    if (rec.canonicalId !== key) return `${key}: canonicalId uyuşmuyor`;
+    if (!topicIds.has(key)) return `${key}: kanonik kayıt aktif konularda yok`;
+    if (!Array.isArray(rec.sourceIds) || rec.sourceIds.some((v) => typeof v !== "string")) {
+      return `${key}: sourceIds geçersiz`;
+    }
+    if (!Array.isArray(rec.archivedIds) || rec.archivedIds.some((v) => typeof v !== "string")) {
+      return `${key}: archivedIds geçersiz`;
+    }
+    if (!Array.isArray(rec.mergedFrom) || rec.mergedFrom.some((v) => typeof v !== "string")) {
+      return `${key}: mergedFrom geçersiz`;
+    }
+    if (rec.sourceIds[0] !== key) return `${key}: sourceIds kanonik kimlikle başlamıyor`;
+    if (new Set(rec.sourceIds).size !== rec.sourceIds.length) return `${key}: sourceIds tekrar içeriyor`;
+    if (new Set(rec.archivedIds).size !== rec.archivedIds.length) return `${key}: archivedIds tekrar içeriyor`;
+    if (!sameStringArray(rec.sourceIds, spec.sourceIds)) return `${key}: sourceIds onaylı grupla uyuşmuyor`;
+    if (!sameStringArray(rec.mergedFrom, spec.subtopics)) return `${key}: mergedFrom onaylı grupla uyuşmuyor`;
+    const expectedArchived = spec.sourceIds.slice(1).sort();
+    const gotArchived = [...rec.archivedIds].sort();
+    if (!sameStringArray(gotArchived, expectedArchived)) {
+      return `${key}: archivedIds beklenen kaynak kümesiyle uyuşmuyor`;
+    }
+    for (const id of rec.archivedIds) {
+      if (!archIds.has(id)) return `${key}: ${id} arşivde yok`;
+      if (topicIds.has(id)) return `${key}: ${id} hem arşivde hem aktif listede`;
+      if (byCanonical.has(id)) return `${key}: ${id} başka bir grubun kanonik kimliği`;
+    }
+    for (const id of rec.sourceIds) {
+      const prev = owner.get(id);
+      if (prev && prev !== key) return `${id}: iki grup tarafından sahiplenilmiş (${prev} / ${key})`;
+      owner.set(id, key);
+      if (!id.startsWith(spec.prefix)) return `${key}: ${id} grup ön ekiyle uyuşmuyor`;
+    }
+    if (
+      rec.dailyRemapped !== null &&
+      (typeof rec.dailyRemapped !== "number" || !Number.isInteger(rec.dailyRemapped) || rec.dailyRemapped < 0)
+    ) {
+      return `${key}: dailyRemapped geçersiz`;
+    }
+    if (typeof rec.reconstructed !== "boolean") return `${key}: reconstructed boolean değil`;
+    if (rec.appliedAt !== null && typeof rec.appliedAt !== "string") return `${key}: appliedAt geçersiz`;
+    const resErr = validateMigrationResult(key, rec.result);
+    if (resErr) return resErr;
+    const defErr = validateDeferredAuto(key, rec.deferredAuto);
+    if (defErr) return defErr;
+  }
+  return null;
+}
+
 /**
  * Ayar nesnesini güvenli varsayılanlarla doldurur ve SINAV TARİHİNİ projenin
  * değişmez hedefine sabitler.
@@ -162,6 +443,8 @@ export interface DataSnapshot {
   analyzedWrongs: Record<string, string>;
   /** `exam|subject` → son branş denemesi tarihi. */
   branchMockHistory: Record<string, string>;
+  /** Migration journal'ı (varsa) — geri yükleme zincirinde korunur. */
+  migration?: MigrationState;
 }
 
 export interface AppState {
@@ -177,6 +460,11 @@ export interface AppState {
   analyzedWrongs: Record<string, string>;
   /** `exam|subject` → son branş denemesi tarihi. Branş rotasyonunu yönetir. */
   branchMockHistory: Record<string, string>;
+  /**
+   * 7 grup birleştirmesinin journal'ı. Migration'ın uygulandığının TEK kanıtıdır;
+   * `TopicRow.mergedFrom` kanıt sayılmaz. Yedekle taşınır ve persist edilir.
+   */
+  migration?: MigrationState;
   /**
    * Dondurulmuş program penceresi (`tarih` → günün görevleri). Bir kez üretilir ve
    * konu/soru verisi değişince YENİDEN HESAPLANMAZ; böylece kaydetmek geleceği
@@ -261,7 +549,7 @@ export interface AppState {
   replanProgram: (from?: string) => void;
   resetAll: () => void;
   restoreBackup: () => void;
-  importData: (data: BackupData) => void;
+  importData: (data: BackupData) => ImportResult;
   setAiComment: (text: string) => void;
 }
 
@@ -354,6 +642,7 @@ function snapshot(s: AppState): DataSnapshot {
     carry: s.carry,
     analyzedWrongs: s.analyzedWrongs,
     branchMockHistory: s.branchMockHistory,
+    migration: s.migration,
   };
 }
 
@@ -448,6 +737,10 @@ export function migratePersistedState(persisted: unknown, fromVersion: number): 
     }
     p.settings = settings;
   }
+  // Not: `migration` alanı OPSİYONELDİR; eski persist kayıtlarında alan yoktur
+  // ve yapısal dönüşüm gerekmez (`merge` alanı `undefined` bırakır). Bu yüzden
+  // PERSIST_VERSION artırılmaz; sürüm artışı ancak zorunlu bir şema dönüşümünde
+  // (mevcut alanların yeniden yazılması) yapılmalıdır.
   if (programStartMoved) {
     // Eski pariteyle üretilmiş gelecek planlar korunmamalı: pencere ve çıpası
     // TEK BİRİM olarak temizlenir (bkz. `updateSettings`, `replanProgram`).
@@ -1241,6 +1534,8 @@ export const useAppStore = create<AppState>()(
           // sonrası eski kayıtlardan kalan işaretler yeni duruma sızmaz.
           analyzedWrongs: b.analyzedWrongs ?? {},
           branchMockHistory: b.branchMockHistory ?? {},
+          // Journal varsa aynen taşınır; yoksa temizlenir (uydurma yapılmaz).
+          migration: b.migration,
           // Yedekteki veriyle program yeniden kurulur; eski pencere geçersizdir.
           frozenPlan: {},
           frozenPlanFrom: "",
@@ -1263,11 +1558,58 @@ export const useAppStore = create<AppState>()(
        * karışmaz ve müfredata dönen konu eski verisini geri alır.
        */
       importData: (data) => {
-        if (!data || !Array.isArray(data.topics)) return;
+        if (!data || !Array.isArray(data.topics)) {
+          return { ok: false, error: "Yedekte konu listesi bulunamadı." };
+        }
         const s = get();
-        // Mevcut arşiv sona eklenir; aynı kimlikte mevcut kayıt kazanır ve
-        // hiçbir alanı kaybolmaz (merge girdileri sırayla, son kayıt geçerli).
-        const archived = [...(data.archivedTopics ?? []), ...s.archivedTopics];
+        const incomingArchive = data.archivedTopics ?? [];
+
+        // 0) Curriculum birleştirme tanımı sağlam değilse FAIL-CLOSED:
+        //    tespit ve journal doğrulaması yapılamaz → hiçbir import kabul edilmez.
+        const checked = checkedMergedGroups();
+        if (!checked.ok) {
+          return {
+            ok: false,
+            error:
+              `Curriculum birleştirme tanımı eksik veya bozuk (${checked.error}). ` +
+              "Güvenlik gereği içe aktarma durduruldu; hiçbir veri değişmedi.",
+          };
+        }
+        const specs = checked.specs;
+
+        // 1) Birleştirme öncesi (30 satırlık) yedek: journal yokken kaynak
+        //    satırlar hâlâ ayrı aktif satır olarak duruyorsa import REDDEDİLİR.
+        //    Bu kontroller `set()` öncesindedir; reddedilirse hiçbir alan değişmez.
+        if (!data.migration) {
+          const legacy = detectPreMigrationBackup(data.topics, incomingArchive, specs);
+          if (legacy) {
+            return {
+              ok: false,
+              error:
+                legacy.kind === "pre-migration"
+                  ? `Bu yedek birleştirme öncesi biçimde (${legacy.label}). ` +
+                    "Önce migration betiğini çalıştırın ve üretilen dosyayı içe aktarın."
+                  : `Bu yedek journal'sız birleştirilmiş biçimde (${legacy.label}). ` +
+                    "Uygulama kendi journal'ını üretmez. Migration betiğini --reconstruct-journal " +
+                    "seçeneğiyle çalıştırıp üretilen dosyayı içe aktarın.",
+            };
+          }
+        }
+
+        // 2) Journal ↔ veri tutarlılığı. Uyuşmazlıkta HİÇBİR state değişmez.
+        if (data.migration) {
+          const err = validateMigrationJournal(data.migration, data.topics, incomingArchive, specs);
+          if (err) return { ok: false, error: `Migration journal tutarsız: ${err}.` };
+        }
+
+        // 3) Arşiv çakışması: aynı kimlik farklı içerikle gelirse sessiz seçim
+        //    yapılmaz (ne dosya ne mevcut state kazanır) — import reddedilir.
+        const conflict = findArchiveConflict(incomingArchive, s.archivedTopics);
+        if (conflict) return { ok: false, error: conflict };
+
+        // Aynı kimlikte içerik EŞİTSE tek kayıt kalır (yukarıdaki kontrol farklı
+        // içeriği zaten reddetti). Mevcut arşiv sona eklenir.
+        const archived = [...incomingArchive, ...s.archivedTopics];
         const merged = mergeTopicsWithArchive(data.topics, archived);
         // Plan etkileyen ayarlar değişmediyse dondurulmuş pencere KORUNUR:
         // salt veri geri yükleme takvimi yeniden kurup görevleri kaydırmaz.
@@ -1316,7 +1658,10 @@ export const useAppStore = create<AppState>()(
           // veride yoksa geçersizdir (bkz. `keepPlan`).
           frozenPlan: keepPlan ? s.frozenPlan : {},
           frozenPlanFrom: keepPlan ? s.frozenPlanFrom : "",
+          // Journal dosyadan aynen taşınır; dosyada yoksa temizlenir (uydurulmaz).
+          migration: data.migration,
         });
+        return { ok: true };
       },
       setAiComment: (text) => set({ lastAiComment: { at: new Date().toISOString(), text } }),
     }),
@@ -1351,6 +1696,7 @@ export const useAppStore = create<AppState>()(
         carry: s.carry,
         analyzedWrongs: s.analyzedWrongs,
         branchMockHistory: s.branchMockHistory,
+        migration: s.migration,
         frozenPlan: s.frozenPlan,
         frozenPlanFrom: s.frozenPlanFrom,
         backup: s.backup,
@@ -1371,6 +1717,7 @@ export const useAppStore = create<AppState>()(
               | "carry"
               | "analyzedWrongs"
               | "branchMockHistory"
+              | "migration"
               | "frozenPlan"
               | "frozenPlanFrom"
               | "backup"
@@ -1396,6 +1743,7 @@ export const useAppStore = create<AppState>()(
           carry: p.carry ?? [],
           analyzedWrongs: p.analyzedWrongs ?? {},
           branchMockHistory: p.branchMockHistory ?? {},
+          migration: p.migration,
           // Eski kayıtlarda `frozenPlan` yoktur; boş pencere güvenlidir ve
           // uygulama açılışında `ensurePlan` ile doldurulur.
           frozenPlan: p.frozenPlan ?? {},

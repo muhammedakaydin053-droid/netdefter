@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { topicLabel } from "@/lib/topic-label";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { consecutiveYears, DISTRIBUTION, DIST_SOURCE, DIST_YEARS, distStats, fiveYearStreak, frequencyTier } from "@/data/distribution";
@@ -110,7 +111,7 @@ function Overview({ exam }: { exam: "TYT" | "AYT" }) {
                 {i + 1}
               </span>
               <span className="min-w-0 text-sm">
-                <span className="font-medium">{r.topic}</span>
+                <span className="font-medium">{topicLabel({ exam, subject: r.subject, topic: r.topic })}</span>
                 <span className="block text-xs text-muted">
                   {r.subject} · {r.detail}
                 </span>

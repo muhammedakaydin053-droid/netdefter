@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { topicLabel } from "@/lib/topic-label";
 import { createFileRoute } from "@tanstack/react-router";
 import { useAppStore } from "@/lib/store";
 import { topicAggregates } from "@/lib/stats";
@@ -44,7 +45,7 @@ function IstatistikPage() {
                 <span className="w-6 tabular-nums text-muted">{i + 1}</span>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs text-muted">{r.exam} · {r.subject}</div>
-                  <div className="font-medium">{r.topic}</div>
+                  <div className="font-medium">{topicLabel(r)}</div>
                 </div>
                 <div className="text-sm tabular-nums text-muted">{r.total} soru</div>
                 <div className="font-medium tabular-nums">{formatPct(r.success)}</div>
@@ -68,7 +69,7 @@ function IstatistikPage() {
               <tr key={`${r.exam}-${r.subject}-${r.topic}`} className="border-t border-border odd:bg-bg-elevated">
                 <td className="px-3 py-2 text-muted">{r.exam}</td>
                 <td className="px-3 py-2">{r.subject}</td>
-                <td className="px-3 py-2 font-medium">{r.topic}</td>
+                <td className="px-3 py-2 font-medium">{topicLabel(r)}</td>
                 <td className="px-3 py-2 tabular-nums">{r.total || "—"}</td>
                 <td className="px-3 py-2 tabular-nums">{r.total && r.success != null ? r.correct : "—"}</td>
                 <td className="px-3 py-2 tabular-nums">{r.total ? r.wrong : "—"}</td>
