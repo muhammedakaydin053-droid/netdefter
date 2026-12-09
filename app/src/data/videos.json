@@ -1,0 +1,5289 @@
+{
+ "version": 1,
+ "source": "netdefter-video-basliklari.txt",
+ "entries": [
+  {
+   "id": "v001",
+   "sourceTitle": "Ses Bilgisi",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Ses Bilgisi|Ünlü ve ünsüz olayları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v002",
+   "sourceTitle": "Yazım Kuralları",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Yazım Kuralları|Büyük harf, birleşik kelimeler, kısaltmalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v003",
+   "sourceTitle": "Noktalama İşaretleri",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Noktalama İşaretleri|Nokta, virgül, noktalı virgül ve diğerleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v004",
+   "sourceTitle": "Sözükte Yapı",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Sözcükte Yapı|Kök, gövde, yapım ve çekim ekleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v005",
+   "sourceTitle": "Sözcük Türleri",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Sözcük Türleri|İsimler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v006",
+   "sourceTitle": "Fiiller",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Fiiller|Kip, kişi ve yapı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v007",
+   "sourceTitle": "Fiilimsiler",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Fiiller|Fiilimsi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v008",
+   "sourceTitle": "Cümle Türleri",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Cümle Bilgisi|Cümle türleri (yapısına göre)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v009",
+   "sourceTitle": "Cümlenin Ögeleri",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Cümle Bilgisi|Cümlenin ögeleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v010",
+   "sourceTitle": "Anlatım Bozukluğu",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Cümle Bilgisi|Anlatım bozukluğu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v011",
+   "sourceTitle": "Sözcükte Anlam",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Sözcükte Anlam|Gerçek, mecaz ve terim anlam"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v012",
+   "sourceTitle": "Cümlede Anlam",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Cümlede Anlam|Cümle yorumu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v013",
+   "sourceTitle": "Paragtafta Anlam",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Türkçe|Paragraf|Konu ve ana düşünce"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v014",
+   "sourceTitle": "Anlam Bilgisi",
+   "exam": "TYT",
+   "subject": "Türkçe",
+   "type": "inside",
+   "rowIds": [
+    "TYT|Türkçe|Sözcükte Anlam|Gerçek, mecaz ve terim anlam",
+    "TYT|Türkçe|Cümlede Anlam|Cümle yorumu",
+    "TYT|Türkçe|Paragraf|Konu ve ana düşünce"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v015",
+   "sourceTitle": "Temel Kavramlar",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Temel Kavramlar|Sayı kümeleri, işlem özellikleri, aralık"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v016",
+   "sourceTitle": "Faktöriyel",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Matematik|Permütasyon – Kombinasyon|Faktöriyel"
+   ],
+   "note": "Faktöriyel permütasyon bloğunun parçası; ayrı satır yok"
+  },
+  {
+   "id": "v017",
+   "sourceTitle": "Rasyonel Sayılar",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Rasyonel Sayılar|Kesirler, ondalık gösterim, işlemler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v018",
+   "sourceTitle": "Ondalık Sayılar",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Matematik|Rasyonel Sayılar|Kesirler, ondalık gösterim, işlemler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v019",
+   "sourceTitle": "Bölme İşlemi ve Kalan Bulma",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Matematik|Bölme ve Bölünebilme|Bölme, kalan, bölünebilme kuralları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v020",
+   "sourceTitle": "Bölünebilme Kuralları",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Bölme ve Bölünebilme|Bölme, kalan, bölünebilme kuralları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v021",
+   "sourceTitle": "EBOB-EKOK",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|EBOB – EKOK|EBOB, EKOK ve problemleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v022",
+   "sourceTitle": "Denkllem Çözümü",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Denklem Çözme|Birinci dereceden denklemler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v023",
+   "sourceTitle": "Basit Eşitsizlikler",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Basit Eşitsizlikler|Birinci dereceden eşitsizlikler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v024",
+   "sourceTitle": "Mutlak Değer",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Mutlak Değer|Mutlak değer denklem ve eşitsizlikleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v025",
+   "sourceTitle": "Üslü Sayılar",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Üslü Sayılar|Üs kuralları ve denklemler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v026",
+   "sourceTitle": "Köklü Sayılar",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Köklü Sayılar|Kök kuralları, iç içe kökler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v027",
+   "sourceTitle": "Çarpanlara Ayırma",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Çarpanlara Ayırma|Özdeşlikler, çarpanlara ayırma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v028",
+   "sourceTitle": "Oran Orantı",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Oran – Orantı|Oran, doğru ve ters orantı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v029",
+   "sourceTitle": "Sayı Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Sayı problemleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v030",
+   "sourceTitle": "Kesir Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Kesir problemleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v031",
+   "sourceTitle": "Yaş Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Yaş problemleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v032",
+   "sourceTitle": "Hareket Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Hareket ve hız"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v033",
+   "sourceTitle": "İşçi - Emek Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|İşçi ve emek"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v034",
+   "sourceTitle": "Yüzde Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Yüzde problemleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v035",
+   "sourceTitle": "Kar - Zarar Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Kar – zarar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v036",
+   "sourceTitle": "Karışım Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Karışım"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v037",
+   "sourceTitle": "Grafik Problemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Grafik ve tablo"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v038",
+   "sourceTitle": "Rutin Olmayan Problemler",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Problemler|Rutin olmayan problemler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v039",
+   "sourceTitle": "Mantık",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Mantık|Önermeler, niceleyiciler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v040",
+   "sourceTitle": "Kümeler",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Kümeler|Küme işlemleri, kartezyen çarpım"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v041",
+   "sourceTitle": "Kartezyen Çarpımı",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Matematik|Kümeler|Küme işlemleri, kartezyen çarpım"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v042",
+   "sourceTitle": "Fonksiyonlar",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Fonksiyonlar|Fonksiyon kavramı, değer, tanım kümesi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v043",
+   "sourceTitle": "Polinomlar",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Polinomlar|Polinom işlemleri, çarpanlara ayırma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v044",
+   "sourceTitle": "Veri Analizi",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Veri ve İstatistik|Merkezi eğilim, grafik okuma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v045",
+   "sourceTitle": "Sayma Yöntemleri",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Matematik|Permütasyon – Kombinasyon|Sayma yöntemleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v046",
+   "sourceTitle": "Permütasyon",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Matematik|Permütasyon – Kombinasyon|Sıralama ve seçme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v047",
+   "sourceTitle": "Kombinasyon",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Matematik|Permütasyon – Kombinasyon|Kombinasyon"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v048",
+   "sourceTitle": "Binom Açılımı",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Matematik|Permütasyon – Kombinasyon|Binom açılımı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v049",
+   "sourceTitle": "Olasılık",
+   "exam": "TYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Matematik|Olasılık|Basit olayların olasılığı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v050",
+   "sourceTitle": "Temel Kavramlar",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Temel Kavramlar|Nokta, doğru, düzlem, ışın, doğru parçası"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v051",
+   "sourceTitle": "Üçgende Açı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Açılar|İç ve dış açılar, açı bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v052",
+   "sourceTitle": "Ek Çizimler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Açılar|İç ve dış açılar, açı bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v053",
+   "sourceTitle": "Pisagor",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Açı – Kenar Bağıntıları|Pisagor, Öklid, dik üçgen bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v054",
+   "sourceTitle": "Dik Üçgen",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v055",
+   "sourceTitle": "Özel Kenarlı Üçgenler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v056",
+   "sourceTitle": "Öklid Bağıntıları",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Açı – Kenar Bağıntıları|Pisagor, Öklid, dik üçgen bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v057",
+   "sourceTitle": "Özel Açılı Üçgenler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v058",
+   "sourceTitle": "İkiz Kenar Üçgen",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v059",
+   "sourceTitle": "Eşkenar Üçgen",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v060",
+   "sourceTitle": "Açı Ortay,İç Açıortay, Dış Açıortay 3 ayrı video ama birleşik olabilir herhalde tyt ayt farklılığı yoksa her biri için",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Açıortay|İç ve dış açıortay",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v061",
+   "sourceTitle": "Kenar Ortay",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Kenarortay|Kenarortay, ağırlık merkezi",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v062",
+   "sourceTitle": "Üçgende Eşlik",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Eşlik ve Benzerlik|Üçgende eşlik ve benzerlik",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v063",
+   "sourceTitle": "Üçgende Benzerlik",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Eşlik ve Benzerlik|Üçgende eşlik ve benzerlik",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v064",
+   "sourceTitle": "Açı Açı Açı Benzerliği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Eşlik ve Benzerlik|Üçgende eşlik ve benzerlik",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v065",
+   "sourceTitle": "Kenar Açı Kenar ve Kenar Kenar Kenar Benzerliği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Eşlik ve Benzerlik|Üçgende eşlik ve benzerlik",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v066",
+   "sourceTitle": "Kenar Açı Kenar ve Kenar Kenar Kenar Benzerliğ (Thales Teoremleri,Temel Orantı)",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Eşlik ve Benzerlik|Üçgende eşlik ve benzerlik",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v067",
+   "sourceTitle": "Kelebek Benzerliği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Eşlik ve Benzerlik|Üçgende eşlik ve benzerlik",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v068",
+   "sourceTitle": "Üçgende Alan",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Alan|Alan bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v069",
+   "sourceTitle": "Alan Formulü",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Alan|Alan bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v070",
+   "sourceTitle": "Alan Dağıtma",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Alan|Alan bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v071",
+   "sourceTitle": "Alan Kaydırma",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Alan|Alan bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v072",
+   "sourceTitle": "Sinüs Alan Formulü",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Alan|Alan bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v073",
+   "sourceTitle": "Merkezler Alan İlişkisi",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Alan|Alan bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v074",
+   "sourceTitle": "Benzerlik Alan İlişkisi",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Üçgende Alan|Alan bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v075",
+   "sourceTitle": "Açı-Kenar Bağıntıları",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Açı – Kenar Bağıntıları|Pisagor, Öklid, dik üçgen bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v076",
+   "sourceTitle": "Üçgen Eşitsizliği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Açı – Kenar Bağıntıları|Pisagor, Öklid, dik üçgen bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v077",
+   "sourceTitle": "Geniş ve Dar Açılı Üçgenler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Açı – Kenar Bağıntıları|Pisagor, Öklid, dik üçgen bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v078",
+   "sourceTitle": "Açı Kenar Özellikleri",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Açı – Kenar Bağıntıları|Pisagor, Öklid, dik üçgen bağıntıları",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v079",
+   "sourceTitle": "Üçgende Merkezler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Açıortay|İç ve dış açıortay",
+    "TYT|Geometri|Kenarortay|Kenarortay, ağırlık merkezi",
+    "AYT|Geometri|Üçgenler|Eşlik"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v080",
+   "sourceTitle": "Dörtgenler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v081",
+   "sourceTitle": "Dörtgen Özellikleri",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v082",
+   "sourceTitle": "Paralelkenar Tanımı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v083",
+   "sourceTitle": "Paralel Kenar Özellikleri",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v084",
+   "sourceTitle": "Paralel Kenarda Alan",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v085",
+   "sourceTitle": "Eşkenar Dörtgen",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v086",
+   "sourceTitle": "Deltoid",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v087",
+   "sourceTitle": "Dikdörtgen",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v088",
+   "sourceTitle": "Dikdörtgen Özellikleri",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v089",
+   "sourceTitle": "Kare",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v090",
+   "sourceTitle": "Yamuk",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v091",
+   "sourceTitle": "Yamuk Özellikleri",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v092",
+   "sourceTitle": "Dik Yamuk",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v093",
+   "sourceTitle": "İkizkenar Yamuk",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v094",
+   "sourceTitle": "Yamukta Alan",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v095",
+   "sourceTitle": "Çokgenler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen",
+    "AYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v096",
+   "sourceTitle": "Düzgün Çokgenler",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen",
+    "AYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v097",
+   "sourceTitle": "Çokgen Özellikleri",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen",
+    "AYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v098",
+   "sourceTitle": "Düzgün Beşgen",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen",
+    "AYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v099",
+   "sourceTitle": "Düzgün Altıgen",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen",
+    "AYT|Geometri|Çokgenler|İç-dış açı, düzgün çokgen"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v100",
+   "sourceTitle": "Çember Tanımı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v101",
+   "sourceTitle": "Çemberde Açı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v102",
+   "sourceTitle": "Çemberde Açı Sonuçları",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v103",
+   "sourceTitle": "Teğet Kiriş Açı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v104",
+   "sourceTitle": "Çemberde İç ve Dış Açı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v105",
+   "sourceTitle": "Kirişler Dörtgeni",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v106",
+   "sourceTitle": "Çemberde Uzunluk",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v107",
+   "sourceTitle": "Çemberde Uzunluk (Dik Üçgen Yardımıyla)",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v108",
+   "sourceTitle": "Çemberin Çevresi ve Yay Uzunluğu",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v109",
+   "sourceTitle": "Dairede Alan",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v110",
+   "sourceTitle": "Daire Parçasının Alanı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v111",
+   "sourceTitle": "Alan Taşıma",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v112",
+   "sourceTitle": "Çember ve Dairede Benzerlik",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v113",
+   "sourceTitle": "Daire Halkasının Alanı",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Çember ve Daire|Çemberde açı",
+    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v114",
+   "sourceTitle": "Noktanın Analitiği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
+    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v115",
+   "sourceTitle": "Doğru Analitiği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
+    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v116",
+   "sourceTitle": "Noktanın Simetriği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
+    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v117",
+   "sourceTitle": "Doğrunun Simetriği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
+    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+   ],
+   "note": "TYT-AYT ortak bağ."
+  },
+  {
+   "id": "v118",
+   "sourceTitle": "Öteleme",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Geometri|Dönüşümler|Öteleme, yansıma, dönme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v119",
+   "sourceTitle": "Dönme ve Döndürme",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Geometri|Dönüşümler|Öteleme, yansıma, dönme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v120",
+   "sourceTitle": "Çember Analitiği",
+   "exam": "TYT",
+   "subject": "Geometri",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+   ],
+   "note": "Önceki raporda karşılıksız sayıldı; AYT Analitik Geometri altında kısmi"
+  },
+  {
+   "id": "v121",
+   "sourceTitle": "Fizik Bilimine Giriş",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Fizik Bilimine Giriş|Bilimsel yöntem, birimler, vektörel-skaler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v122",
+   "sourceTitle": "Madde ve Özellikleri",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Madde ve Özellikleri|Kütle, hacim, özkütle"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v123",
+   "sourceTitle": "Hareket",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Hareket ve Kuvvet|Konum, yer değiştirme, sürat, hız"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v124",
+   "sourceTitle": "Kuvvet",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Hareket ve Kuvvet|Konum, yer değiştirme, sürat, hız"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v125",
+   "sourceTitle": "İş, Güç, Enerji",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|İş, Güç ve Enerji|İş, güç, kinetik-potansiyel enerji, verim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v126",
+   "sourceTitle": "Isı ve Sıcaklık",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Isı ve Sıcaklık|Isı, sıcaklık, genleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v127",
+   "sourceTitle": "Genleşme",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Isı ve Sıcaklık|Isı, sıcaklık, genleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v128",
+   "sourceTitle": "Elektrostatik",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Elektrostatik|Yük, Coulomb yasası, elektrik alan"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v129",
+   "sourceTitle": "Elektrik Akımı",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Elektrik ve Manyetizma|Akım, potansiyel fark, direnç, Ohm yasası"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v130",
+   "sourceTitle": "Elektrik Devreleri",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Elektrik ve Manyetizma|Akım, potansiyel fark, direnç, Ohm yasası"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v131",
+   "sourceTitle": "Elektriksel Güç ve Lambalar",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Elektrik ve Manyetizma|Akım, potansiyel fark, direnç, Ohm yasası"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v132",
+   "sourceTitle": "Manyetizma",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Elektrik ve Manyetizma|Manyetik alan ve elektromıknatıs"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v133",
+   "sourceTitle": "Basınç  (Katı, Sıvı, Açık hava, Kapalı kaplarda gaz basıncı, Basınç ölçen aletler ve hal değişimine etki, Akışkanların basıncı )",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Basınç ve Kaldırma Kuvveti|Katı, sıvı ve gaz basıncı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v134",
+   "sourceTitle": "Kaldırma Kuvveti",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Basınç ve Kaldırma Kuvveti|Katı, sıvı ve gaz basıncı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v135",
+   "sourceTitle": "Optik (Konunun tamamı var işte çok video var yazamadım bu zaten tek başlık basınç gibi)",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "umbrella",
+   "rowIds": [
+    "TYT|Fizik|Optik|Aydınlanma ve gölge"
+   ],
+   "note": "Şemsiye yer tutucu; kaynakta alt video adları verilmemiş."
+  },
+  {
+   "id": "v136",
+   "sourceTitle": "Dalgalar",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Fizik|Dalgalar|Dalga türleri, yay, su ve ses dalgaları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v137",
+   "sourceTitle": "Yay Dalgaları",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Dalgalar|Dalga türleri, yay, su ve ses dalgaları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v138",
+   "sourceTitle": "Su Dalgası",
+   "exam": "TYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Fizik|Dalgalar|Dalga türleri, yay, su ve ses dalgaları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v139",
+   "sourceTitle": "Simyadan Kimyaya",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimya Bilimi|Kimyanın alt dalları, laboratuvar güvenliği"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v140",
+   "sourceTitle": "Kimyanın ve Kimyacıların Çalışması",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimya Bilimi|Kimyanın alt dalları, laboratuvar güvenliği"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v141",
+   "sourceTitle": "Kimyanın Sembolik Dili",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimya Bilimi|Kimyanın alt dalları, laboratuvar güvenliği"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v142",
+   "sourceTitle": "Kimya Uygulamalarında İş Sağlığı ve Güvenliği",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimya Bilimi|Kimyanın alt dalları, laboratuvar güvenliği"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v143",
+   "sourceTitle": "Atom Modelleri",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v144",
+   "sourceTitle": "Atomun Yapısı",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v145",
+   "sourceTitle": "Periyodik Sistem",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v146",
+   "sourceTitle": "Elementlerin Sınıflandırılması",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v147",
+   "sourceTitle": "Periyodik Özellikler",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v148",
+   "sourceTitle": "Kimyasal Türler Arası Etkileşimler",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v149",
+   "sourceTitle": "Güçlü Etkileşimler",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v150",
+   "sourceTitle": "Kovalent Bağların Oluşumu",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v151",
+   "sourceTitle": "Kovalent Bileşiklerin Adlandırılması",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v152",
+   "sourceTitle": "Zayıf Etkileşimler",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v153",
+   "sourceTitle": "Fiziksel ve Kimyasal Değişimler",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "unmatched",
+   "rowIds": [],
+   "note": ""
+  },
+  {
+   "id": "v154",
+   "sourceTitle": "Maddenin Halleri",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Maddenin Halleri|Katı, sıvı, gaz ve plazma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v155",
+   "sourceTitle": "Katılar",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Maddenin Halleri|Katı, sıvı, gaz ve plazma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v156",
+   "sourceTitle": "Sıvılar",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Maddenin Halleri|Katı, sıvı, gaz ve plazma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v157",
+   "sourceTitle": "Gazlar",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Maddenin Halleri|Katı, sıvı, gaz ve plazma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v158",
+   "sourceTitle": "Doğa ve Kimya",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Doğa ve Kimya|Su ve hayat, doğal kimyasallar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v159",
+   "sourceTitle": "Kütlenin Korunum Kanunu",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimyanın Temel Kanunları|Kütlenin korunumu, sabit ve katlı oranlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v160",
+   "sourceTitle": "Sabit Oranlar Kanunu",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimyanın Temel Kanunları|Kütlenin korunumu, sabit ve katlı oranlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v161",
+   "sourceTitle": "Katlı Oranlar Kanunu",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Kimyanın Temel Kanunları|Kütlenin korunumu, sabit ve katlı oranlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v162",
+   "sourceTitle": "Mol Kavramı",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Mol ve Kimyasal Hesaplamalar|Mol, Avogadro sayısı, mol kütlesi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v163",
+   "sourceTitle": "Kimyasall Tepkime Türleri",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Kimya|Mol ve Kimyasal Hesaplamalar|Tepkime denklemleri, verim"
+   ],
+   "note": "Tepkime türleri satır adında yok; kapsam doğrulanmalı"
+  },
+  {
+   "id": "v164",
+   "sourceTitle": "Kimyasak Hesaplamalar",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Mol ve Kimyasal Hesaplamalar|Tepkime denklemleri, verim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v165",
+   "sourceTitle": "Karışımların Sınıflandırılması",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v166",
+   "sourceTitle": "Çözünme Süreci",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v167",
+   "sourceTitle": "Çözeltilerde Derişim",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v168",
+   "sourceTitle": "Koligatif Özellikler",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+   ],
+   "note": "Kullanıcı kararı: Karışımlar"
+  },
+  {
+   "id": "v169",
+   "sourceTitle": "Ayırma ve Saflaştırma Teknikleri",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v170",
+   "sourceTitle": "Asitler ve Bazlar",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Asit, Baz ve Tuz|Asit-baz teorileri, pH, tuzlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v171",
+   "sourceTitle": "Asitler ve Bazların Tepkimeleri",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Asit, Baz ve Tuz|Asit-baz teorileri, pH, tuzlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v172",
+   "sourceTitle": "Hayatımızdaki Asitler, Bazlar ve Tuzlar",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Kimya|Asit, Baz ve Tuz|Asit-baz teorileri, pH, tuzlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v173",
+   "sourceTitle": "Kimya Her Yerde",
+   "exam": "TYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Kimya|Kimya Her Yerde|Polimerler, sabun-deterjan, ilaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v174",
+   "sourceTitle": "Canlıların Genel Özellikleri",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Ortak Özellikleri|Ortak özellikler ve sınıflandırma ilkesi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v175",
+   "sourceTitle": "İnorganik Bileşikler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik bileşikler (su, mineraller)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v176",
+   "sourceTitle": "Karbohidratlar",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Karbonhidratlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v177",
+   "sourceTitle": "Lipitler(Yağlar)",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Lipitler (yağlar)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v178",
+   "sourceTitle": "Proteinler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Proteinler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v179",
+   "sourceTitle": "Hormonlar",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Hormonlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v180",
+   "sourceTitle": "Vitaminler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Vitaminler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v181",
+   "sourceTitle": "Enzimler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Enzimler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v182",
+   "sourceTitle": "Enzimleri Etkileyen Faktörler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Enzimler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v183",
+   "sourceTitle": "Nükleik Asitler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Nükleik asitler (DNA, RNA)"
+   ],
+   "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
+  },
+  {
+   "id": "v184",
+   "sourceTitle": "Nükleik Asitler DNA",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Nükleik asitler (DNA, RNA)"
+   ],
+   "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
+  },
+  {
+   "id": "v185",
+   "sourceTitle": "Nükleik Asitler RNA",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Nükleik asitler (DNA, RNA)"
+   ],
+   "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
+  },
+  {
+   "id": "v186",
+   "sourceTitle": "ATP Metabolizma",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|ATP ve metabolizma"
+   ],
+   "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
+  },
+  {
+   "id": "v187",
+   "sourceTitle": "Canlıların Temel Bileşenleri Full Tekrar",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Genel tekrar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v188",
+   "sourceTitle": "Hücre - Hücre Zarı",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Hücre teorisi, prokaryot ve ökaryot"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v189",
+   "sourceTitle": "Madde Geçişleri Pasif Taşıma",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Hücre zarından madde geçişi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v190",
+   "sourceTitle": "Madde Geçişleri Aktif Taşıma , Endositoz, Ekzositoz",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Hücre zarından madde geçişi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v191",
+   "sourceTitle": "Ribozom Sentrozom",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Organeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v192",
+   "sourceTitle": "Tek Zarlı Organeller",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Organeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v193",
+   "sourceTitle": "Çift Zarlı Organeller",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Organeller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v194",
+   "sourceTitle": "Çekirdek Hücre İskeleti",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Çekirdek ve hücre iskeleti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v195",
+   "sourceTitle": "Bilimsel Yöntem",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "unmatched",
+   "rowIds": [],
+   "note": ""
+  },
+  {
+   "id": "v196",
+   "sourceTitle": "Ekoloji İle İlgili Kavramlar",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Ekosistem Ekolojisi|Besin zinciri, enerji akışı, madde döngüleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v197",
+   "sourceTitle": "Ekosistemi Oluşturan Bileşenler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Ekosistem Ekolojisi|Besin zinciri, enerji akışı, madde döngüleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v198",
+   "sourceTitle": "Besin Zinciri Besin Piramidi",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Ekosistem Ekolojisi|Besin zinciri, enerji akışı, madde döngüleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v199",
+   "sourceTitle": "Madde Döngüleri",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Ekosistem Ekolojisi|Besin zinciri, enerji akışı, madde döngüleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v200",
+   "sourceTitle": "Güncel Çevre Sorunları",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Biyoloji|Güncel Çevre Sorunları|Kirlilik, iklim, biyoçeşitlilik"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v201",
+   "sourceTitle": "Madde Döngüleri ve Güncel Çevre Sorunları",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Güncel Çevre Sorunları|Kirlilik, iklim, biyoçeşitlilik"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v202",
+   "sourceTitle": "Ekosistem Ekolojisi",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Ekosistem Ekolojisi|Besin zinciri, enerji akışı, madde döngüleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v203",
+   "sourceTitle": "İkili Adlandırma",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Sınıflandırılması|Sınıflandırma basamakları, hayvanlar alemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v204",
+   "sourceTitle": "Bakteriler Alemi",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Sınıflandırılması|Sınıflandırma basamakları, hayvanlar alemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v205",
+   "sourceTitle": "Arkeler Alemi",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Sınıflandırılması|Sınıflandırma basamakları, hayvanlar alemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v206",
+   "sourceTitle": "Protista, Bitki, Mantar Alemi",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Sınıflandırılması|Sınıflandırma basamakları, hayvanlar alemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v207",
+   "sourceTitle": "Omurgasız Hayvanlar",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Sınıflandırılması|Sınıflandırma basamakları, hayvanlar alemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v208",
+   "sourceTitle": "Omurgalı Hayvanlar ve Virüsler",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Canlıların Sınıflandırılması|Sınıflandırma basamakları, hayvanlar alemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v209",
+   "sourceTitle": "Bölünme İle İlgili Kavramlar",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre Bölünmeleri|Mitoz ve eşeysiz üreme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v210",
+   "sourceTitle": "Mitoz",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre Bölünmeleri|Mitoz ve eşeysiz üreme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v211",
+   "sourceTitle": "Mayoz",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre Bölünmeleri|Mayoz ve eşeyli üreme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v212",
+   "sourceTitle": "Eşeysiz Üreme",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre Bölünmeleri|Mitoz ve eşeysiz üreme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v213",
+   "sourceTitle": "Eşeyli Üreme",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre Bölünmeleri|Mayoz ve eşeyli üreme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v214",
+   "sourceTitle": "Kalıtımla İlgili Kavramlar Gamet Çeşiti Bulma Mendel Genetiği",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Kalıtım|Mendel ilkeleri, tek ve dihibrit çaprazlama"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v215",
+   "sourceTitle": "Çaprazlamalar",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Kalıtım|Mendel ilkeleri, tek ve dihibrit çaprazlama"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v216",
+   "sourceTitle": "Eş Baskınlık, Çok Alellik",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Kalıtım|Mendel ilkeleri, tek ve dihibrit çaprazlama"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v217",
+   "sourceTitle": "Kan Grupları",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Kalıtım|Mendel ilkeleri, tek ve dihibrit çaprazlama"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v218",
+   "sourceTitle": "Eşeye Bağlı Kalıtım",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Kalıtım|Mendel ilkeleri, tek ve dihibrit çaprazlama"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v219",
+   "sourceTitle": "Otozomal Çekinik Baskın",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Kalıtım|Mendel ilkeleri, tek ve dihibrit çaprazlama"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v220",
+   "sourceTitle": "X ve Y ye Bağlı Kalıtım",
+   "exam": "TYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Biyoloji|Kalıtım|Mendel ilkeleri, tek ve dihibrit çaprazlama"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v221",
+   "sourceTitle": "Tarih ve Zaman",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|Tarih ve Zaman|Tarih bilimi, takvim, kronoloji"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v222",
+   "sourceTitle": "İnsanlığın İlk Dönemleri",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|İnsanlığın İlk Dönemleri|Tarih öncesi ve ilk uygarlıklar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v223",
+   "sourceTitle": "İlk ve Orta Çağlarda Türk Dünyası",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|İlk ve Orta Çağlarda Türk Dünyası|Orta Asya Türk devletleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v224",
+   "sourceTitle": "İslamiyetin Doğuşu ve İlk İslam Devletleri",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|İslam Tarihi|İslam medeniyetinin doğuşu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v225",
+   "sourceTitle": "Türklerin İslamiyeti Kabulü ve İlk Türk İslam Devletleri",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|Türk-İslam Devletleri|Türklerin İslamiyet'i kabulü"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v226",
+   "sourceTitle": "Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi - Orta Çağda Dünya",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Tarih|Selçuklu Türkiyesi|Anadolu'nun Türkleşmesi, Türkiye Selçukluları",
+    "TYT|Tarih|Orta Çağ'da Dünya|Orta Çağ'da siyasi ve sosyal yapılar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v227",
+   "sourceTitle": "Osmanlı Devleti Kültür ve Medeniyeti",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|Osmanlı Yönetim ve Toplum|Merkez teşkilatı, timar, millet sistemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v228",
+   "sourceTitle": "Beylikten Devlete Osmanlı Siyaseti",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|Osmanlı Kuruluş ve Yükselme|Beylikten devlete"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v229",
+   "sourceTitle": "Dünya Gücü Osmanlı",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|Osmanlı Kuruluş ve Yükselme|Beylikten devlete"
+   ],
+   "note": "Yükselme döneminin zirvesi; ayrı satır yok"
+  },
+  {
+   "id": "v230",
+   "sourceTitle": "Değişim Çağında Avrupa ve Osmanlı",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|Osmanlı'da Değişim|Gerileme dönemi siyaseti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v231",
+   "sourceTitle": "Osmanlı Devleti Duraklama Dönemi",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|Osmanlı'da Değişim|Gerileme dönemi siyaseti"
+   ],
+   "note": "Aday: Osmanlı'da Değişim kapsamı içerikten doğrulanmalı"
+  },
+  {
+   "id": "v232",
+   "sourceTitle": "Osmanlı Devleti Gerileme Dönemi",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|Osmanlı'da Değişim|Gerileme dönemi siyaseti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v233",
+   "sourceTitle": "Devrimler Çağında Değişen Devlet Toplum İlişkileri, Sermaye ve Emek",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|Osmanlı'da Değişim|Gerileme dönemi siyaseti"
+   ],
+   "note": "Aday: içerik doğrulaması gerekli"
+  },
+  {
+   "id": "v234",
+   "sourceTitle": "Osmanlı Devleti Dağılma Dönemi",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|XX. Yüzyıl Başları|Osmanlı'nın son dönemi, I. Dünya Savaşı"
+   ],
+   "note": "Aday: XX. Yüzyıl Başları kapsamı"
+  },
+  {
+   "id": "v235",
+   "sourceTitle": "XX.Yüzyıl Başlarında Osmanlı Devleti ve Dünya",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|XX. Yüzyıl Başları|Osmanlı'nın son dönemi, I. Dünya Savaşı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v236",
+   "sourceTitle": "Mondros Ateşkes Antlaşması ve Cemiyetler",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Tarih|Milli Mücadele|Mondros'tan Lozan'a"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v237",
+   "sourceTitle": "1.TBMM Dönemi",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Tarih|Milli Mücadele|Mondros'tan Lozan'a"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v238",
+   "sourceTitle": "Kurtuluş Savaşı Muharebeler Dönemi",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Tarih|Milli Mücadele|Mondros'tan Lozan'a"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v239",
+   "sourceTitle": "İki Savaş Arası Dönemde Türkiye İç Politika",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|Atatürkçülük ve İnkılap|İnkılaplar, Atatürk ilkeleri"
+   ],
+   "note": "Aday: içerik doğrulaması gerekli"
+  },
+  {
+   "id": "v240",
+   "sourceTitle": "Atatürk İlkeleri Atatürkçülük ve Türk İnkılabı",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Tarih|Atatürkçülük ve İnkılap|İnkılaplar, Atatürk ilkeleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v241",
+   "sourceTitle": "İki Savaş Arası Dönemde Türkiye ve Dünya (Dış Politika)",
+   "exam": "TYT",
+   "subject": "Tarih",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Tarih|Atatürkçülük ve İnkılap|İnkılaplar, Atatürk ilkeleri"
+   ],
+   "note": "Aday: içerik doğrulaması gerekli"
+  },
+  {
+   "id": "v242",
+   "sourceTitle": "Doğa ve İnsan",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Coğrafya|Doğa ve İnsan|Coğrafyanın konuları, coğrafi bakış"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v243",
+   "sourceTitle": "Coğrafyanın Tarihi Gelişimi",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Coğrafya|Doğa ve İnsan|Coğrafyanın konuları, coğrafi bakış"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v244",
+   "sourceTitle": "Atmosferin Katmanları ve Özellikleri",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Atmosfer ve İklim|Atmosfer, sıcaklık, basınç, rüzgar, nem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v245",
+   "sourceTitle": "Sıcaklık",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Atmosfer ve İklim|Atmosfer, sıcaklık, basınç, rüzgar, nem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v246",
+   "sourceTitle": "Basınç ve Rüzgarlar",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Atmosfer ve İklim|Atmosfer, sıcaklık, basınç, rüzgar, nem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v247",
+   "sourceTitle": "Nem ve Yağış",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Atmosfer ve İklim|Atmosfer, sıcaklık, basınç, rüzgar, nem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v248",
+   "sourceTitle": "Büyük İklim Tipleri",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Atmosfer ve İklim|Atmosfer, sıcaklık, basınç, rüzgar, nem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v249",
+   "sourceTitle": "Türkiye İklimi",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Atmosfer ve İklim|Atmosfer, sıcaklık, basınç, rüzgar, nem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v250",
+   "sourceTitle": "Dünyanın Tektonik Oluşumu",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Yerin Yapısı|İç kuvvetler, levha tektoniği, deprem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v251",
+   "sourceTitle": "İç Kuvvetler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Yerin Yapısı|İç kuvvetler, levha tektoniği, deprem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v252",
+   "sourceTitle": "Kayaçlar",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Yerin Yapısı|İç kuvvetler, levha tektoniği, deprem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v253",
+   "sourceTitle": "Türkiyede İç Kuvvetler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Yerin Yapısı|İç kuvvetler, levha tektoniği, deprem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v254",
+   "sourceTitle": "Dış Kuvvetler Akarsular",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Türkiye'nin Yer Şekilleri|Dağlar, ovalar, platolar, kıyılar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v255",
+   "sourceTitle": "Dış Kuvvetler Karstik Şekiller",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Türkiye'nin Yer Şekilleri|Dağlar, ovalar, platolar, kıyılar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v256",
+   "sourceTitle": "Rüzgar ve Buzul",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Türkiye'nin Yer Şekilleri|Dağlar, ovalar, platolar, kıyılar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v257",
+   "sourceTitle": "Dalga ve Akıntılar",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Türkiye'nin Yer Şekilleri|Dağlar, ovalar, platolar, kıyılar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v258",
+   "sourceTitle": "Türkiyede Dış Kuvvetler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Türkiye'nin Yer Şekilleri|Dağlar, ovalar, platolar, kıyılar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v259",
+   "sourceTitle": "Türkiyede Yer İşaretleri",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Türkiye'nin Yer Şekilleri|Dağlar, ovalar, platolar, kıyılar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v260",
+   "sourceTitle": "Dünyada Sular",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Su, Toprak ve Bitki|Akarsu, göl, yeraltı suyu, toprak, bitki örtüsü"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v261",
+   "sourceTitle": "Türkiyede Sular",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Su, Toprak ve Bitki|Akarsu, göl, yeraltı suyu, toprak, bitki örtüsü"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v262",
+   "sourceTitle": "Dünyada Toprak",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Su, Toprak ve Bitki|Akarsu, göl, yeraltı suyu, toprak, bitki örtüsü"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v263",
+   "sourceTitle": "Türkiyede Toprak",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Su, Toprak ve Bitki|Akarsu, göl, yeraltı suyu, toprak, bitki örtüsü"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v264",
+   "sourceTitle": "Dünyada Bitkiler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Su, Toprak ve Bitki|Akarsu, göl, yeraltı suyu, toprak, bitki örtüsü"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v265",
+   "sourceTitle": "Türkiyede Bitkiler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Su, Toprak ve Bitki|Akarsu, göl, yeraltı suyu, toprak, bitki örtüsü"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v266",
+   "sourceTitle": "Dünyada Yerleşme",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Nüfus ve Yerleşme|Dünya ve Türkiye nüfusu, yerleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v267",
+   "sourceTitle": "Türkiyede Yerleşme",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Nüfus ve Yerleşme|Dünya ve Türkiye nüfusu, yerleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v268",
+   "sourceTitle": "Nüfusun Önemi ve Özellikleri",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Nüfus ve Yerleşme|Dünya ve Türkiye nüfusu, yerleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v269",
+   "sourceTitle": "Dünyada Nüfusun Dağılışı",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Nüfus ve Yerleşme|Dünya ve Türkiye nüfusu, yerleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v270",
+   "sourceTitle": "Nüfus Piramitleri",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Nüfus ve Yerleşme|Dünya ve Türkiye nüfusu, yerleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v271",
+   "sourceTitle": "Türkiyede Nüfus",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Nüfus ve Yerleşme|Dünya ve Türkiye nüfusu, yerleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v272",
+   "sourceTitle": "Göçler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Coğrafya|Göç|Göç türleri, nedenleri, sonuçları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v273",
+   "sourceTitle": "Ekonomik Faaliyetler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Coğrafya|Ekonomik Faaliyetler|Tarım, hayvancılık, ormancılık"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v274",
+   "sourceTitle": "Bölgeler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Coğrafya|Bölgeler|Coğrafi bölgeler, bölgesel kalkınma"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v275",
+   "sourceTitle": "Ulaşım",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Coğrafya|Ekonomik Faaliyetler|Tarım, hayvancılık, ormancılık"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v276",
+   "sourceTitle": "Çevre ve Toplum",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Çevre ve Afetler|Doğal afetler, çevre sorunları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v277",
+   "sourceTitle": "Afetler",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Coğrafya|Çevre ve Afetler|Doğal afetler, çevre sorunları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v278",
+   "sourceTitle": "Dünyanın Şekli ve Hareketleri",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Coğrafya|Dünya'nın Şekli ve Hareketleri|Şekil, günlük ve yıllık hareket"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v279",
+   "sourceTitle": "Coğrafi Konum",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Coğrafya|Coğrafi Konum|Mutlak ve göreceli konum, Türkiye'nin konumu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v280",
+   "sourceTitle": "Harita Bilgisi",
+   "exam": "TYT",
+   "subject": "Coğrafya",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Coğrafya|Harita Bilgisi|Ölçek, projeksiyon, izohips"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v281",
+   "sourceTitle": "Felsefeyi Tanıma",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Felsefe|Felsefenin Konusu|Felsefi düşünce, felsefenin alanları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v282",
+   "sourceTitle": "Felsefe İle Dünüşme",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Felsefe|Felsefenin Konusu|Felsefi düşünce, felsefenin alanları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v283",
+   "sourceTitle": "Varlık Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Varlık Felsefesi|Varlık, madde-idealizm, ontoloji"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v284",
+   "sourceTitle": "Bilgi Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Bilgi Felsefesi|Bilginin imkânı, kaynağı, doğruluk"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v285",
+   "sourceTitle": "Bilim Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Bilim Felsefesi|Bilimsel yöntem, sınır, değer"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v286",
+   "sourceTitle": "Ahlak Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Ahlak Felsefesi|Erdem, ödev, mutluluk, özgürlük"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v287",
+   "sourceTitle": "Din Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Din Felsefesi|Tanrı, inanç, din-felsefe ilişkisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v288",
+   "sourceTitle": "Siyaset Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Siyaset Felsefesi|Devlet, adalet, özgürlük, sözleşme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v289",
+   "sourceTitle": "Sanat Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Sanat Felsefesi|Güzel, estetik yargı"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v290",
+   "sourceTitle": "Felsefi Okuma ve Yazma",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Felsefe|Felsefenin Konusu|Felsefi düşünce, felsefenin alanları"
+   ],
+   "note": "Felsefeye giriş kapsamında"
+  },
+  {
+   "id": "v291",
+   "sourceTitle": "İlk Çağ Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Felsefe Tarihi|İlk Çağ felsefesi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v292",
+   "sourceTitle": "Orta Çağ Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Felsefe Tarihi|Orta Çağ felsefesi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v293",
+   "sourceTitle": "Rönesans Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Felsefe Tarihi|Rönesans felsefesi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v294",
+   "sourceTitle": "Aydınlatma Felsefesi",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Felsefe Tarihi|Aydınlanma felsefesi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v295",
+   "sourceTitle": "Çağdaş Felsefe",
+   "exam": "TYT",
+   "subject": "Felsefe",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Felsefe|Felsefe Tarihi|Çağdaş felsefe"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v296",
+   "sourceTitle": "Bilgi ve İnanç",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Din Kültürü|Bilgi ve İnanç|İman esasları, inanç-bilgi ilişkisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v297",
+   "sourceTitle": "Din ve İslam",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Din Kültürü|Din ve İslam|Dinin tanımı, İslam'ın temel özellikleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v298",
+   "sourceTitle": "İslam ve İbadet",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Din Kültürü|İslam ve İbadet|İbadetler, namaz, oruç, zekât, hac"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v299",
+   "sourceTitle": "Ahlak ve Değerler",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Din Kültürü|Gençlik ve Değerler|Ahlaki tutumlar, helal-haram"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v300",
+   "sourceTitle": "Gönül Coğrafyamız",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Din Kültürü|Gönül Coğrafyamız|Gönül coğrafyamız (İslam medeniyetinin coğrafyası ve kültürel miras)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v301",
+   "sourceTitle": "Din ve Hayat",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Din Kültürü|Din ve Hayat|Din ve hayat (dinin hayattaki yeri ve etkileri)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v302",
+   "sourceTitle": "Hz Muhammed ve Gençler",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "shared",
+   "rowIds": [
+    "TYT|Din Kültürü|Hz. Muhammed|Örnekliği, ahlakı, sünnet",
+    "TYT|Din Kültürü|Gençlik ve Değerler|Ahlaki tutumlar, helal-haram"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v303",
+   "sourceTitle": "Allah ve İnsan",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "partial",
+   "rowIds": [
+    "TYT|Din Kültürü|Din ve İslam|Dinin tanımı, İslam'ın temel özellikleri"
+   ],
+   "note": "Aday: içerik doğrulaması gerekli"
+  },
+  {
+   "id": "v304",
+   "sourceTitle": "İslam Düşüncesinde Mezhepler",
+   "exam": "TYT",
+   "subject": "Din Kültürü",
+   "type": "direct",
+   "rowIds": [
+    "TYT|Din Kültürü|İslam Düşüncesinde Yorumlar|Mezhepler, yorum gelenekleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v305",
+   "sourceTitle": "Polinomlar",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Polinomlar|Polinom işlemleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v306",
+   "sourceTitle": "Fonksiyonlar",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Fonksiyonlar|Fonksiyon kavramı ve türleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v307",
+   "sourceTitle": "2.Dereceden Denklemler",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|2. Dereceden Denklemler|Kök-katsayı ilişkileri, diskriminant"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v308",
+   "sourceTitle": "Karmaşık Sayılar",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Karmaşık Sayılar|Tanım, sanal birim, eşlenik"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v309",
+   "sourceTitle": "Parabol",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|2. Dereceden Fonksiyonlar|Parabol, tepe noktası, grafik"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v310",
+   "sourceTitle": "Eşitsizlikler",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Eşitsizlikler ve Sistemler|2. dereceden eşitsizlikler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v311",
+   "sourceTitle": "Trigonometri",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Trigonometri|Yönlü açılar, trigonometrik fonksiyonlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v312",
+   "sourceTitle": "Logaritma",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Logaritma|Logaritma tanımı, denklem ve eşitsizlik"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v313",
+   "sourceTitle": "Diziler",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Diziler|Dizi kavramı, aritmetik ve geometrik dizi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v314",
+   "sourceTitle": "Limit ve Süreklilik",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Limit ve Süreklilik|Limit kavramı, soldan-sağdan limit, süreklilik"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v315",
+   "sourceTitle": "Türev",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|Türev|Türev tanımı, polinomsal fonksiyonların türevi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v316",
+   "sourceTitle": "İntegral",
+   "exam": "AYT",
+   "subject": "Matematik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Matematik|İntegral|Belirsiz integral (polinomsal)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v317",
+   "sourceTitle": "Vektörler",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Vektörler|Vektör işlemleri, bileşenler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v318",
+   "sourceTitle": "Bağıl Hareket",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Bağıl Hareket|Bağıl hız, bağıl ivme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v319",
+   "sourceTitle": "Newtonun Hareket Yasaları",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Newton Yasaları|Dinamik, sürtünme, bağlı cisimler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v320",
+   "sourceTitle": "Bir Boyutta Sabit İvmeli Hareket",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Hareket|Bir boyutta sabit ivmeli hareket"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v321",
+   "sourceTitle": "Atışlar",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Hareket|Bir boyutta sabit ivmeli hareket"
+   ],
+   "note": "Hareket kapsamında; ayrı satır yok"
+  },
+  {
+   "id": "v322",
+   "sourceTitle": "Enerji ve Hareket",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|İş, Güç, Enerji|İş-enerji teoremi, korunum, güç"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v323",
+   "sourceTitle": "İtme ve Çizgisel Momentum",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|İtme ve Momentum|İtme, momentum korunumu, çarpışmalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v324",
+   "sourceTitle": "Tork",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Tork ve Denge|Tork, ağırlık merkezi, denge şartları",
+    "AYT|Fizik|Tork ve Denge|Basit makineler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v325",
+   "sourceTitle": "Denge",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Tork ve Denge|Tork, ağırlık merkezi, denge şartları",
+    "AYT|Fizik|Tork ve Denge|Basit makineler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v326",
+   "sourceTitle": "Kütle ve Ağırlık Merkezi",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Tork ve Denge|Tork, ağırlık merkezi, denge şartları",
+    "AYT|Fizik|Tork ve Denge|Basit makineler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v327",
+   "sourceTitle": "Basit Makineler",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Tork ve Denge|Basit makineler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v328",
+   "sourceTitle": "Düzgün Çembersel Hareket",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Çembersel Hareket|Düzgün çembersel hareket, merkezcil kuvvet"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v329",
+   "sourceTitle": "Dönerek Öteleme Hareketi",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Dönme Hareketi|Dönerek öteleme hareketi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v330",
+   "sourceTitle": "Eylemsizlik Momenti",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Dönme Hareketi|Eylemsizlik momenti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v331",
+   "sourceTitle": "Dönme Kinetik Enerjisi",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Dönme Hareketi|Dönme kinetik enerjisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v332",
+   "sourceTitle": "Açısal Momentum",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Dönme Hareketi|Açısal momentum",
+    "AYT|Fizik|Dönme Hareketi|Açısal momentumun korunumu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v333",
+   "sourceTitle": "Açısal İvme",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Dönme Hareketi|Açısal ivme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v334",
+   "sourceTitle": "Açısal Momentumun Korunumu",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Dönme Hareketi|Açısal momentumun korunumu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v335",
+   "sourceTitle": "Kütle Çekim Kuvveti",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Kütle Çekim|Newton kütle çekim, Kepler, uydular"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v336",
+   "sourceTitle": "Kütle Çekim Potansiyel Enerjisi",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Kütle Çekim|Newton kütle çekim, Kepler, uydular"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v337",
+   "sourceTitle": "Kepler Kanunları",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Kütle Çekim|Newton kütle çekim, Kepler, uydular"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v338",
+   "sourceTitle": "Basit Harmonik Hareket",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Basit Harmonik Hareket|Yaylı sistem, basit sarkaç, enerji"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v339",
+   "sourceTitle": "Su Dalgalarında Kırınım",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
+    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v340",
+   "sourceTitle": "Su Dalgalarında Girişim",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
+    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v341",
+   "sourceTitle": "Işığın Çift Yarıkta Girişimi",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
+    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v342",
+   "sourceTitle": "Işığın Tek Yarıkta Kırınımı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
+    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v343",
+   "sourceTitle": "Doppler Olayı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
+    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v344",
+   "sourceTitle": "Elektriksel Kuvvet",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Elektrik Alan|Coulomb, alan, potansiyel, sığaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v345",
+   "sourceTitle": "Elektrik Alanı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Elektrik Alan|Coulomb, alan, potansiyel, sığaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v346",
+   "sourceTitle": "Elektriksel Potansiyel Enerji",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Elektrik Alan|Coulomb, alan, potansiyel, sığaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v347",
+   "sourceTitle": "Elektriksel Potansiyel",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Elektrik Alan|Coulomb, alan, potansiyel, sığaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v348",
+   "sourceTitle": "Elektriksel Potansiyel Fark ve İş",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Elektrik Alan|Coulomb, alan, potansiyel, sığaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v349",
+   "sourceTitle": "Düzgün Elektrik Alan",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Elektrik Alan|Coulomb, alan, potansiyel, sığaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v350",
+   "sourceTitle": "Sığa Kavramı ve Sığaçlar",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Elektrik Alan|Coulomb, alan, potansiyel, sığaçlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v351",
+   "sourceTitle": "Üzerinden Akım Geçen Düz Telin Manyetik Alanı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Manyetik Alan|Akımın manyetik alanı, Lorentz kuvveti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v352",
+   "sourceTitle": "Üzerinden Akım Geçen Halkanın Manyetik Alanı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Manyetik Alan|Akımın manyetik alanı, Lorentz kuvveti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v353",
+   "sourceTitle": "Üzerinden Akım Geçen Akım Makarasının (Bobinin) Manyetik Alanı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Manyetik Alan|Akımın manyetik alanı, Lorentz kuvveti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v354",
+   "sourceTitle": "Üzerinden Akım Geçen Tele Etki Eden Manyetik Kuvvet",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Manyetik Alan|Akımın manyetik alanı, Lorentz kuvveti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v355",
+   "sourceTitle": "Manyetik Kuvvet",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|Manyetik Alan|Akımın manyetik alanı, Lorentz kuvveti"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v356",
+   "sourceTitle": "İndüksiyon Akımı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|İndüksiyon ve Alternatif Akım|İndüksiyon, Faraday, Lenz"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v357",
+   "sourceTitle": "Alternatif Akım",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|İndüksiyon ve Alternatif Akım|İndüksiyon, Faraday, Lenz"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v358",
+   "sourceTitle": "Transformatörler",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Fizik|İndüksiyon ve Alternatif Akım|İndüksiyon, Faraday, Lenz"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v359",
+   "sourceTitle": "Elektromanyetik  Dalgalar",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v360",
+   "sourceTitle": "Siyah Cisim Işıması",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Atom Fiziği|Atom modelleri, spektrum, foton"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v361",
+   "sourceTitle": "Atom Modelleri",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Atom Fiziği|Atom modelleri, spektrum, foton"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v362",
+   "sourceTitle": "Büyük Patlama ve Evrenin Oluşumu",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": "Modern Fizik altında; ayrı kazanım değil"
+  },
+  {
+   "id": "v363",
+   "sourceTitle": "Atom Altı Parçacıklar",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v364",
+   "sourceTitle": "Radyoaktivite",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v365",
+   "sourceTitle": "Michelson Morley Deneyi",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": "Özel görelilik öncesi deney"
+  },
+  {
+   "id": "v366",
+   "sourceTitle": "Özel Görelilik",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v367",
+   "sourceTitle": "Fotoelektrik Olayı",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v368",
+   "sourceTitle": "Compton Saçılması",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v369",
+   "sourceTitle": "De Broglie Dalga Boyu",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v370",
+   "sourceTitle": "Görüntüleme Teknolojileri",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": "Modern Fizik altında; ayrı kazanım değil"
+  },
+  {
+   "id": "v371",
+   "sourceTitle": "Yarı İletken Teknolojisi",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": "Modern Fizik altında; ayrı kazanım değil"
+  },
+  {
+   "id": "v372",
+   "sourceTitle": "Süper İletkenler",
+   "exam": "AYT",
+   "subject": "Fizik",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Fizik|Modern Fizik|Fotoelektrik olay, özel göreliliğe giriş"
+   ],
+   "note": "Modern Fizik altında; ayrı kazanım değil"
+  },
+  {
+   "id": "v373",
+   "sourceTitle": "Kimya Dersine Giriş",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "unmatched",
+   "rowIds": [],
+   "note": ""
+  },
+  {
+   "id": "v374",
+   "sourceTitle": "Atomun Kuantum Modeli",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Modern Atom Teorisi|Kuantum sayıları, orbitaller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v375",
+   "sourceTitle": "Periyodik Sistem ve Elektronların Orbitallere Dizilimi",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Modern Atom Teorisi|Kuantum sayıları, orbitaller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v376",
+   "sourceTitle": "İyonların Elektron Dağılımı -  Küresel Simetri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Modern Atom Teorisi|Kuantum sayıları, orbitaller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v377",
+   "sourceTitle": "Periyodik Sistemde Yer Bulma",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Modern Atom Teorisi|Kuantum sayıları, orbitaller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v378",
+   "sourceTitle": "Periyodik Özellikler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Modern Atom Teorisi|Kuantum sayıları, orbitaller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v379",
+   "sourceTitle": "Elementleri Tanıyalım ve Yükseltgenme Basamakları",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Modern Atom Teorisi|Kuantum sayıları, orbitaller"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v380",
+   "sourceTitle": "Gazların Özellikleri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Gazlar|İdeal gaz yasası, gaz karışımları, kinetik teori"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v381",
+   "sourceTitle": "Gaz Yasaları",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Gazlar|İdeal gaz yasası, gaz karışımları, kinetik teori"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v382",
+   "sourceTitle": "İdeal Gaz Yasası",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Gazlar|İdeal gaz yasası, gaz karışımları, kinetik teori"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v383",
+   "sourceTitle": "Gazlarda Kinetik Teori",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Gazlar|İdeal gaz yasası, gaz karışımları, kinetik teori"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v384",
+   "sourceTitle": "Gaz Karışımları",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Gazlar|İdeal gaz yasası, gaz karışımları, kinetik teori"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v385",
+   "sourceTitle": "Gazların Su Üstünde Toplanması ve Gerçek Gazlar",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Gazlar|İdeal gaz yasası, gaz karışımları, kinetik teori"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v386",
+   "sourceTitle": "Çözücü ve Çözünen Etkileşimleri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v387",
+   "sourceTitle": "Derişim Birimleri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v388",
+   "sourceTitle": "Molar Derişimi (Molarite)",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v389",
+   "sourceTitle": "Çözeltinin Karıştırılması",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v390",
+   "sourceTitle": "Tepkime Çözeltilerin Karıştırılması",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v391",
+   "sourceTitle": "Koligatif Özellikler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": "Kullanıcı kararı: Sıvı Çözeltiler"
+  },
+  {
+   "id": "v392",
+   "sourceTitle": "Çözeltilerin Sınıflandırılması",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v393",
+   "sourceTitle": "Çözünürlük",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": "Çözünürlük temel kavramı; Kçç satırından farklı"
+  },
+  {
+   "id": "v394",
+   "sourceTitle": "Çözünürlüğe Etki Eden Faktörler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+   ],
+   "note": "Çözünürlük temel kavramı"
+  },
+  {
+   "id": "v395",
+   "sourceTitle": "Kimyasak Tepkimelerde Enerji",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Tepkimelerde Enerji|Entalpi, Hess yasası, oluşum entalpisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v396",
+   "sourceTitle": "Standart Oluşum Entalpisi",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Tepkimelerde Enerji|Entalpi, Hess yasası, oluşum entalpisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v397",
+   "sourceTitle": "Bağ Enerjileri ve Hess Yasası",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Tepkimelerde Enerji|Entalpi, Hess yasası, oluşum entalpisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v398",
+   "sourceTitle": "Tepkime Hızları",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Tepkimelerde Hız|Hız yasası, hızı etkileyen faktörler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v399",
+   "sourceTitle": "Tepkime Hızını Etkileyen Faktörler 1",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Tepkimelerde Hız|Hız yasası, hızı etkileyen faktörler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v400",
+   "sourceTitle": "Tepkime Hızını Etkileyen Faktörler 2",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Tepkimelerde Hız|Hız yasası, hızı etkileyen faktörler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v401",
+   "sourceTitle": "Kimyasal Tepkimede Hız",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Tepkimelerde Hız|Hız yasası, hızı etkileyen faktörler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v402",
+   "sourceTitle": "Kimyasal Denge",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v403",
+   "sourceTitle": "Denge Sabitleri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v404",
+   "sourceTitle": "Kimyasal Dengeye Etki Eden Faktörler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v405",
+   "sourceTitle": "Kimyasal Tepkimelerde Denge 1-2",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v406",
+   "sourceTitle": "Sulu Çözeltiler - Asitler ve Bazlar",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v407",
+   "sourceTitle": "Sulu Çözeltiler - Asit ve Baz Tanımları",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v408",
+   "sourceTitle": "Zayıf Asit ve Zayıf Baz Çözeltilerinde pH ve pOH",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v409",
+   "sourceTitle": "Nötralleşme Tepkimeleri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v410",
+   "sourceTitle": "Asit Baz Titrasyonu ve Tampon Çözeltiler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v411",
+   "sourceTitle": "Çözünürlük Dengesi",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Kimya|Çözünürlük Dengesi|Kçç, ortak iyon"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v412",
+   "sourceTitle": "Aktiflik ve Redoks Tepkimeleri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimya ve Elektrik|Redoks, elektrot potansiyeli"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v413",
+   "sourceTitle": "Redoks Tepkimelerinin Denkleştirilmesi",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimya ve Elektrik|Redoks, elektrot potansiyeli"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v414",
+   "sourceTitle": "Aktiflik",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimya ve Elektrik|Redoks, elektrot potansiyeli"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v415",
+   "sourceTitle": "Elektrotlar ve Elektrokimyasal Hücreler 1",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimya ve Elektrik|Redoks, elektrot potansiyeli"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v416",
+   "sourceTitle": "Elektrotlar ve Elektrokimyasal Hücreler 2",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimya ve Elektrik|Redoks, elektrot potansiyeli"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v417",
+   "sourceTitle": "Derişim Pilleri",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimya ve Elektrik|Redoks, elektrot potansiyeli"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v418",
+   "sourceTitle": "Elektroliz",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Kimya ve Elektrik|Redoks, elektrot potansiyeli"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v419",
+   "sourceTitle": "Karbon Kimyasına Giriş",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Kimya|Organik Kimyaya Giriş|Karbon kimyası, hibritleşme, izomeri (optik izomeri hariç)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v420",
+   "sourceTitle": "Organik Bileşikler - Alkanlar",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Hidrokarbonlar|Alkan, alken, alkin, aromatikler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v421",
+   "sourceTitle": "Alkenler (Olefinler)",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Hidrokarbonlar|Alkan, alken, alkin, aromatikler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v422",
+   "sourceTitle": "Alkinler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Kimya|Hidrokarbonlar|Alkan, alken, alkin, aromatikler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v423",
+   "sourceTitle": "Alkoller ve Eterler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Kimya|Organik Bileşikler|Alkoller ve eterler"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v424",
+   "sourceTitle": "Aldehit ve Ketonlar",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Kimya|Organik Bileşikler|Aldehitler ve ketonlar"
+   ],
+   "note": "Ayrı alt konu öneriliyor (Model B)"
+  },
+  {
+   "id": "v425",
+   "sourceTitle": "Karboksilik Asitler ve Esterler",
+   "exam": "AYT",
+   "subject": "Kimya",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Kimya|Organik Bileşikler|Karboksilli asitler"
+   ],
+   "note": "Ayrı alt konu öneriliyor (Model B)"
+  },
+  {
+   "id": "v426",
+   "sourceTitle": "Nöron Yapısı ve İmpuls İletimi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Sinir Sistemi|Nöron, merkezi ve çevresel sinir sistemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v427",
+   "sourceTitle": "Beyin",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Sinir Sistemi|Nöron, merkezi ve çevresel sinir sistemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v428",
+   "sourceTitle": "Omurilik ve Çevresel Sinir Sistemi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Sinir Sistemi|Nöron, merkezi ve çevresel sinir sistemi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v429",
+   "sourceTitle": "Endokrin Sistemi - Hormonlar",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Endokrin Sistem|Hormonlar, bezler, geri bildirim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v430",
+   "sourceTitle": "Hipofiz Bezi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Endokrin Sistem|Hormonlar, bezler, geri bildirim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v431",
+   "sourceTitle": "Tiroit Paratiroit Bezi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Endokrin Sistem|Hormonlar, bezler, geri bildirim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v432",
+   "sourceTitle": "Böbrek Üstü Bezi Pankreas",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Endokrin Sistem|Hormonlar, bezler, geri bildirim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v433",
+   "sourceTitle": "Eşeysel Bezler ve Diğer Hormonlar",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Endokrin Sistem|Hormonlar, bezler, geri bildirim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v434",
+   "sourceTitle": "Göz - Duyu Organları",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Duyu Organları|Göz, kulak, deri, tat, koku"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v435",
+   "sourceTitle": "Kulak - Duyu Organları",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Duyu Organları|Göz, kulak, deri, tat, koku"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v436",
+   "sourceTitle": "Burun Dil Deri - Duyu Organları",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Duyu Organları|Göz, kulak, deri, tat, koku"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v437",
+   "sourceTitle": "Kemik Doku",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Destek ve Hareket|İskelet, kas, eklem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v438",
+   "sourceTitle": "Kıkırdak ve Kas Doku",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Destek ve Hareket|İskelet, kas, eklem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v439",
+   "sourceTitle": "Kas Kasılma Mekanizması",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Destek ve Hareket|İskelet, kas, eklem"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v440",
+   "sourceTitle": "Sindirim Organları",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Sindirim Sistemi|Sindirim organları, enzimler, karaciğer"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v441",
+   "sourceTitle": "Karaciğer Pankreas Safra Kesesi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Sindirim Sistemi|Sindirim organları, enzimler, karaciğer"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v442",
+   "sourceTitle": "Kimyasal Sindirim",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Sindirim Sistemi|Sindirim organları, enzimler, karaciğer"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v443",
+   "sourceTitle": "Emilim Sindirim Hastalıkları",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Sindirim Sistemi|Sindirim organları, enzimler, karaciğer"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v444",
+   "sourceTitle": "Kalp",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v445",
+   "sourceTitle": "Atar Toplar Kılcal Damar Kan Dolaşımı",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v446",
+   "sourceTitle": "Kan Yapısı ve Lenf Dolaşımı",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v447",
+   "sourceTitle": "Bağışıklık Sistemi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v448",
+   "sourceTitle": "Solunum Sistemi - Solunum Organları",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Solunum Sistemi|Solunum organları, gaz alışverişi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v449",
+   "sourceTitle": "Solunum Gazlarının Taşınması",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Solunum Sistemi|Solunum organları, gaz alışverişi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v450",
+   "sourceTitle": "Böbrek Yapısı - Üriner Sistem",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Boşaltım Sistemi|Böbrek, nefron, osmoregülasyon"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v451",
+   "sourceTitle": "İdrar Oluşumu - Üriner Sistem",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Boşaltım Sistemi|Böbrek, nefron, osmoregülasyon"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v452",
+   "sourceTitle": "Erkek ve Dişi Üreme Sistemi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Üreme ve Gelişim|Dişi-erkek üreme, döllenme, embriyonik gelişim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v453",
+   "sourceTitle": "Embriyonik Gelişim",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Üreme ve Gelişim|Dişi-erkek üreme, döllenme, embriyonik gelişim"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v454",
+   "sourceTitle": "Komünite Ekolojisi 1",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Komünite Ekolojisi|Komünite, rekabet, simbiyoz, süksesyon",
+    "AYT|Biyoloji|Komünite Ekolojisi|Popülasyon ekolojisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v455",
+   "sourceTitle": "Komünite Ekolojisi 2",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Komünite Ekolojisi|Komünite, rekabet, simbiyoz, süksesyon",
+    "AYT|Biyoloji|Komünite Ekolojisi|Popülasyon ekolojisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v456",
+   "sourceTitle": "Popülasyon Ekolojisi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Biyoloji|Komünite Ekolojisi|Popülasyon ekolojisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v457",
+   "sourceTitle": "Nükleit Asitler, Replikasyon",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Nükleik Asitler|DNA, RNA, nükleotit yapısı",
+    "AYT|Biyoloji|Genden Proteine|Replikasyon, transkripsiyon, translasyon",
+    "AYT|Biyoloji|Genden Proteine|Biyoteknoloji ve gen mühendisliği"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v458",
+   "sourceTitle": "Protein Sentezi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Genden Proteine|Replikasyon, transkripsiyon, translasyon",
+    "AYT|Biyoloji|Genden Proteine|Biyoteknoloji ve gen mühendisliği"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v459",
+   "sourceTitle": "Biyoteknoloji ve Gen Mühendisliği",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Biyoloji|Genden Proteine|Biyoteknoloji ve gen mühendisliği"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v460",
+   "sourceTitle": "Hücresel Solunum Özet",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v461",
+   "sourceTitle": "Glikoliz - Son Ürün Evresi",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v462",
+   "sourceTitle": "Krebs Döngüsü (Sitrik Asit Döngüsü)",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v463",
+   "sourceTitle": "ETS ve Anaerobik Solunum",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v464",
+   "sourceTitle": "Fotosentez Özet",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v465",
+   "sourceTitle": "Fotosentez Evreleri",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v466",
+   "sourceTitle": "Fotosentez Kemosentez",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v467",
+   "sourceTitle": "Bitkisel Dokular",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel dokular"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v468",
+   "sourceTitle": "Bitki Organlar",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitki organları"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v469",
+   "sourceTitle": "Bitkide Taşıma",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Bitki Biyolojisi|Madde taşınması"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v470",
+   "sourceTitle": "Bitkisel Hormonlar",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel hormonlar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v471",
+   "sourceTitle": "Bitkide Hareket",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "direct",
+   "rowIds": [
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkide hareket"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v472",
+   "sourceTitle": "Bitkide Üreme ve Gelişme",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "shared",
+   "rowIds": [
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerde eşeyli üreme"
+   ],
+   "note": ""
+  },
+  {
+   "id": "v473",
+   "sourceTitle": "Canlılar ve Çevre",
+   "exam": "AYT",
+   "subject": "Biyoloji",
+   "type": "partial",
+   "rowIds": [
+    "AYT|Biyoloji|Komünite Ekolojisi|Komünite, rekabet, simbiyoz, süksesyon"
+   ],
+   "note": "Aday: Komünite Ekolojisi kapsamı; AYT listesinde olduğu için TYT'ye taşınmaz"
+  }
+ ]
+}

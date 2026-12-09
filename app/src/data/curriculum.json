@@ -293,7 +293,31 @@
     "exam": "TYT",
     "subject": "Matematik",
     "topic": "Permütasyon – Kombinasyon",
+    "subtopic": "Faktöriyel"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Permütasyon – Kombinasyon",
+    "subtopic": "Sayma yöntemleri"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Permütasyon – Kombinasyon",
     "subtopic": "Sıralama ve seçme"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Permütasyon – Kombinasyon",
+    "subtopic": "Kombinasyon"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Matematik",
+    "topic": "Permütasyon – Kombinasyon",
+    "subtopic": "Binom açılımı"
   },
   {
     "exam": "TYT",
@@ -588,23 +612,85 @@
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "İnorganik bileşikler (su, mineraller)",
-    "mergedFrom": [
-      "İnorganik bileşikler (su, mineraller)",
-      "Karbonhidratlar ve yağlar",
-      "Proteinler, enzimler, nükleik asitler, vitaminler"
-    ]
+    "subtopic": "İnorganik bileşikler (su, mineraller)"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Karbonhidratlar"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Lipitler (yağlar)"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Proteinler"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Enzimler"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Nükleik asitler (DNA, RNA)"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Vitaminler"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Hormonlar"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "ATP ve metabolizma"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Canlıların Temel Bileşenleri",
+    "subtopic": "Genel tekrar"
   },
   {
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Hücre",
-    "subtopic": "Hücre teorisi, prokaryot ve ökaryot",
-    "mergedFrom": [
-      "Hücre teorisi, prokaryot ve ökaryot",
-      "Organeller",
-      "Hücre zarından madde geçişi"
-    ]
+    "subtopic": "Hücre teorisi, prokaryot ve ökaryot"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Hücre",
+    "subtopic": "Hücre zarından madde geçişi"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Hücre",
+    "subtopic": "Organeller"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Hücre",
+    "subtopic": "Çekirdek ve hücre iskeleti"
   },
   {
     "exam": "TYT",
@@ -616,11 +702,13 @@
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Hücre Bölünmeleri",
-    "subtopic": "Mitoz ve eşeysiz üreme",
-    "mergedFrom": [
-      "Mitoz ve eşeysiz üreme",
-      "Mayoz ve eşeyli üreme"
-    ]
+    "subtopic": "Mitoz ve eşeysiz üreme"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Biyoloji",
+    "topic": "Hücre Bölünmeleri",
+    "subtopic": "Mayoz ve eşeyli üreme"
   },
   {
     "exam": "TYT",
@@ -1420,12 +1508,19 @@
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Organik Bileşikler",
-    "subtopic": "Alkoller ve eterler",
-    "mergedFrom": [
-      "Alkoller ve eterler",
-      "Aldehitler ve ketonlar",
-      "Karboksilli asitler"
-    ]
+    "subtopic": "Alkoller ve eterler"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Kimya",
+    "topic": "Organik Bileşikler",
+    "subtopic": "Aldehitler ve ketonlar"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Kimya",
+    "topic": "Organik Bileşikler",
+    "subtopic": "Karboksilli asitler"
   },
   {
     "exam": "AYT",
@@ -1525,23 +1620,37 @@
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Canlılık ve Enerji",
-    "subtopic": "ATP, metabolizma",
-    "mergedFrom": [
-      "ATP, metabolizma",
-      "Fotosentez",
-      "Hücresel solunum"
-    ]
+    "subtopic": "ATP, metabolizma"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Canlılık ve Enerji",
+    "subtopic": "Hücresel solunum"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Canlılık ve Enerji",
+    "subtopic": "Fotosentez"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitkisel dokular ve organlar",
-    "mergedFrom": [
-      "Bitkisel dokular ve organlar",
-      "Madde taşınması",
-      "Bitkilerde eşeyli üreme"
-    ]
+    "subtopic": "Bitkisel dokular"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Bitki Biyolojisi",
+    "subtopic": "Bitki organları"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Bitki Biyolojisi",
+    "subtopic": "Madde taşınması"
   },
   {
     "exam": "AYT",
@@ -1554,5 +1663,11 @@
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
     "subtopic": "Bitkide hareket"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Bitki Biyolojisi",
+    "subtopic": "Bitkilerde eşeyli üreme"
   }
 ]

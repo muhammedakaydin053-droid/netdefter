@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import curriculum from "@/data/curriculum.json";
 import { uid, todayISO } from "@/lib/utils";
 import { clampTopicPatch, n, sanitizeCounts } from "@/lib/calc";
-import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow, Status, MigrationState } from "@/lib/types";
+import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow, Status, MigrationState, MigrationGroupRecord } from "@/lib/types";
 import { STATUSES } from "@/lib/types";
 import {
   addCounts,
@@ -102,9 +102,14 @@ export function mergeTopicsWithArchive(
 
   // Girdiler sırayla birleştirilir; aynı id ikinci kez gelirse son kayıt kazanır.
   // Böylece kayıt tekrar tekrar birleştirilse de arşivde kopya birikmez.
+  // Boş kayıt guard'ı YALNIZCA yeni arşive düşen satır içindir: mevcut arşiv
+  // kayıtları (boş olsalar bile) korunur, aksi hâlde geçmiş silinirdi.
+  const previouslyArchived = new Set(archived.map((t) => t.id));
   const archivedById = new Map<string, TopicRow>();
   for (const t of [...existing, ...archived]) {
-    if (!liveIds.has(t.id)) archivedById.set(t.id, t);
+    if (liveIds.has(t.id)) continue;
+    if (!previouslyArchived.has(t.id) && isEmptyTopicRow(t)) continue;
+    archivedById.set(t.id, t);
   }
 
   return { topics, archivedTopics: [...archivedById.values()] };
@@ -115,8 +120,80 @@ export function mergeTopics(existing: TopicRow[]): TopicRow[] {
   return mergeTopicsWithArchive(existing).topics;
 }
 
-/** Birleştirme journal'ının şema sürümü (migration betiğiyle aynı). */
-export const MIGRATION_VERSION = 1;
+/**
+ * Birleştirme journal'ının şema sürümü.
+ * v2: Model B bölünmesi — 6 birleştirme grubu emekli edildi.
+ */
+export const MIGRATION_VERSION = 2;
+
+/** v2'de emekli edilen birleştirme grupları (Model B bölünmesiyle dağıtıldı). */
+export const RETIRED_MERGED_GROUPS: readonly string[] = [
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik bileşikler (su, mineraller)",
+  "TYT|Biyoloji|Hücre|Hücre teorisi, prokaryot ve ökaryot",
+  "TYT|Biyoloji|Hücre Bölünmeleri|Mitoz ve eşeysiz üreme",
+  "AYT|Kimya|Organik Bileşikler|Alkoller ve eterler",
+  "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel dokular ve organlar",
+  "AYT|Biyoloji|Canlılık ve Enerji|ATP, metabolizma",
+];
+
+/**
+ * v2 onarımı: birleştirme betiği bu satırın durumunu "Bitti"den
+ * "Çalışıyorum"a düşürmüştü. Yalnızca v1→v2 geçişinde, yalnızca bu kimlikte
+ * ve yalnızca durum hâlâ "Çalışıyorum" ise uygulanır (idempotent).
+ */
+export const V2_STATUS_REPAIR = {
+  id: "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik bileşikler (su, mineraller)",
+  from: "Çalışıyorum" as Status,
+  to: "Bitti" as Status,
+};
+
+/**
+ * Journal v1 → v2 yükseltmesi.
+ *
+ * - 6 emekli grup düşürülür (müfredatta artık karşılıkları yok).
+ * - `V2_STATUS_REPAIR` uygulanır.
+ * - `migrationVersion` 2 yapılır.
+ *
+ * Idempotenttir: v2 journal'a dokunmaz. Girdi mutasyona uğratılmaz.
+ */
+export function upgradeStateV1ToV2<
+  T extends { migration?: MigrationState; topics?: TopicRow[] },
+>(state: T): { state: T; upgraded: boolean } {
+  const journal = state.migration;
+  if (!journal || journal.migrationVersion !== 1) return { state, upgraded: false };
+  const groups: Record<string, MigrationGroupRecord> = {};
+  for (const [key, rec] of Object.entries(journal.groups ?? {})) {
+    if (RETIRED_MERGED_GROUPS.includes(key)) continue;
+    groups[key] = rec;
+  }
+  const topics = (state.topics ?? []).map((t) =>
+    t.id === V2_STATUS_REPAIR.id && t.status === V2_STATUS_REPAIR.from
+      ? { ...t, status: V2_STATUS_REPAIR.to }
+      : t,
+  );
+  return {
+    state: { ...state, migration: { ...journal, migrationVersion: 2, groups }, topics },
+    upgraded: true,
+  };
+}
+
+/**
+ * Arşive düşecek satır hiç KULLANICI VERİSİ taşımıyor mu? (boş kayıt arşive alınmaz)
+ * `mergedFrom` yapısal bir işarettir, kullanıcı verisi değildir; sayılmaz.
+ */
+function isEmptyTopicRow(t: TopicRow): boolean {
+  return (
+    t.status === "Başlamadım" &&
+    !t.total &&
+    !t.correct &&
+    !t.wrong &&
+    !t.lastStudy &&
+    !t.reviewDate &&
+    t.reviewSource !== "manual" &&
+    !t.source &&
+    !t.note
+  );
+}
 
 /** İçe aktarma sonucu. `ok: false` ise store state'i HİÇ değişmemiştir. */
 export type ImportResult = { ok: true } | { ok: false; error: string };
@@ -187,9 +264,9 @@ export function mergedGroupSpecs(): MergedGroupSpec[] {
 const sameStringArray = (a: string[], b: string[]): boolean =>
   a.length === b.length && a.every((v, i) => v === b[i]);
 
-/** Onaylı birleştirme kümesinin beklenen büyüklüğü (7 grup / 30 kaynak). */
-const EXPECTED_MERGED_GROUPS = 53;
-const EXPECTED_MERGED_SOURCES = 136;
+/** Onaylı birleştirme kümesinin beklenen büyüklüğü (v2: 47 grup / 119 kaynak). */
+const EXPECTED_MERGED_GROUPS = 47;
+const EXPECTED_MERGED_SOURCES = 119;
 
 export type MergedGroupsCheck =
   | { ok: true; specs: MergedGroupSpec[] }
@@ -659,6 +736,13 @@ export const PERSIST_VERSION = 10;
  * çünkü `merge` dönüş değeri persist tarafından tüketilir, bu bilgi taşınamaz.
  */
 let hydrateExamDateRepair = false;
+
+/**
+ * `merge` journal'ı v1'den v2'ye yükseltirse `true` olur; geri çağrı
+ * yükseltilmiş durumu diske yazar ve sıfırlar. Yazılmazsa disk v1 kalır ve
+ * her açılışta yeniden dönüştürülürdü.
+ */
+let hydrateV2Write = false;
 
 /** v0 varsayılanı: takvim kaydırmasından önceki program başlangıcı. */
 export const LEGACY_PROGRAM_START = "2026-11-01";
@@ -1519,7 +1603,9 @@ export const useAppStore = create<AppState>()(
       restoreBackup: () => {
         const b = get().backup;
         if (!b) return;
-        const merged = mergeTopicsWithArchive(b.topics, b.archivedTopics ?? []);
+        // Yedek v1 journal taşıyorsa geri yükleme de v2'ye yükseltir.
+        const up = upgradeStateV1ToV2({ migration: b.migration, topics: b.topics });
+        const merged = mergeTopicsWithArchive(up.state.topics ?? b.topics, b.archivedTopics ?? []);
         set({
           topics: merged.topics,
           archivedTopics: merged.archivedTopics,
@@ -1534,8 +1620,8 @@ export const useAppStore = create<AppState>()(
           // sonrası eski kayıtlardan kalan işaretler yeni duruma sızmaz.
           analyzedWrongs: b.analyzedWrongs ?? {},
           branchMockHistory: b.branchMockHistory ?? {},
-          // Journal varsa aynen taşınır; yoksa temizlenir (uydurma yapılmaz).
-          migration: b.migration,
+          // Journal varsa taşınır (gerekirse v2'ye yükseltilmiş hâliyle).
+          migration: up.state.migration,
           // Yedekteki veriyle program yeniden kurulur; eski pencere geçersizdir.
           frozenPlan: {},
           frozenPlanFrom: "",
@@ -1564,6 +1650,13 @@ export const useAppStore = create<AppState>()(
         const s = get();
         const incomingArchive = data.archivedTopics ?? [];
 
+        // Journal v1 ise DOĞRULAMADAN ÖNCE v2'ye yükseltilir; aksi hâlde 53
+        // gruplu yedek, 47 gruplu müfredatla karşılaştırılıp reddedilirdi.
+        // Yükseltme idempotenttir; v2 journal'a dokunmaz.
+        const up = upgradeStateV1ToV2({ migration: data.migration, topics: data.topics });
+        const incomingTopics = up.state.topics ?? data.topics;
+        const incomingJournal = up.state.migration;
+
         // 0) Curriculum birleştirme tanımı sağlam değilse FAIL-CLOSED:
         //    tespit ve journal doğrulaması yapılamaz → hiçbir import kabul edilmez.
         const checked = checkedMergedGroups();
@@ -1580,8 +1673,8 @@ export const useAppStore = create<AppState>()(
         // 1) Birleştirme öncesi (30 satırlık) yedek: journal yokken kaynak
         //    satırlar hâlâ ayrı aktif satır olarak duruyorsa import REDDEDİLİR.
         //    Bu kontroller `set()` öncesindedir; reddedilirse hiçbir alan değişmez.
-        if (!data.migration) {
-          const legacy = detectPreMigrationBackup(data.topics, incomingArchive, specs);
+        if (!incomingJournal) {
+          const legacy = detectPreMigrationBackup(incomingTopics, incomingArchive, specs);
           if (legacy) {
             return {
               ok: false,
@@ -1597,8 +1690,8 @@ export const useAppStore = create<AppState>()(
         }
 
         // 2) Journal ↔ veri tutarlılığı. Uyuşmazlıkta HİÇBİR state değişmez.
-        if (data.migration) {
-          const err = validateMigrationJournal(data.migration, data.topics, incomingArchive, specs);
+        if (incomingJournal) {
+          const err = validateMigrationJournal(incomingJournal, incomingTopics, incomingArchive, specs);
           if (err) return { ok: false, error: `Migration journal tutarsız: ${err}.` };
         }
 
@@ -1610,7 +1703,7 @@ export const useAppStore = create<AppState>()(
         // Aynı kimlikte içerik EŞİTSE tek kayıt kalır (yukarıdaki kontrol farklı
         // içeriği zaten reddetti). Mevcut arşiv sona eklenir.
         const archived = [...incomingArchive, ...s.archivedTopics];
-        const merged = mergeTopicsWithArchive(data.topics, archived);
+        const merged = mergeTopicsWithArchive(incomingTopics, archived);
         // Plan etkileyen ayarlar değişmediyse dondurulmuş pencere KORUNUR:
         // salt veri geri yükleme takvimi yeniden kurup görevleri kaydırmaz.
         // Ayarlar farklıysa eski davranış: pencere ve çıpa birlikte temizlenir.
@@ -1658,8 +1751,8 @@ export const useAppStore = create<AppState>()(
           // veride yoksa geçersizdir (bkz. `keepPlan`).
           frozenPlan: keepPlan ? s.frozenPlan : {},
           frozenPlanFrom: keepPlan ? s.frozenPlanFrom : "",
-          // Journal dosyadan aynen taşınır; dosyada yoksa temizlenir (uydurulmaz).
-          migration: data.migration,
+          // Journal dosyadan taşınır (gerekirse v2'ye yükseltilmiş hâliyle).
+          migration: incomingJournal,
         });
         return { ok: true };
       },
@@ -1682,6 +1775,17 @@ export const useAppStore = create<AppState>()(
         if (needsRepair && state) {
           useAppStore.setState((s) => ({
             settings: { ...s.settings, examDate: EXAM_TARGETS.tyt },
+          }));
+        }
+        // Journal v1→v2 yükseltmesi `merge` içinde bellekte yapılır; Zustand
+        // hidrasyonda diske yazmadığı için burada tek seferlik yazılır.
+        const needsV2Write = hydrateV2Write;
+        hydrateV2Write = false;
+        if (needsV2Write && state) {
+          useAppStore.setState((s) => ({
+            topics: s.topics,
+            archivedTopics: s.archivedTopics,
+            migration: s.migration,
           }));
         }
       },
@@ -1725,7 +1829,11 @@ export const useAppStore = create<AppState>()(
             >
           >) ?? {};
         // Eski yedeklerde `archivedTopics` yoktur; boş arşivle güvenle devam edilir.
-        const merged = mergeTopicsWithArchive(p.topics ?? [], p.archivedTopics ?? []);
+        // Journal v1 ise ÖNCE v2'ye yükseltilir: onarım hem aktif hem arşivden
+        // dönen kayda uygulanmalı ve `migration` v2 olarak yazılmalıdır.
+        const upgraded = upgradeStateV1ToV2({ migration: p.migration, topics: p.topics ?? [] });
+        hydrateV2Write = upgraded.upgraded;
+        const merged = mergeTopicsWithArchive(upgraded.state.topics ?? [], p.archivedTopics ?? []);
         // Ham kayıtta tarih VARSA ve hedeften farklıysa onarım gerekir. Alan hiç
         // yoksa ya da `settings` yoksa yazma yapılmaz (eksik alan zaten
         // `sanitizeSettings` ile bellekte tamamlanır; diskte kalması zararsızdır).
@@ -1743,7 +1851,7 @@ export const useAppStore = create<AppState>()(
           carry: p.carry ?? [],
           analyzedWrongs: p.analyzedWrongs ?? {},
           branchMockHistory: p.branchMockHistory ?? {},
-          migration: p.migration,
+          migration: upgraded.state.migration,
           // Eski kayıtlarda `frozenPlan` yoktur; boş pencere güvenlidir ve
           // uygulama açılışında `ensurePlan` ile doldurulur.
           frozenPlan: p.frozenPlan ?? {},
