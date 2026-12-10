@@ -2200,3 +2200,82 @@ describe("mergeTopicSlots — aynı konu tek satırda gösterilir", () => {
     }
   });
 });
+
+/**
+ * SINAV KİMLİĞİ — MÜKERRER GÖREV REGRESYONU.
+ *
+ * Ortak adlı 12 konu çifti var (Matematik/Geometri: Polinomlar, Fonksiyonlar,
+ * Kümeler, Mantık, Olasılık, Permütasyon – Kombinasyon, 2. Dereceden Denklemler,
+ * Çokgenler, Özel Dörtgenler, Çember ve Daire, Analitik Geometri, Katı Cisimler).
+ * Mükerrer kontrolü sınavı dışarıda bıraktığında TYT "Matematik|Polinomlar"
+ * görevi, aynı gün vadesi gelen AYT "Matematik|Polinomlar" tekrarını gizliyordu:
+ * aday `dueReviews` listesindeydi ama plana hiç girmiyordu.
+ *
+ * Kural: görev kimliği sınav|ders|konu'dur. Aynı sınav+derts+konu için mükerrer
+ * görev engellenir; farklı sınavlar birbirini engellemez.
+ */
+describe("sınav kimliği mükerrer görev kontrolünde", () => {
+  const DATE = "2026-12-15";
+
+  /**
+   * `tyt`: "practice" (pratik bekliyor) | "reviewDue" (pratiği de tekrarı da bekliyor) | "done".
+   * `ayt`: AYT Polinomlar vadesi geçmiş tekrar adayı mı.
+   * Diğer tüm konular Bitti/iyi durumda: tek aday AYT Polinomlar olsun.
+   */
+  function state(tyt: "practice" | "reviewDue" | "done", ayt: boolean) {
+    return seed().map((t) => {
+      const base = {
+        ...t,
+        status: "Bitti",
+        total: 20,
+        correct: 19,
+        wrong: 1,
+        lastStudy: "2026-12-10",
+        reviewDate: "2027-06-01",
+      };
+      if (t.exam === "TYT" && t.subject === "Matematik" && t.topic === "Polinomlar") {
+        if (tyt === "done") return base;
+        return {
+          ...base,
+          status: "Çalışıyorum",
+          total: 0,
+          correct: 0,
+          wrong: 0,
+          lastStudy: "2026-11-18",
+          reviewDate: tyt === "reviewDue" ? "2026-11-25" : "2027-06-01",
+        };
+      }
+      if (t.exam === "AYT" && t.subject === "Matematik" && t.topic === "Polinomlar") {
+        return ayt
+          ? { ...base, correct: 15, wrong: 5, lastStudy: "2026-11-10", reviewDate: "2026-11-17" }
+          : base;
+      }
+      return base;
+    });
+  }
+
+  const polinom = (slots: any[]) =>
+    slots
+      .filter((s) => !s.life && s.topic === "Polinomlar")
+      .map((s) => `${s.kind} ${s.exam}`);
+
+  it("TYT pratik görevi AYT tekrarını engellemez (A)", () => {
+    const slots = E.buildDailyPlan(state("practice", true), [], [], [], [], S, [], DATE, undefined).slots;
+    assert.deepEqual(polinom(slots), ["Soru çözümü TYT", "Tekrar AYT"]);
+  });
+
+  it("aynı sınav+derts+konu mükerrer görevi yine engeller (B)", () => {
+    const slots = E.buildDailyPlan(state("reviewDue", false), [], [], [], [], S, [], DATE, undefined).slots;
+    assert.deepEqual(polinom(slots), ["Soru çözümü TYT"], "aynı konu iki kez planlandı");
+  });
+
+  it("tekrar yerleşimi sınav gözetmeksizin çalışır (C, kontrol)", () => {
+    const slots = E.buildDailyPlan(state("done", true), [], [], [], [], S, [], DATE, undefined).slots;
+    assert.deepEqual(polinom(slots), ["Tekrar AYT"]);
+  });
+
+  it("iki sınavın görevleri aynı gün yan yana durabilir (D)", () => {
+    const slots = E.buildDailyPlan(state("reviewDue", true), [], [], [], [], S, [], DATE, undefined).slots;
+    assert.deepEqual(polinom(slots), ["Soru çözümü TYT", "Tekrar AYT"], "TYT bloğu AYT'yi bastırdı");
+  });
+});

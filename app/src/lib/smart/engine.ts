@@ -1572,7 +1572,10 @@ export function buildDailyPlan(
     // Günlük görev tavanı KESİN (üretim katmanı). Nihai kontrol yerleştirmededir;
     // buradaki erken çıkış gereksiz görev üretimini keser.
     if (tasks.length >= dailyTaskCap(sunday)) return false;
-    if (tasks.some((t) => t.topic === r.topic && t.subject === r.subject)) return false;
+    // Görev kimliği sınav|ders|konu'dur. Sınavı dışarıda bırakmak, ortak adlı
+    // konularda (12 çift: Matematik/Geometri) TYT görevinin AYT görevini
+    // gizlemesine yol açıyordu.
+    if (tasks.some((t) => t.exam === r.exam && t.subject === r.subject && t.topic === r.topic)) return false;
     const isNew = r.status === "Başlamadım";
     // `avoid` yalnızca AYNI konunun anlatımını tekrar açmayı engeller.
     // Soru çözümü/tekrar engellenmez: aksi hâlde geçmişte anlatımı verilmiş
@@ -1947,7 +1950,8 @@ export function buildDailyPlan(
     const mins = r.health === "kritik" ? CRITICAL_REVIEW_MINUTES : REVIEW_MINUTES;
     if (tasks.filter((t) => t.kind === "Tekrar").length >= DAILY_REVIEW_CAP) break;
     if (reviewMinutes + mins > split.reviewCap) break;
-    if (tasks.some((t) => t.topic === r.topic && t.subject === r.subject)) continue;
+    // Sınav eşleşmesi de aranır: ortak adlı TYT/AYT konuları birbirini gizlemez.
+    if (tasks.some((t) => t.exam === r.exam && t.subject === r.subject && t.topic === r.topic)) continue;
     // Öğrenilmemiş konu "Tekrar"a kilitlenmesin: tür güne göre döner ve görev
     // eksik kapatma olarak işaretlenir (kullanıcı kuralı 6). Aksi hâlde aynı
     // "Tekrar" her gün tekrarlanıp rotasyon (konu anlatımı/yanlış analizi) hiç
@@ -2098,7 +2102,7 @@ export function buildDailyPlan(
         if (slots.filter((s) => s.kind === "Tekrar").length >= DAILY_REVIEW_CAP) break;
         const mins = r.health === "kritik" ? CRITICAL_REVIEW_MINUTES : REVIEW_MINUTES;
         if (extraReviewMinutes + mins > reviewCapLimit) break;
-        if (slots.some((s) => s.topic === r.topic && s.subject === r.subject)) continue;
+        if (slots.some((s) => s.exam === r.exam && s.subject === r.subject && s.topic === r.topic)) continue;
         const isRecovery = recoveryKeys.has(`${r.exam}|${r.subject}|${r.topic}`);
         const kind = isRecovery ? recoveryKindFor(r.exam, r.subject, r.topic) : "Tekrar";
         if (kind === "Tekrar" && placedReviewSubjects.has(reviewSubjectKey(r.exam, r.subject))) continue;
