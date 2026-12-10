@@ -2,7 +2,7 @@
  * Dışarıdan içe aktarılan v1 yedeğinin v2'ye yükseltilmesi — GERÇEK import akışı.
  *
  * `importData` journal'ı doğrulamadan ÖNCE yükseltmelidir; aksi hâlde 53 gruplu
- * yedek, 47 gruplu müfredatla karşılaştırılıp reddedilirdi.
+ * yedek, güncel gruplu müfredatla karşılaştırılıp reddedilirdi.
  */
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -51,16 +51,16 @@ describe("importData — v1 yedeği", () => {
     assert.equal(res.ok, true, res.ok ? "" : res.error);
 
     const s = S.useAppStore.getState();
-    assert.equal(s.topics.length, 243);
-    assert.equal(s.archivedTopics.length, 74);
-    assert.equal(s.migration.migrationVersion, 2);
-    assert.equal(Object.keys(s.migration.groups).length, 47);
+    assert.equal(s.topics.length, 235);
+    assert.equal(s.archivedTopics.length, 63);
+    assert.equal(s.migration.migrationVersion, 4);
+    assert.equal(Object.keys(s.migration.groups).length, 39);
   });
 
   it("durum ve tarihler korunur", () => {
     reset();
     S.useAppStore.getState().importData(v1Backup());
-    const row = S.useAppStore.getState().topics.find((t: any) => t.id === S.V2_STATUS_REPAIR.id);
+    const row = S.useAppStore.getState().topics.find((t: any) => t.id === "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik Bileşikler");
     assert.equal(row.status, "Bitti");
     assert.equal(row.lastStudy, "2026-12-04");
     assert.equal(row.reviewDate, "2026-12-05");
@@ -69,14 +69,14 @@ describe("importData — v1 yedeği", () => {
   it("arşivde kalan 74 kayıt korunur", () => {
     reset();
     S.useAppStore.getState().importData(v1Backup());
-    assert.equal(S.useAppStore.getState().archivedTopics.length, 74);
+    assert.equal(S.useAppStore.getState().archivedTopics.length, 63);
   });
 });
 
 const REAL = process.env.NETDEFTER_BACKUP ?? "/workspace/project/netdefter-yedek-2026-12-08-migrated.json";
 
 describe("importData — gerçek kullanıcı yedeği (varsa)", () => {
-  it("gerçek v1 yedeği 243/47/74 ile kabul edilir", (t: any) => {
+  it("gerçek v1 yedeği 235/39/63 ile kabul edilir", (t: any) => {
     if (!existsSync(REAL)) {
       t.skip("gerçek yedek dosyası yok");
       return;
@@ -87,11 +87,11 @@ describe("importData — gerçek kullanıcı yedeği (varsa)", () => {
     assert.equal(res.ok, true, res.ok ? "" : res.error);
 
     const s = S.useAppStore.getState();
-    assert.equal(s.topics.length, 243);
-    assert.equal(s.archivedTopics.length, 74);
-    assert.equal(Object.keys(s.migration.groups).length, 47);
+    assert.equal(s.topics.length, 235);
+    assert.equal(s.archivedTopics.length, 63);
+    assert.equal(Object.keys(s.migration.groups).length, 39);
 
-    const row = s.topics.find((t: any) => t.id === S.V2_STATUS_REPAIR.id);
+    const row = s.topics.find((t: any) => t.id === "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik Bileşikler");
     assert.equal(row.status, "Bitti");
     assert.equal(row.lastStudy, "2026-12-04");
     assert.equal(row.reviewDate, "2026-12-05");

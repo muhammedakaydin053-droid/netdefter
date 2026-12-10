@@ -43,7 +43,50 @@ const VIDEO_MARK: Record<VideoEntry["type"], string> = {
   inside: " (satır içinde)",
   umbrella: " (şemsiye başlık)",
   unmatched: "",
+  topic: "",
 };
+
+/** Ana konu düzeyindeki videolar (`sınav|ders|konu` → video listesi). */
+const TOPIC_VIDEOS = new Map<string, VideoEntry[]>();
+for (const v of VIDEOS) {
+  if (v.type !== "topic" || !v.topicKey) continue;
+  const list = TOPIC_VIDEOS.get(v.topicKey);
+  if (list) list.push(v);
+  else TOPIC_VIDEOS.set(v.topicKey, [v]);
+}
+
+/**
+ * Tek video satırı — izlenme durumu video KİMLİĞİNE bağlıdır.
+ *
+ * Aynı video birden fazla satırda görünse de tek kayıt olduğu için bütün
+ * görünümler aynı durumu gösterir. Konu takibi alanlarına dokunmaz.
+ */
+function VideoChip({ video }: { video: VideoEntry }) {
+  const watchedAt = useAppStore((s) => s.watchedVideos[video.id]);
+  const toggleVideoWatched = useAppStore((s) => s.toggleVideoWatched);
+  const watched = !!watchedAt;
+  return (
+    <label
+      className="flex cursor-pointer items-center gap-1"
+      data-testid="video-item"
+      data-video-id={video.id}
+      data-watched={watched ? "1" : "0"}
+      title={watched ? `${video.note || video.sourceTitle} — izlendi (${watchedAt})` : video.note || video.sourceTitle}
+    >
+      <input
+        type="checkbox"
+        className="size-3 shrink-0 accent-emerald-600"
+        checked={watched}
+        aria-label={`${video.sourceTitle} izlendi`}
+        onChange={() => toggleVideoWatched(video.id)}
+      />
+      <span className={watched ? "text-subtle line-through opacity-60" : undefined}>
+        <span className="text-subtle">▶</span> {video.sourceTitle}
+        {VIDEO_MARK[video.type]}
+      </span>
+    </label>
+  );
+}
 
 function KonularPage() {
   const topics = useAppStore((s) => s.topics);
@@ -322,9 +365,8 @@ function KonularPage() {
             <td colSpan={17} className="px-3 pb-1.5 pt-1">
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
                 {videos.map((v) => (
-                  <li key={v.id} data-testid="video-item" data-video-id={v.id} title={v.note || v.sourceTitle}>
-                    <span className="text-subtle">▶</span> {v.sourceTitle}
-                    {VIDEO_MARK[v.type]}
+                  <li key={v.id}>
+                    <VideoChip video={v} />
                   </li>
                 ))}
               </ul>
@@ -431,6 +473,19 @@ function KonularPage() {
                     </button>
                   </td>
                 </tr>
+                {open && (TOPIC_VIDEOS.get(`${first.exam}|${first.subject}|${first.topic}`)?.length ?? 0) > 0 && (
+                  <tr className="border-t border-border/40 bg-surface" data-testid="topic-video-strip">
+                    <td colSpan={17} className="px-6 pb-1.5 pt-1">
+                      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
+                        {TOPIC_VIDEOS.get(`${first.exam}|${first.subject}|${first.topic}`)!.map((v) => (
+                          <li key={v.id}>
+                            <VideoChip video={v} />
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                  </tr>
+                )}
                 {open && g.items.map(renderRow)}
               </tbody>
             );

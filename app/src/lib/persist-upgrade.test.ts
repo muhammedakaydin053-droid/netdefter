@@ -71,18 +71,18 @@ function disk(): any {
 }
 
 describe("ilk açılış — bellek", () => {
-  it("243 satır, arşiv 74", () => {
-    assert.equal(memoryAfterFirst.topics.length, 243);
-    assert.equal(memoryAfterFirst.archivedTopics.length, 74);
+  it("235 satır, arşiv 63", () => {
+    assert.equal(memoryAfterFirst.topics.length, 235);
+    assert.equal(memoryAfterFirst.archivedTopics.length, 63);
   });
 
-  it("migrationVersion 2, journal 47 grup", () => {
-    assert.equal(memoryAfterFirst.migration.migrationVersion, 2);
-    assert.equal(Object.keys(memoryAfterFirst.migration.groups).length, 47);
+  it("migrationVersion 4, journal 39 grup", () => {
+    assert.equal(memoryAfterFirst.migration.migrationVersion, 4);
+    assert.equal(Object.keys(memoryAfterFirst.migration.groups).length, 39);
   });
 
   it("İnorganik Bitti, tarihler korunmuş", () => {
-    const row = memoryAfterFirst.topics.find((t: any) => t.id === first.mod.V2_STATUS_REPAIR.id);
+    const row = memoryAfterFirst.topics.find((t: any) => t.id === "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik Bileşikler");
     assert.equal(row.status, "Bitti");
     assert.equal(row.lastStudy, "2026-12-04");
     assert.equal(row.reviewDate, "2026-12-05");
@@ -90,25 +90,25 @@ describe("ilk açılış — bellek", () => {
 });
 
 describe("ilk açılış — localStorage'a yazılan kayıt", () => {
-  it("disk yeniden okunur ve migrationVersion 2", () => {
-    assert.equal(disk().migration.migrationVersion, 2);
+  it("disk yeniden okunur ve migrationVersion 4", () => {
+    assert.equal(disk().migration.migrationVersion, 4);
   });
 
-  it("diskte journal 47 grup", () => {
-    assert.equal(Object.keys(disk().migration.groups).length, 47);
+  it("diskte journal 39 grup", () => {
+    assert.equal(Object.keys(disk().migration.groups).length, 39);
   });
 
   it("diskte İnorganik Bitti, tarihler korunmuş", () => {
-    const row = disk().topics.find((t: any) => t.id === first.mod.V2_STATUS_REPAIR.id);
+    const row = disk().topics.find((t: any) => t.id === "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik Bileşikler");
     assert.ok(row, "diskte kayıt yok");
     assert.equal(row.status, "Bitti");
     assert.equal(row.lastStudy, "2026-12-04");
     assert.equal(row.reviewDate, "2026-12-05");
   });
 
-  it("diskte 243 satır, 74 arşiv", () => {
-    assert.equal(disk().topics.length, 243);
-    assert.equal(disk().archivedTopics.length, 74);
+  it("diskte 235 satır, 63 arşiv", () => {
+    assert.equal(disk().topics.length, 235);
+    assert.equal(disk().archivedTopics.length, 63);
   });
 
   it("bellek ve disk tutarlı", () => {
@@ -119,11 +119,11 @@ describe("ilk açılış — localStorage'a yazılan kayıt", () => {
 describe("ikinci açılış — yeni store örneği, aynı localStorage", () => {
   it("yeni örnek aynı veriyi yükler", () => {
     const s = second!.mod.useAppStore.getState();
-    assert.equal(s.topics.length, 243);
-    assert.equal(s.archivedTopics.length, 74);
-    assert.equal(s.migration.migrationVersion, 2);
-    assert.equal(Object.keys(s.migration.groups).length, 47);
-    const row = s.topics.find((t: any) => t.id === second!.mod.V2_STATUS_REPAIR.id);
+    assert.equal(s.topics.length, 235);
+    assert.equal(s.archivedTopics.length, 63);
+    assert.equal(s.migration.migrationVersion, 4);
+    assert.equal(Object.keys(s.migration.groups).length, 39);
+    const row = s.topics.find((t: any) => t.id === "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik Bileşikler");
     assert.equal(row.status, "Bitti");
   });
 

@@ -353,12 +353,13 @@
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Özel Üçgenler",
-    "subtopic": "Dik üçgen",
-    "mergedFrom": [
-      "Dik üçgen",
-      "İkizkenar üçgen",
-      "Eşkenar üçgen"
-    ]
+    "subtopic": "Dik Üçgen"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Özel Üçgenler",
+    "subtopic": "İkizkenar ve Eşkenar Üçgen"
   },
   {
     "exam": "TYT",
@@ -400,34 +401,43 @@
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Özel Dörtgenler",
-    "subtopic": "Paralelkenar",
-    "mergedFrom": [
-      "Paralelkenar",
-      "Dikdörtgen ve kare",
-      "Eşkenar dörtgen ve deltoid",
-      "Yamuk"
-    ]
+    "subtopic": "Yamuk, Paralelkenar, Eşkenar Dörtgen"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Özel Dörtgenler",
+    "subtopic": "Dikdörtgen, Kare, Deltoid"
   },
   {
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Çember ve Daire",
-    "subtopic": "Çemberde açı",
-    "mergedFrom": [
-      "Çemberde açı",
-      "Çemberde uzunluk",
-      "Dairede çevre ve alan"
-    ]
+    "subtopic": "Çemberde Açılar"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Çember ve Daire",
+    "subtopic": "Çemberde Uzunluk"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Çember ve Daire",
+    "subtopic": "Dairede Alan"
   },
   {
     "exam": "TYT",
     "subject": "Geometri",
     "topic": "Analitik Geometri",
-    "subtopic": "Noktanın analitiği",
-    "mergedFrom": [
-      "Noktanın analitiği",
-      "Doğrunun analitiği"
-    ]
+    "subtopic": "Noktanın Analitiği"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Geometri",
+    "topic": "Analitik Geometri",
+    "subtopic": "Doğrunun Analitiği"
   },
   {
     "exam": "TYT",
@@ -493,13 +503,7 @@
     "exam": "TYT",
     "subject": "Fizik",
     "topic": "Elektrik ve Manyetizma",
-    "subtopic": "Akım, potansiyel fark, direnç, Ohm yasası"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Fizik",
-    "topic": "Elektrik ve Manyetizma",
-    "subtopic": "Manyetik alan ve elektromıknatıs"
+    "subtopic": "Elektrik ve Manyetizma"
   },
   {
     "exam": "TYT",
@@ -538,21 +542,25 @@
     "exam": "TYT",
     "subject": "Kimya",
     "topic": "Atom ve Periyodik Sistem",
-    "subtopic": "Atomun yapısı ve modeller",
-    "mergedFrom": [
-      "Atomun yapısı ve modeller",
-      "Periyodik sistem ve periyodik özellikler"
-    ]
+    "subtopic": "Atomun Yapısı ve Modelleri"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Atom ve Periyodik Sistem",
+    "subtopic": "Periyodik Sistem"
   },
   {
     "exam": "TYT",
     "subject": "Kimya",
     "topic": "Kimyasal Türler Arası Etkileşimler",
-    "subtopic": "Güçlü etkileşimler (iyonik, kovalent, metalik)",
-    "mergedFrom": [
-      "Güçlü etkileşimler (iyonik, kovalent, metalik)",
-      "Zayıf etkileşimler (hidrojen bağı, van der Waals)"
-    ]
+    "subtopic": "Güçlü Etkileşimler"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Kimyasal Türler Arası Etkileşimler",
+    "subtopic": "Zayıf Etkileşimler"
   },
   {
     "exam": "TYT",
@@ -588,7 +596,13 @@
     "exam": "TYT",
     "subject": "Kimya",
     "topic": "Karışımlar",
-    "subtopic": "Homojen-heterojen karışımlar, çözeltiler, derişim"
+    "subtopic": "Çözeltiler"
+  },
+  {
+    "exam": "TYT",
+    "subject": "Kimya",
+    "topic": "Karışımlar",
+    "subtopic": "Karışımların Ayrıştırılması"
   },
   {
     "exam": "TYT",
@@ -612,85 +626,31 @@
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "İnorganik bileşikler (su, mineraller)"
+    "subtopic": "İnorganik Bileşikler"
   },
   {
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Karbonhidratlar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Lipitler (yağlar)"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Proteinler"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Enzimler"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Nükleik asitler (DNA, RNA)"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Vitaminler"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Hormonlar"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "ATP ve metabolizma"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Canlıların Temel Bileşenleri",
-    "subtopic": "Genel tekrar"
+    "subtopic": "Organik Bileşikler"
   },
   {
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Hücre",
-    "subtopic": "Hücre teorisi, prokaryot ve ökaryot"
+    "subtopic": "Sitoplazma ve Organeller"
   },
   {
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Hücre",
-    "subtopic": "Hücre zarından madde geçişi"
+    "subtopic": "Hücre Zarı"
   },
   {
     "exam": "TYT",
     "subject": "Biyoloji",
     "topic": "Hücre",
-    "subtopic": "Organeller"
-  },
-  {
-    "exam": "TYT",
-    "subject": "Biyoloji",
-    "topic": "Hücre",
-    "subtopic": "Çekirdek ve hücre iskeleti"
+    "subtopic": "Bilimsel Yöntem"
   },
   {
     "exam": "TYT",
@@ -1308,13 +1268,7 @@
     "exam": "AYT",
     "subject": "Fizik",
     "topic": "Tork ve Denge",
-    "subtopic": "Tork, ağırlık merkezi, denge şartları"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Tork ve Denge",
-    "subtopic": "Basit makineler"
+    "subtopic": "Tork, Denge ve Basit Makineler"
   },
   {
     "exam": "AYT",
@@ -1326,37 +1280,7 @@
     "exam": "AYT",
     "subject": "Fizik",
     "topic": "Dönme Hareketi",
-    "subtopic": "Dönerek öteleme hareketi"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Dönme Hareketi",
-    "subtopic": "Eylemsizlik momenti"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Dönme Hareketi",
-    "subtopic": "Dönme kinetik enerjisi"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Dönme Hareketi",
-    "subtopic": "Açısal momentum"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Dönme Hareketi",
-    "subtopic": "Açısal ivme"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Dönme Hareketi",
-    "subtopic": "Açısal momentumun korunumu"
+    "subtopic": "Dönme Hareketi"
   },
   {
     "exam": "AYT",
@@ -1374,13 +1298,7 @@
     "exam": "AYT",
     "subject": "Fizik",
     "topic": "Dalga Mekaniği",
-    "subtopic": "Girişim, kırınım, Doppler, standing wave"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Fizik",
-    "topic": "Dalga Mekaniği",
-    "subtopic": "Elektromanyetik dalgalar"
+    "subtopic": "Dalga Mekaniği"
   },
   {
     "exam": "AYT",
@@ -1442,11 +1360,13 @@
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Sıvı Çözeltiler",
-    "subtopic": "Derişim birimleri",
-    "mergedFrom": [
-      "Derişim birimleri",
-      "Çözünürlük, koligatif özellikler"
-    ]
+    "subtopic": "Çözelti ve Derişim"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Kimya",
+    "topic": "Sıvı Çözeltiler",
+    "subtopic": "Çözünürlük"
   },
   {
     "exam": "AYT",
@@ -1464,19 +1384,19 @@
     "exam": "AYT",
     "subject": "Kimya",
     "topic": "Kimyasal Denge",
-    "subtopic": "Denge sabiti, Le Chatelier"
+    "subtopic": "Kimyasal Denge"
   },
   {
     "exam": "AYT",
     "subject": "Kimya",
-    "topic": "Çözünürlük Dengesi",
-    "subtopic": "Kçç, ortak iyon"
+    "topic": "Kimyasal Denge",
+    "subtopic": "Asit-Baz Dengesi"
   },
   {
     "exam": "AYT",
     "subject": "Kimya",
-    "topic": "Asit-Baz Dengesi",
-    "subtopic": "Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+    "topic": "Kimyasal Denge",
+    "subtopic": "Çözünürlük Dengesi"
   },
   {
     "exam": "AYT",
@@ -1562,11 +1482,13 @@
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Dolaşım ve Bağışıklık",
-    "subtopic": "Kalp, damar, kan",
-    "mergedFrom": [
-      "Kalp, damar, kan",
-      "Lenf, bağışıklık"
-    ]
+    "subtopic": "Dolaşım Sistemi"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Dolaşım ve Bağışıklık",
+    "subtopic": "Bağışıklık Sistemi"
   },
   {
     "exam": "AYT",
@@ -1620,54 +1542,48 @@
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Canlılık ve Enerji",
-    "subtopic": "ATP, metabolizma"
+    "subtopic": "Canlılık ve Enerji"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Canlılık ve Enerji",
-    "subtopic": "Hücresel solunum"
+    "subtopic": "Fotosentez-Kemosentez"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Canlılık ve Enerji",
-    "subtopic": "Fotosentez"
+    "subtopic": "Fermantasyon"
+  },
+  {
+    "exam": "AYT",
+    "subject": "Biyoloji",
+    "topic": "Canlılık ve Enerji",
+    "subtopic": "Hücresel Solunum"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitkisel dokular"
+    "subtopic": "Bitkilerin Yapısı"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitki organları"
+    "subtopic": "Bitki Hormonları ve Hareket"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
-    "subtopic": "Madde taşınması"
+    "subtopic": "Madde Taşınması"
   },
   {
     "exam": "AYT",
     "subject": "Biyoloji",
     "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitkisel hormonlar"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Biyoloji",
-    "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitkide hareket"
-  },
-  {
-    "exam": "AYT",
-    "subject": "Biyoloji",
-    "topic": "Bitki Biyolojisi",
-    "subtopic": "Bitkilerde eşeyli üreme"
+    "subtopic": "Bitkilerde Eşeyli Üreme"
   }
 ]

@@ -143,8 +143,9 @@ export const DISTRIBUTION: DistRow[] = [
   { exam: "AYT", subject: "Kimya", topic: "Sıvı Çözeltiler", counts: [null, 1, 2, 2, 2, 2, 2, 1, null] },
   { exam: "AYT", subject: "Kimya", topic: "Kimyasal Tepkimelerde Enerji", counts: [null, 1, 1, 1, 1, 1, 1, 1, null] },
   { exam: "AYT", subject: "Kimya", topic: "Kimyasal Tepkimelerde Hız", counts: [null, 2, 1, 1, 1, null, 1, 1, null] },
-  { exam: "AYT", subject: "Kimya", topic: "Kimyasal Denge", counts: [null, null, null, 1, 1, 1, 1, 1, null] },
-  { exam: "AYT", subject: "Kimya", topic: "Asit-Baz Dengesi", counts: [null, 2, 1, 1, 1, 1, 1, 1, null] },
+  // v4: "Asit-Baz Dengesi" ayrı konu olmaktan çıkıp "Kimyasal Denge" alt konusu
+  // oldu; yıl bazlı soru sayıları toplanarak tek satıra indirildi.
+  { exam: "AYT", subject: "Kimya", topic: "Kimyasal Denge", counts: [null, 2, 1, 2, 2, 2, 2, 2, null] },
   { exam: "AYT", subject: "Kimya", topic: "Kimya ve Elektrik", counts: [null, 2, 3, 4, 2, 3, 2, 2, null] },
   { exam: "AYT", subject: "Kimya", topic: "Organik Kimyaya Giriş", counts: [null, 2, 1, 1, 1, 1, 1, 2, null] },
   { exam: "AYT", subject: "Kimya", topic: "Hidrokarbonlar", counts: [null, 1, 2, 1, null, null, 1, 1, null] },

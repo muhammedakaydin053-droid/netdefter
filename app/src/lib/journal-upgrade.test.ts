@@ -72,9 +72,11 @@ function topic(id: string, status: string) {
 }
 
 describe("upgradeStateV1ToV2", () => {
-  it("MIGRATION_VERSION 2 ve 6 emekli grup tanımlı", () => {
-    assert.equal(S.MIGRATION_VERSION, 2);
+  it("MIGRATION_VERSION 4, 6 + 1 + 7 emekli grup tanımlı", () => {
+    assert.equal(S.MIGRATION_VERSION, 4);
     assert.equal(S.RETIRED_MERGED_GROUPS.length, 6);
+    assert.equal(S.RETIRED_MERGED_GROUPS_V3.length, 1);
+    assert.equal(S.RETIRED_MERGED_GROUPS_V4.length, 7);
   });
 
   it("53 gruptan 6 emekliyi düşürür, 47 bırakır", () => {
@@ -124,9 +126,43 @@ describe("upgradeStateV1ToV2", () => {
 
   it("journal yoksa veya sürüm bilinmiyorsa dokunmaz", () => {
     assert.equal(S.upgradeStateV1ToV2({}).upgraded, false);
-    const v3 = { migrationVersion: 3, groups: {} };
-    const out = S.upgradeStateV1ToV2({ migration: v3 });
+    const unknown = { migrationVersion: 4, groups: {} };
+    const out = S.upgradeStateV1ToV2({ migration: unknown });
     assert.equal(out.upgraded, false);
+    assert.equal(out.state.migration.migrationVersion, 4);
+  });
+});
+
+describe("upgradeStateV2ToV3", () => {
+  const v2Journal = () => {
+    const groups: Record<string, unknown> = {};
+    for (let i = 1; i <= 45; i++) groups[`Test|Ders|Konu ${i}|Alt ${i}`] = group(`Test|Ders|Konu ${i}|Alt ${i}`);
+    for (const id of S.RETIRED_MERGED_GROUPS_V3) groups[id] = group(id);
+    return { migrationVersion: 2, groups };
+  };
+
+  it("Dolaşım grubunu düşürür, sürümü 3 yapar", () => {
+    const out = S.upgradeStateV2ToV3({ migration: v2Journal(), topics: [] });
+    assert.equal(out.upgraded, true);
     assert.equal(out.state.migration.migrationVersion, 3);
+    assert.equal(Object.keys(out.state.migration.groups).length, 45);
+    for (const id of S.RETIRED_MERGED_GROUPS_V3) {
+      assert.equal(id in out.state.migration.groups, false, `emekli grup kaldı: ${id}`);
+    }
+  });
+
+  it("idempotenttir: v3 journal'a dokunmaz", () => {
+    const once = S.upgradeStateV2ToV3({ migration: v2Journal(), topics: [] });
+    const twice = S.upgradeStateV2ToV3(once.state);
+    assert.equal(twice.upgraded, false);
+    assert.deepEqual(twice.state.migration, once.state.migration);
+  });
+
+  it("journal yoksa dokunmaz; girdiyi mutasyona uğratmaz", () => {
+    assert.equal(S.upgradeStateV2ToV3({}).upgraded, false);
+    const journal = v2Journal();
+    const before = JSON.stringify(journal);
+    S.upgradeStateV2ToV3({ migration: journal, topics: [] });
+    assert.equal(JSON.stringify(journal), before, "girdi journal değişti");
   });
 });

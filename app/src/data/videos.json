@@ -537,9 +537,10 @@
    "sourceTitle": "Olasılık",
    "exam": "TYT",
    "subject": "Matematik",
-   "type": "direct",
+   "type": "shared",
    "rowIds": [
-    "TYT|Matematik|Olasılık|Basit olayların olasılığı"
+    "TYT|Matematik|Olasılık|Basit olayların olasılığı",
+    "AYT|Matematik|Olasılık|Koşullu olasılık, bağımlı-bağımsız olaylar"
    ],
    "note": ""
   },
@@ -597,8 +598,7 @@
    "subject": "Geometri",
    "type": "direct",
    "rowIds": [
-    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
-    "AYT|Geometri|Üçgenler|Eşlik"
+    "TYT|Geometri|Özel Üçgenler|Dik Üçgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -609,8 +609,7 @@
    "subject": "Geometri",
    "type": "shared",
    "rowIds": [
-    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
-    "AYT|Geometri|Üçgenler|Eşlik"
+    "TYT|Geometri|Özel Üçgenler|Dik Üçgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -633,8 +632,7 @@
    "subject": "Geometri",
    "type": "shared",
    "rowIds": [
-    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
-    "AYT|Geometri|Üçgenler|Eşlik"
+    "TYT|Geometri|Özel Üçgenler|Dik Üçgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -645,8 +643,7 @@
    "subject": "Geometri",
    "type": "shared",
    "rowIds": [
-    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
-    "AYT|Geometri|Üçgenler|Eşlik"
+    "TYT|Geometri|Özel Üçgenler|İkizkenar ve Eşkenar Üçgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -657,8 +654,7 @@
    "subject": "Geometri",
    "type": "shared",
    "rowIds": [
-    "TYT|Geometri|Özel Üçgenler|Dik üçgen",
-    "AYT|Geometri|Üçgenler|Eşlik"
+    "TYT|Geometri|Özel Üçgenler|İkizkenar ve Eşkenar Üçgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -908,10 +904,10 @@
    "sourceTitle": "Dörtgenler",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "partial",
+   "type": "shared",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen",
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -922,8 +918,8 @@
    "subject": "Geometri",
    "type": "shared",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen",
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -932,10 +928,9 @@
    "sourceTitle": "Paralelkenar Tanımı",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -944,10 +939,9 @@
    "sourceTitle": "Paralel Kenar Özellikleri",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -956,10 +950,9 @@
    "sourceTitle": "Paralel Kenarda Alan",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -970,8 +963,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -982,8 +974,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -994,8 +985,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1006,8 +996,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1018,8 +1007,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1030,8 +1018,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1042,8 +1029,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1054,8 +1040,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1066,8 +1051,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1078,8 +1062,7 @@
    "subject": "Geometri",
    "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
-    "AYT|Geometri|Özel Dörtgenler|Paralelkenar, dikdörtgen, kare"
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1148,10 +1131,9 @@
    "sourceTitle": "Çember Tanımı",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Açılar"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1160,10 +1142,9 @@
    "sourceTitle": "Çemberde Açı",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Açılar"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1172,10 +1153,9 @@
    "sourceTitle": "Çemberde Açı Sonuçları",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Açılar"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1184,10 +1164,9 @@
    "sourceTitle": "Teğet Kiriş Açı",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Açılar"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1196,10 +1175,9 @@
    "sourceTitle": "Çemberde İç ve Dış Açı",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Açılar"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1208,10 +1186,9 @@
    "sourceTitle": "Kirişler Dörtgeni",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Açılar"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1220,10 +1197,9 @@
    "sourceTitle": "Çemberde Uzunluk",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Uzunluk"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1232,10 +1208,9 @@
    "sourceTitle": "Çemberde Uzunluk (Dik Üçgen Yardımıyla)",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Uzunluk"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1244,10 +1219,9 @@
    "sourceTitle": "Çemberin Çevresi ve Yay Uzunluğu",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Uzunluk"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1256,10 +1230,9 @@
    "sourceTitle": "Dairede Alan",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Dairede Alan"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1268,10 +1241,9 @@
    "sourceTitle": "Daire Parçasının Alanı",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Dairede Alan"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1280,10 +1252,9 @@
    "sourceTitle": "Alan Taşıma",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Dairede Alan"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1292,10 +1263,9 @@
    "sourceTitle": "Çember ve Dairede Benzerlik",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Çemberde Uzunluk"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1304,10 +1274,9 @@
    "sourceTitle": "Daire Halkasının Alanı",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Çember ve Daire|Çemberde açı",
-    "AYT|Geometri|Çember ve Daire|Çemberde açılar"
+    "TYT|Geometri|Çember ve Daire|Dairede Alan"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1318,8 +1287,7 @@
    "subject": "Geometri",
    "type": "direct",
    "rowIds": [
-    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
-    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+    "TYT|Geometri|Analitik Geometri|Noktanın Analitiği"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1328,10 +1296,9 @@
    "sourceTitle": "Doğru Analitiği",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
-    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+    "TYT|Geometri|Analitik Geometri|Doğrunun Analitiği"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1340,10 +1307,9 @@
    "sourceTitle": "Noktanın Simetriği",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
-    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+    "TYT|Geometri|Analitik Geometri|Noktanın Analitiği"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1352,10 +1318,9 @@
    "sourceTitle": "Doğrunun Simetriği",
    "exam": "TYT",
    "subject": "Geometri",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
-    "AYT|Geometri|Analitik Geometri|Doğrunun analitik incelenmesi"
+    "TYT|Geometri|Analitik Geometri|Doğrunun Analitiği"
    ],
    "note": "TYT-AYT ortak bağ."
   },
@@ -1485,9 +1450,9 @@
    "sourceTitle": "Elektrik Akımı",
    "exam": "TYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "TYT|Fizik|Elektrik ve Manyetizma|Akım, potansiyel fark, direnç, Ohm yasası"
+    "TYT|Fizik|Elektrik ve Manyetizma|Elektrik ve Manyetizma"
    ],
    "note": ""
   },
@@ -1496,9 +1461,9 @@
    "sourceTitle": "Elektrik Devreleri",
    "exam": "TYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Fizik|Elektrik ve Manyetizma|Akım, potansiyel fark, direnç, Ohm yasası"
+    "TYT|Fizik|Elektrik ve Manyetizma|Elektrik ve Manyetizma"
    ],
    "note": ""
   },
@@ -1507,9 +1472,9 @@
    "sourceTitle": "Elektriksel Güç ve Lambalar",
    "exam": "TYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Fizik|Elektrik ve Manyetizma|Akım, potansiyel fark, direnç, Ohm yasası"
+    "TYT|Fizik|Elektrik ve Manyetizma|Elektrik ve Manyetizma"
    ],
    "note": ""
   },
@@ -1518,9 +1483,9 @@
    "sourceTitle": "Manyetizma",
    "exam": "TYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "TYT|Fizik|Elektrik ve Manyetizma|Manyetik alan ve elektromıknatıs"
+    "TYT|Fizik|Elektrik ve Manyetizma|Elektrik ve Manyetizma"
    ],
    "note": ""
   },
@@ -1641,7 +1606,7 @@
    "subject": "Kimya",
    "type": "direct",
    "rowIds": [
-    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun Yapısı ve Modelleri"
    ],
    "note": ""
   },
@@ -1652,7 +1617,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun Yapısı ve Modelleri"
    ],
    "note": ""
   },
@@ -1661,9 +1626,9 @@
    "sourceTitle": "Periyodik Sistem",
    "exam": "TYT",
    "subject": "Kimya",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+    "TYT|Kimya|Atom ve Periyodik Sistem|Periyodik Sistem"
    ],
    "note": ""
   },
@@ -1674,7 +1639,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+    "TYT|Kimya|Atom ve Periyodik Sistem|Periyodik Sistem"
    ],
    "note": ""
   },
@@ -1685,7 +1650,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller"
+    "TYT|Kimya|Atom ve Periyodik Sistem|Periyodik Sistem"
    ],
    "note": ""
   },
@@ -1694,9 +1659,10 @@
    "sourceTitle": "Kimyasal Türler Arası Etkileşimler",
    "exam": "TYT",
    "subject": "Kimya",
-   "type": "direct",
+   "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü Etkileşimler",
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Zayıf Etkileşimler"
    ],
    "note": ""
   },
@@ -1705,9 +1671,9 @@
    "sourceTitle": "Güçlü Etkileşimler",
    "exam": "TYT",
    "subject": "Kimya",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü Etkileşimler"
    ],
    "note": ""
   },
@@ -1718,7 +1684,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü Etkileşimler"
    ],
    "note": ""
   },
@@ -1729,7 +1695,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü Etkileşimler"
    ],
    "note": ""
   },
@@ -1738,9 +1704,9 @@
    "sourceTitle": "Zayıf Etkileşimler",
    "exam": "TYT",
    "subject": "Kimya",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)"
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Zayıf Etkileşimler"
    ],
    "note": ""
   },
@@ -1881,7 +1847,8 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+    "TYT|Kimya|Karışımlar|Çözeltiler",
+    "TYT|Kimya|Karışımlar|Karışımların Ayrıştırılması"
    ],
    "note": ""
   },
@@ -1892,7 +1859,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+    "TYT|Kimya|Karışımlar|Çözeltiler"
    ],
    "note": ""
   },
@@ -1903,7 +1870,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+    "TYT|Kimya|Karışımlar|Çözeltiler"
    ],
    "note": ""
   },
@@ -1914,7 +1881,7 @@
    "subject": "Kimya",
    "type": "partial",
    "rowIds": [
-    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+    "TYT|Kimya|Karışımlar|Çözeltiler"
    ],
    "note": "Kullanıcı kararı: Karışımlar"
   },
@@ -1925,7 +1892,7 @@
    "subject": "Kimya",
    "type": "partial",
    "rowIds": [
-    "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim"
+    "TYT|Kimya|Karışımlar|Karışımların Ayrıştırılması"
    ],
    "note": ""
   },
@@ -1989,9 +1956,9 @@
    "sourceTitle": "İnorganik Bileşikler",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik bileşikler (su, mineraller)"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik Bileşikler"
    ],
    "note": ""
   },
@@ -2000,9 +1967,9 @@
    "sourceTitle": "Karbohidratlar",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Karbonhidratlar"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": ""
   },
@@ -2011,9 +1978,9 @@
    "sourceTitle": "Lipitler(Yağlar)",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Lipitler (yağlar)"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": ""
   },
@@ -2022,9 +1989,9 @@
    "sourceTitle": "Proteinler",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Proteinler"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": ""
   },
@@ -2033,9 +2000,9 @@
    "sourceTitle": "Hormonlar",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Hormonlar"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": ""
   },
@@ -2044,9 +2011,9 @@
    "sourceTitle": "Vitaminler",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Vitaminler"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": ""
   },
@@ -2055,9 +2022,9 @@
    "sourceTitle": "Enzimler",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Enzimler"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": ""
   },
@@ -2066,9 +2033,9 @@
    "sourceTitle": "Enzimleri Etkileyen Faktörler",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Enzimler"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": ""
   },
@@ -2079,7 +2046,7 @@
    "subject": "Biyoloji",
    "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Nükleik asitler (DNA, RNA)"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
   },
@@ -2090,7 +2057,7 @@
    "subject": "Biyoloji",
    "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Nükleik asitler (DNA, RNA)"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
   },
@@ -2101,7 +2068,7 @@
    "subject": "Biyoloji",
    "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Nükleik asitler (DNA, RNA)"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
   },
@@ -2112,7 +2079,7 @@
    "subject": "Biyoloji",
    "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|ATP ve metabolizma"
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler"
    ],
    "note": "Kullanıcı kararı: TYT Temel Bileşenler bağlamında; AYT satırlarına taşınmaz"
   },
@@ -2121,11 +2088,10 @@
    "sourceTitle": "Canlıların Temel Bileşenleri Full Tekrar",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
-   "rowIds": [
-    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Genel tekrar"
-   ],
-   "note": ""
+   "type": "topic",
+   "rowIds": [],
+   "note": "",
+   "topicKey": "TYT|Biyoloji|Canlıların Temel Bileşenleri"
   },
   {
    "id": "v188",
@@ -2134,7 +2100,7 @@
    "subject": "Biyoloji",
    "type": "direct",
    "rowIds": [
-    "TYT|Biyoloji|Hücre|Hücre teorisi, prokaryot ve ökaryot"
+    "TYT|Biyoloji|Hücre|Hücre Zarı"
    ],
    "note": ""
   },
@@ -2143,9 +2109,9 @@
    "sourceTitle": "Madde Geçişleri Pasif Taşıma",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Hücre|Hücre zarından madde geçişi"
+    "TYT|Biyoloji|Hücre|Hücre Zarı"
    ],
    "note": ""
   },
@@ -2154,9 +2120,9 @@
    "sourceTitle": "Madde Geçişleri Aktif Taşıma , Endositoz, Ekzositoz",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Hücre|Hücre zarından madde geçişi"
+    "TYT|Biyoloji|Hücre|Hücre Zarı"
    ],
    "note": ""
   },
@@ -2165,9 +2131,9 @@
    "sourceTitle": "Ribozom Sentrozom",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Hücre|Organeller"
+    "TYT|Biyoloji|Hücre|Sitoplazma ve Organeller"
    ],
    "note": ""
   },
@@ -2176,9 +2142,9 @@
    "sourceTitle": "Tek Zarlı Organeller",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Hücre|Organeller"
+    "TYT|Biyoloji|Hücre|Sitoplazma ve Organeller"
    ],
    "note": ""
   },
@@ -2187,9 +2153,9 @@
    "sourceTitle": "Çift Zarlı Organeller",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Hücre|Organeller"
+    "TYT|Biyoloji|Hücre|Sitoplazma ve Organeller"
    ],
    "note": ""
   },
@@ -2198,9 +2164,9 @@
    "sourceTitle": "Çekirdek Hücre İskeleti",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "TYT|Biyoloji|Hücre|Çekirdek ve hücre iskeleti"
+    "TYT|Biyoloji|Hücre|Sitoplazma ve Organeller"
    ],
    "note": ""
   },
@@ -2209,8 +2175,10 @@
    "sourceTitle": "Bilimsel Yöntem",
    "exam": "TYT",
    "subject": "Biyoloji",
-   "type": "unmatched",
-   "rowIds": [],
+   "type": "direct",
+   "rowIds": [
+    "TYT|Biyoloji|Hücre|Bilimsel Yöntem"
+   ],
    "note": ""
   },
   {
@@ -3628,10 +3596,9 @@
    "sourceTitle": "Tork",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Tork ve Denge|Tork, ağırlık merkezi, denge şartları",
-    "AYT|Fizik|Tork ve Denge|Basit makineler"
+    "AYT|Fizik|Tork ve Denge|Tork, Denge ve Basit Makineler"
    ],
    "note": ""
   },
@@ -3640,10 +3607,9 @@
    "sourceTitle": "Denge",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Tork ve Denge|Tork, ağırlık merkezi, denge şartları",
-    "AYT|Fizik|Tork ve Denge|Basit makineler"
+    "AYT|Fizik|Tork ve Denge|Tork, Denge ve Basit Makineler"
    ],
    "note": ""
   },
@@ -3652,10 +3618,9 @@
    "sourceTitle": "Kütle ve Ağırlık Merkezi",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Tork ve Denge|Tork, ağırlık merkezi, denge şartları",
-    "AYT|Fizik|Tork ve Denge|Basit makineler"
+    "AYT|Fizik|Tork ve Denge|Tork, Denge ve Basit Makineler"
    ],
    "note": ""
   },
@@ -3664,9 +3629,9 @@
    "sourceTitle": "Basit Makineler",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Tork ve Denge|Basit makineler"
+    "AYT|Fizik|Tork ve Denge|Tork, Denge ve Basit Makineler"
    ],
    "note": ""
   },
@@ -3686,9 +3651,9 @@
    "sourceTitle": "Dönerek Öteleme Hareketi",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dönme Hareketi|Dönerek öteleme hareketi"
+    "AYT|Fizik|Dönme Hareketi|Dönme Hareketi"
    ],
    "note": ""
   },
@@ -3697,9 +3662,9 @@
    "sourceTitle": "Eylemsizlik Momenti",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dönme Hareketi|Eylemsizlik momenti"
+    "AYT|Fizik|Dönme Hareketi|Dönme Hareketi"
    ],
    "note": ""
   },
@@ -3708,9 +3673,9 @@
    "sourceTitle": "Dönme Kinetik Enerjisi",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dönme Hareketi|Dönme kinetik enerjisi"
+    "AYT|Fizik|Dönme Hareketi|Dönme Hareketi"
    ],
    "note": ""
   },
@@ -3719,10 +3684,9 @@
    "sourceTitle": "Açısal Momentum",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dönme Hareketi|Açısal momentum",
-    "AYT|Fizik|Dönme Hareketi|Açısal momentumun korunumu"
+    "AYT|Fizik|Dönme Hareketi|Dönme Hareketi"
    ],
    "note": ""
   },
@@ -3731,9 +3695,9 @@
    "sourceTitle": "Açısal İvme",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dönme Hareketi|Açısal ivme"
+    "AYT|Fizik|Dönme Hareketi|Dönme Hareketi"
    ],
    "note": ""
   },
@@ -3742,9 +3706,9 @@
    "sourceTitle": "Açısal Momentumun Korunumu",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dönme Hareketi|Açısal momentumun korunumu"
+    "AYT|Fizik|Dönme Hareketi|Dönme Hareketi"
    ],
    "note": ""
   },
@@ -3797,10 +3761,9 @@
    "sourceTitle": "Su Dalgalarında Kırınım",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
-    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+    "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği"
    ],
    "note": ""
   },
@@ -3809,10 +3772,9 @@
    "sourceTitle": "Su Dalgalarında Girişim",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
-    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+    "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği"
    ],
    "note": ""
   },
@@ -3821,10 +3783,9 @@
    "sourceTitle": "Işığın Çift Yarıkta Girişimi",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
-    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+    "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği"
    ],
    "note": ""
   },
@@ -3833,10 +3794,9 @@
    "sourceTitle": "Işığın Tek Yarıkta Kırınımı",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
-    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+    "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği"
    ],
    "note": ""
   },
@@ -3845,10 +3805,9 @@
    "sourceTitle": "Doppler Olayı",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave",
-    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+    "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği"
    ],
    "note": ""
   },
@@ -4022,9 +3981,9 @@
    "sourceTitle": "Elektromanyetik  Dalgalar",
    "exam": "AYT",
    "subject": "Fizik",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar"
+    "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği"
    ],
    "note": ""
   },
@@ -4319,7 +4278,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim"
    ],
    "note": ""
   },
@@ -4328,9 +4287,9 @@
    "sourceTitle": "Derişim Birimleri",
    "exam": "AYT",
    "subject": "Kimya",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim"
    ],
    "note": ""
   },
@@ -4341,7 +4300,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim"
    ],
    "note": ""
   },
@@ -4352,7 +4311,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim"
    ],
    "note": ""
   },
@@ -4363,7 +4322,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim"
    ],
    "note": ""
   },
@@ -4374,7 +4333,7 @@
    "subject": "Kimya",
    "type": "partial",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim"
    ],
    "note": "Kullanıcı kararı: Sıvı Çözeltiler"
   },
@@ -4385,7 +4344,7 @@
    "subject": "Kimya",
    "type": "partial",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim"
    ],
    "note": ""
   },
@@ -4394,9 +4353,9 @@
    "sourceTitle": "Çözünürlük",
    "exam": "AYT",
    "subject": "Kimya",
-   "type": "partial",
+   "type": "direct",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözünürlük"
    ],
    "note": "Çözünürlük temel kavramı; Kçç satırından farklı"
   },
@@ -4407,7 +4366,7 @@
    "subject": "Kimya",
    "type": "partial",
    "rowIds": [
-    "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri"
+    "AYT|Kimya|Sıvı Çözeltiler|Çözünürlük"
    ],
    "note": "Çözünürlük temel kavramı"
   },
@@ -4493,9 +4452,9 @@
    "sourceTitle": "Kimyasal Denge",
    "exam": "AYT",
    "subject": "Kimya",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+    "AYT|Kimya|Kimyasal Denge|Kimyasal Denge"
    ],
    "note": ""
   },
@@ -4506,7 +4465,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+    "AYT|Kimya|Kimyasal Denge|Kimyasal Denge"
    ],
    "note": ""
   },
@@ -4517,7 +4476,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+    "AYT|Kimya|Kimyasal Denge|Kimyasal Denge"
    ],
    "note": ""
   },
@@ -4528,7 +4487,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier"
+    "AYT|Kimya|Kimyasal Denge|Kimyasal Denge"
    ],
    "note": ""
   },
@@ -4539,7 +4498,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+    "AYT|Kimya|Kimyasal Denge|Asit-Baz Dengesi"
    ],
    "note": ""
   },
@@ -4550,7 +4509,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+    "AYT|Kimya|Kimyasal Denge|Asit-Baz Dengesi"
    ],
    "note": ""
   },
@@ -4561,7 +4520,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+    "AYT|Kimya|Kimyasal Denge|Asit-Baz Dengesi"
    ],
    "note": ""
   },
@@ -4572,7 +4531,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+    "AYT|Kimya|Kimyasal Denge|Asit-Baz Dengesi"
    ],
    "note": ""
   },
@@ -4583,7 +4542,7 @@
    "subject": "Kimya",
    "type": "shared",
    "rowIds": [
-    "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)"
+    "AYT|Kimya|Kimyasal Denge|Asit-Baz Dengesi"
    ],
    "note": ""
   },
@@ -4594,7 +4553,7 @@
    "subject": "Kimya",
    "type": "direct",
    "rowIds": [
-    "AYT|Kimya|Çözünürlük Dengesi|Kçç, ortak iyon"
+    "AYT|Kimya|Kimyasal Denge|Çözünürlük Dengesi"
    ],
    "note": ""
   },
@@ -4955,9 +4914,9 @@
    "sourceTitle": "Kalp",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Dolaşım Sistemi"
    ],
    "note": ""
   },
@@ -4966,9 +4925,9 @@
    "sourceTitle": "Atar Toplar Kılcal Damar Kan Dolaşımı",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Dolaşım Sistemi"
    ],
    "note": ""
   },
@@ -4977,9 +4936,9 @@
    "sourceTitle": "Kan Yapısı ve Lenf Dolaşımı",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Dolaşım Sistemi"
    ],
    "note": ""
   },
@@ -4988,9 +4947,9 @@
    "sourceTitle": "Bağışıklık Sistemi",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan"
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Bağışıklık Sistemi"
    ],
    "note": ""
   },
@@ -5138,7 +5097,8 @@
    "subject": "Biyoloji",
    "type": "shared",
    "rowIds": [
-    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+    "AYT|Biyoloji|Canlılık ve Enerji|Canlılık ve Enerji",
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel Solunum"
    ],
    "note": ""
   },
@@ -5147,9 +5107,9 @@
    "sourceTitle": "Glikoliz - Son Ürün Evresi",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel Solunum"
    ],
    "note": ""
   },
@@ -5158,9 +5118,9 @@
    "sourceTitle": "Krebs Döngüsü (Sitrik Asit Döngüsü)",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel Solunum"
    ],
    "note": ""
   },
@@ -5171,7 +5131,8 @@
    "subject": "Biyoloji",
    "type": "shared",
    "rowIds": [
-    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum"
+    "AYT|Biyoloji|Canlılık ve Enerji|Fermantasyon",
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel Solunum"
    ],
    "note": ""
   },
@@ -5180,9 +5141,9 @@
    "sourceTitle": "Fotosentez Özet",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez"
+    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez-Kemosentez"
    ],
    "note": ""
   },
@@ -5191,9 +5152,9 @@
    "sourceTitle": "Fotosentez Evreleri",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez"
+    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez-Kemosentez"
    ],
    "note": ""
   },
@@ -5202,9 +5163,9 @@
    "sourceTitle": "Fotosentez Kemosentez",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez"
+    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez-Kemosentez"
    ],
    "note": ""
   },
@@ -5213,9 +5174,9 @@
    "sourceTitle": "Bitkisel Dokular",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel dokular"
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerin Yapısı"
    ],
    "note": ""
   },
@@ -5224,9 +5185,9 @@
    "sourceTitle": "Bitki Organlar",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Bitki Biyolojisi|Bitki organları"
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerin Yapısı"
    ],
    "note": ""
   },
@@ -5235,9 +5196,9 @@
    "sourceTitle": "Bitkide Taşıma",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "AYT|Biyoloji|Bitki Biyolojisi|Madde taşınması"
+    "AYT|Biyoloji|Bitki Biyolojisi|Madde Taşınması"
    ],
    "note": ""
   },
@@ -5246,9 +5207,9 @@
    "sourceTitle": "Bitkisel Hormonlar",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel hormonlar"
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitki Hormonları ve Hareket"
    ],
    "note": ""
   },
@@ -5257,9 +5218,9 @@
    "sourceTitle": "Bitkide Hareket",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "direct",
+   "type": "partial",
    "rowIds": [
-    "AYT|Biyoloji|Bitki Biyolojisi|Bitkide hareket"
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitki Hormonları ve Hareket"
    ],
    "note": ""
   },
@@ -5268,9 +5229,9 @@
    "sourceTitle": "Bitkide Üreme ve Gelişme",
    "exam": "AYT",
    "subject": "Biyoloji",
-   "type": "shared",
+   "type": "direct",
    "rowIds": [
-    "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerde eşeyli üreme"
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerde Eşeyli Üreme"
    ],
    "note": ""
   },

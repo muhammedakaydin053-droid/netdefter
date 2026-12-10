@@ -52,9 +52,17 @@ version; `ARSIV-BILGISI.txt` records the source commit and the SHA-256.
   `"2027-06-19"` (TYT, Cumartesi) and `programStart` `"2026-11-27"` (Cuma). The whole
   plan engine reads these; do not hardcode a different date elsewhere.
 - **Curriculum is the single source of truth for topics.** `src/data/curriculum.json`
-  (283 records) is ordered per subject, and `src/data/sequence.ts` derives study
-  order from that file order. Adding a topic means appending to the right
-  `exam|subject` block so `orderIndex` stays meaningful.
+  (235 records / 188 topics) is ordered per subject, and `src/data/sequence.ts`
+  derives study order from that file order. Adding a topic means appending to the
+  right `exam|subject` block so `orderIndex` stays meaningful.
+- **Splitting a merged row means retiring its journal group.** `mergedFrom` marks
+  an approved merge group; `store.ts checkedMergedGroups()` fails closed on a
+  count mismatch (39 groups / 99 sources). When a merged row is split into named
+  rows, add its id to `RETIRED_MERGED_GROUPS_V<n>`, bump `MIGRATION_VERSION`,
+  add an `upgradeStateV<n-1>ToV<n>`, and map every old id (canonical **and**
+  `mergedFrom` sources still sitting in the archive) in `ROW_REMAP_V<n>` — plus
+  `SPLIT_SEEDS_V<n>` when one old row becomes several. Otherwise an existing
+  v3 journal is rejected on import and the old data falls back to the archive.
 - **Phase math lives in `src/data/timeline.ts`** and is pure (no `@/` imports,
   no JSON) so `node --test` can load it directly. `sequence.ts` re-exports it.
   Five phases; the last 14 days never open new topics. Keep the math there —
@@ -355,3 +363,22 @@ Faz 5D'nin kök nedeni: `reviewDate` yalnız BOŞSA yazılıyordu (`store.ts`
   otomatiğe dönüş, eski kayıt, yedek, TYT/AYT kimliği, seçim kuralları).
 - Ölçüm 5E.1 (tam dizi): ilk tur tarihleri ve kapasite 5E ile AYNI (08.02/19.03;
   ort. 332, maks. 470, aşım 0). D varyantı yine yalnız %50-60'ta devreye giriyor.
+
+## v4 göçü — konu anlatımı kimliği (günlük `topicId`)
+
+- Ana konu birleşmesi (AYT Kimya Dengesi) satır kimliklerini değiştirir. Göç
+  sırasında `daily.topic` metni (`TOPIC_REMAP_V4`) ve `topicRefs` düzeltilip
+  `daily.topicId` ATLANIRSA `resolveTopicKeys` kaydı `mismatch` sayar: kimlik
+  eski ana konuyu, metin yenisini gösterir → kayıt karantinaya düşer ve konu
+  "anlatıldı" bilgisi kaybolur (aynı konu yeniden anlatılır). Üç alan BİRLİKTE
+  eşlenmeli: `ROW_REMAP_V4[topicId]`, aksi halde `TOPIC_REMAP_V4` ile yalnız
+  ana konu parçası çevrilir (`remapTopicId`).
+- Doğrulama `src/lib/store.split.test.ts` → "göç sonrası konu anlatımı kimliği
+  hâlâ çözülebilir (karantina yok)": bağlı kayıt, yalnız alt konu kimliği
+  değişen kayıt ve eski/bağsız kayıt için `resolveTopicKeys` anahtarı boş
+  olmamalı ve `reason` `mismatch` olmamalı.
+- Tarayıcı doğrulaması (gerçek migrasyon): v3 şeklinde durum yaz → /gunluk
+  "kimlik çelişkili" bandı çıkmamalı (satırlar "bağlı"). Arşivin BOŞALMASI
+  beklenmez (gerçek yedekte 74 → 63 kaldı): ölçüt, anlamlı kayıtların
+  korunması, birleşen satırın toplamlarının değişmemesi ve /program'da
+  dondurulmuş günün yeni konu adıyla görünmesi. Deney verisi iş sonunda SİLİNİR.

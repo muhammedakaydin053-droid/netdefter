@@ -33,6 +33,11 @@ export interface BackupData {
   /** `exam|subject` → son branş denemesi tarihi. */
   branchMockHistory: Record<string, string>;
   /**
+   * İzlenen videolar: video kimliği → işaretlendiği tarih. Konu takibinden
+   * bağımsızdır. Eski yedeklerde YOKTUR; yoksa boş kabul edilir.
+   */
+  watchedVideos?: Record<string, string>;
+  /**
    * 7 grup birleştirmesinin journal'ı. Varsa kayıpsız taşınır; şema burada
    * doğrulanır, veriyle çapraz kontrol `store.importData` tarafındadır.
    */
@@ -102,6 +107,7 @@ export function toBackupData(s: BackupData): BackupData {
     carry: s.carry ?? [],
     analyzedWrongs: s.analyzedWrongs ?? {},
     branchMockHistory: s.branchMockHistory ?? {},
+    watchedVideos: s.watchedVideos ?? {},
     ...(s.migration ? { migration: s.migration } : {}),
   };
 }
@@ -246,6 +252,7 @@ export function parseBackup(raw: string): ParseResult {
       carry: asArray<CarryItem>(data.carry),
       analyzedWrongs: asRecord(data.analyzedWrongs),
       branchMockHistory: asRecord(data.branchMockHistory),
+      watchedVideos: asRecord(data.watchedVideos),
       ...(migration ? { migration } : {}),
     },
   };

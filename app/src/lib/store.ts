@@ -123,8 +123,10 @@ export function mergeTopics(existing: TopicRow[]): TopicRow[] {
 /**
  * Birleştirme journal'ının şema sürümü.
  * v2: Model B bölünmesi — 6 birleştirme grubu emekli edildi.
+ * v3: Dolaşım/Bağışıklık ayrımı — 1 grup daha emekli edildi.
+ * v4: Geometri/Kimya alt konu bölünmeleri — 7 grup daha emekli edildi.
  */
-export const MIGRATION_VERSION = 2;
+export const MIGRATION_VERSION = 4;
 
 /** v2'de emekli edilen birleştirme grupları (Model B bölünmesiyle dağıtıldı). */
 export const RETIRED_MERGED_GROUPS: readonly string[] = [
@@ -134,6 +136,26 @@ export const RETIRED_MERGED_GROUPS: readonly string[] = [
   "AYT|Kimya|Organik Bileşikler|Alkoller ve eterler",
   "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel dokular ve organlar",
   "AYT|Biyoloji|Canlılık ve Enerji|ATP, metabolizma",
+];
+
+/** v3'te emekli edilen grup: Dolaşım ve Bağışıklık iki takip konusuna ayrıldı. */
+export const RETIRED_MERGED_GROUPS_V3: readonly string[] = [
+  "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan",
+];
+
+/**
+ * v4'te emekli edilen gruplar: bu satırlar artık tek satırlık birleşim değil,
+ * adları verilmiş ayrı takip satırlarıdır (bkz. `ROW_REMAP_V4`). Journal'daki
+ * kayıtları düşürülür; kaynak satırların verisi yeni satırlara taşınır.
+ */
+export const RETIRED_MERGED_GROUPS_V4: readonly string[] = [
+  "TYT|Geometri|Özel Üçgenler|Dik üçgen",
+  "TYT|Geometri|Özel Dörtgenler|Paralelkenar",
+  "TYT|Geometri|Çember ve Daire|Çemberde açı",
+  "TYT|Geometri|Analitik Geometri|Noktanın analitiği",
+  "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller",
+  "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)",
+  "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri",
 ];
 
 /**
@@ -174,6 +196,514 @@ export function upgradeStateV1ToV2<
   return {
     state: { ...state, migration: { ...journal, migrationVersion: 2, groups }, topics },
     upgraded: true,
+  };
+}
+
+/**
+ * v2 → v3 journal yükseltmesi.
+ *
+ * v3'te Dolaşım ve Bağışıklık iki takip konusuna ayrıldığı için o grubun
+ * birleştirme kaydı emekli edilir. Diğer gruplar aynen korunur. v3 journal'a ve
+ * journal'sız veriye DOKUNMAZ (idempotent); girdi mutasyona uğratılmaz.
+ */
+export function upgradeStateV2ToV3<T extends { migration?: MigrationState; topics?: TopicRow[] }>(
+  state: T,
+): { state: T; upgraded: boolean } {
+  const journal = state.migration;
+  if (!journal || journal.migrationVersion !== 2) return { state, upgraded: false };
+  const groups: Record<string, MigrationGroupRecord> = {};
+  for (const [key, rec] of Object.entries(journal.groups ?? {})) {
+    if (RETIRED_MERGED_GROUPS_V3.includes(key)) continue;
+    groups[key] = rec;
+  }
+  return {
+    state: { ...state, migration: { ...journal, migrationVersion: 3, groups } },
+    upgraded: true,
+  };
+}
+
+/**
+ * v3 → v4 journal yükseltmesi.
+ *
+ * v4'te yedi birleştirme grubu, adları verilmiş ayrı takip satırlarına ayrıldığı
+ * için kayıtları emekli edilir (bkz. `RETIRED_MERGED_GROUPS_V4`). Diğer gruplar
+ * aynen korunur. v4 journal'a ve journal'sız veriye DOKUNMAZ (idempotent); girdi
+ * mutasyona uğratılmaz.
+ */
+export function upgradeStateV3ToV4<T extends { migration?: MigrationState; topics?: TopicRow[] }>(
+  state: T,
+): { state: T; upgraded: boolean } {
+  const journal = state.migration;
+  if (!journal || journal.migrationVersion !== 3) return { state, upgraded: false };
+  const groups: Record<string, MigrationGroupRecord> = {};
+  for (const [key, rec] of Object.entries(journal.groups ?? {})) {
+    if (RETIRED_MERGED_GROUPS_V4.includes(key)) continue;
+    groups[key] = rec;
+  }
+  return {
+    state: { ...state, migration: { ...journal, migrationVersion: 4, groups } },
+    upgraded: true,
+  };
+}
+
+/**
+ * v3 satır kimliği göçü — eski alt konu kimliği → yeni kimlik.
+ *
+ * Kimlik `sınav|ders|konu|alt konu` olduğu için alt konu adı değişince kimlik de
+ * değişir. Bu tablo, kullanıcı verisinin (durum, soru sayısı, tarih, not) yeni
+ * satıra taşınmasını sağlar. `mergeTopicsWithArchive` yalnız kimliğe bakar;
+ * tablo olmadan adı değişen satırların verisi arşive düşerdi.
+ */
+export const ROW_REMAP_V3: Readonly<Record<string, string>> = {
+  // TYT Biyoloji — Canlıların Temel Bileşenleri (10 → 2)
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik bileşikler (su, mineraller)":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|İnorganik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Karbonhidratlar":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Lipitler (yağlar)":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Proteinler":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Enzimler":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Nükleik asitler (DNA, RNA)":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Vitaminler":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Hormonlar":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|ATP ve metabolizma":
+    "TYT|Biyoloji|Canlıların Temel Bileşenleri|Organik Bileşikler",
+  // TYT Biyoloji — Hücre (4 → 3)
+  "TYT|Biyoloji|Hücre|Hücre teorisi, prokaryot ve ökaryot": "TYT|Biyoloji|Hücre|Hücre Zarı",
+  "TYT|Biyoloji|Hücre|Hücre zarından madde geçişi": "TYT|Biyoloji|Hücre|Hücre Zarı",
+  "TYT|Biyoloji|Hücre|Organeller": "TYT|Biyoloji|Hücre|Sitoplazma ve Organeller",
+  "TYT|Biyoloji|Hücre|Çekirdek ve hücre iskeleti": "TYT|Biyoloji|Hücre|Sitoplazma ve Organeller",
+  // TYT Fizik — Elektrik ve Manyetizma (2 → 1)
+  "TYT|Fizik|Elektrik ve Manyetizma|Akım, potansiyel fark, direnç, Ohm yasası":
+    "TYT|Fizik|Elektrik ve Manyetizma|Elektrik ve Manyetizma",
+  "TYT|Fizik|Elektrik ve Manyetizma|Manyetik alan ve elektromıknatıs":
+    "TYT|Fizik|Elektrik ve Manyetizma|Elektrik ve Manyetizma",
+  // AYT Fizik — Tork ve Denge (2 → 1)
+  "AYT|Fizik|Tork ve Denge|Tork, ağırlık merkezi, denge şartları":
+    "AYT|Fizik|Tork ve Denge|Tork, Denge ve Basit Makineler",
+  "AYT|Fizik|Tork ve Denge|Basit makineler":
+    "AYT|Fizik|Tork ve Denge|Tork, Denge ve Basit Makineler",
+  // AYT Fizik — Dönme Hareketi (6 → 1)
+  "AYT|Fizik|Dönme Hareketi|Dönerek öteleme hareketi": "AYT|Fizik|Dönme Hareketi|Dönme Hareketi",
+  "AYT|Fizik|Dönme Hareketi|Eylemsizlik momenti": "AYT|Fizik|Dönme Hareketi|Dönme Hareketi",
+  "AYT|Fizik|Dönme Hareketi|Dönme kinetik enerjisi": "AYT|Fizik|Dönme Hareketi|Dönme Hareketi",
+  "AYT|Fizik|Dönme Hareketi|Açısal momentum": "AYT|Fizik|Dönme Hareketi|Dönme Hareketi",
+  "AYT|Fizik|Dönme Hareketi|Açısal ivme": "AYT|Fizik|Dönme Hareketi|Dönme Hareketi",
+  "AYT|Fizik|Dönme Hareketi|Açısal momentumun korunumu": "AYT|Fizik|Dönme Hareketi|Dönme Hareketi",
+  // AYT Fizik — Dalga Mekaniği (2 → 1)
+  "AYT|Fizik|Dalga Mekaniği|Girişim, kırınım, Doppler, standing wave":
+    "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği",
+  "AYT|Fizik|Dalga Mekaniği|Elektromanyetik dalgalar": "AYT|Fizik|Dalga Mekaniği|Dalga Mekaniği",
+  // AYT Biyoloji — Dolaşım ve Bağışıklık (1 → 2)
+  "AYT|Biyoloji|Dolaşım ve Bağışıklık|Kalp, damar, kan":
+    "AYT|Biyoloji|Dolaşım ve Bağışıklık|Dolaşım Sistemi",
+  // AYT Biyoloji — Bitki Biyolojisi (6 → 4)
+  "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel dokular": "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerin Yapısı",
+  "AYT|Biyoloji|Bitki Biyolojisi|Bitki organları": "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerin Yapısı",
+  "AYT|Biyoloji|Bitki Biyolojisi|Madde taşınması": "AYT|Biyoloji|Bitki Biyolojisi|Madde Taşınması",
+  "AYT|Biyoloji|Bitki Biyolojisi|Bitkisel hormonlar":
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitki Hormonları ve Hareket",
+  "AYT|Biyoloji|Bitki Biyolojisi|Bitkide hareket":
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitki Hormonları ve Hareket",
+  "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerde eşeyli üreme":
+    "AYT|Biyoloji|Bitki Biyolojisi|Bitkilerde Eşeyli Üreme",
+  // AYT Biyoloji — Canlılık ve Enerji (3 → 4)
+  "AYT|Biyoloji|Canlılık ve Enerji|ATP, metabolizma": "AYT|Biyoloji|Canlılık ve Enerji|Canlılık ve Enerji",
+  "AYT|Biyoloji|Canlılık ve Enerji|Hücresel solunum":
+    "AYT|Biyoloji|Canlılık ve Enerji|Hücresel Solunum",
+  "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez":
+    "AYT|Biyoloji|Canlılık ve Enerji|Fotosentez-Kemosentez",
+};
+
+/** v3'te takip satırı olarak kaldırılan kimlikler (boşsa arşive de düşmez). */
+export const DISSOLVED_ROWS_V3: readonly string[] = [
+  "TYT|Biyoloji|Canlıların Temel Bileşenleri|Genel tekrar",
+];
+
+// "Tekrar Gerekli" çalışılmış bir konudur; birleşmede en üstte tutulur ki
+// tekrar sinyali kaybolmasın.
+const STATUS_ORDER: Record<Status, number> = {
+  Başlamadım: 0,
+  Çalışıyorum: 1,
+  Bitti: 2,
+  "Tekrar Gerekli": 3,
+};
+
+const sumCount = (a: number | null, b: number | null): number | null =>
+  a == null && b == null ? null : (a ?? 0) + (b ?? 0);
+
+const earliest = (a: string, b: string): string => (!a ? b : !b ? a : a <= b ? a : b);
+const latest = (a: string, b: string): string => (!a ? b : !b ? a : a >= b ? a : b);
+const joinText = (a: string, b: string): string => (!a ? b : !b || a === b ? a : `${a} | ${b}`);
+
+/**
+ * İki satırı tek satıra indirger — ÇAKIŞMA POLİTİKASI:
+ *  - durum: en ileri durum (Bitti > Çalışıyorum > Başlamadım)
+ *  - soru/doğru/yanlış: null'lar yok sayılır, toplanır
+ *  - son çalışma: en yeni tarih
+ *  - tekrar tarihi: manuel tarih varsa manuel(lerin en erkeni) kazanır; yoksa en erken otomatik
+ *  - kaynak/not: boş olmayanlar benzersiz biçimde birleştirilir (veri atılmaz)
+ */
+export function combineRemappedRows(a: TopicRow, b: TopicRow): TopicRow {
+  const aManual = a.reviewSource === "manual" && !!a.reviewDate;
+  const bManual = b.reviewSource === "manual" && !!b.reviewDate;
+  const manualDates = [aManual ? a.reviewDate : "", bManual ? b.reviewDate : ""].filter(Boolean);
+  const review = manualDates.length
+    ? { reviewDate: manualDates.sort()[0], reviewSource: "manual" as const }
+    : {
+        reviewDate: earliest(a.reviewDate, b.reviewDate),
+        ...((a.reviewSource ?? b.reviewSource)
+          ? { reviewSource: (a.reviewSource ?? b.reviewSource) as "auto" | "manual" }
+          : {}),
+      };
+  return {
+    ...a,
+    status: STATUS_ORDER[b.status] > STATUS_ORDER[a.status] ? b.status : a.status,
+    total: sumCount(a.total, b.total),
+    correct: sumCount(a.correct, b.correct),
+    wrong: sumCount(a.wrong, b.wrong),
+    lastStudy: latest(a.lastStudy, b.lastStudy),
+    ...review,
+    source: joinText(a.source, b.source),
+    note: joinText(a.note, b.note),
+  };
+}
+
+/**
+ * v3 satır göçünü uygular: kimlikleri yeniden yazar, çoktan-bire eşleşen
+ * satırları politikayla birleştirir ve `daily.topicId` bağlarını taşır.
+ *
+ * Idempotenttir: göç sonrası eski kimlik kalmaz, tekrar çağrı sonucu değiştirmez.
+ * Girdi mutasyona uğratılmaz. Kaldırılan satır veri taşıyorsa korunur; `merge`
+ * aşamasında arşive düşer (boşsa düşmez).
+ */
+export function remapRowsV3<
+  T extends { topics?: TopicRow[]; archivedTopics?: TopicRow[]; daily?: DailyRow[] },
+>(state: T): T {
+  const dissolved = new Set(DISSOLVED_ROWS_V3);
+  const remapList = (rows?: TopicRow[]): TopicRow[] | undefined => {
+    if (!rows) return rows;
+    const out: TopicRow[] = [];
+    const index = new Map<string, number>();
+    for (const row of rows) {
+      const to = ROW_REMAP_V3[row.id];
+      if (!to) {
+        if (dissolved.has(row.id) && isEmptyTopicRow(row)) continue;
+        // Hedef kimlik listede zaten varsa (ör. taze seed satırı) göç eden
+        // kayıt ona birleşir; aynı kimlikten iki satır oluşmaz.
+        if (!index.has(row.id)) index.set(row.id, out.length);
+        out.push(row);
+        continue;
+      }
+      const next = { ...row, id: to, subtopic: to.split("|")[3] };
+      const at = index.get(to);
+      if (at == null) {
+        index.set(to, out.length);
+        out.push(next);
+      } else {
+        out[at] = combineRemappedRows(out[at], next);
+      }
+    }
+    return out;
+  };
+  const daily = state.daily?.map((d) => {
+    const to = d.topicId ? ROW_REMAP_V3[d.topicId] : undefined;
+    return to ? { ...d, topicId: to } : d;
+  });
+  return {
+    ...state,
+    topics: remapList(state.topics),
+    archivedTopics: remapList(state.archivedTopics),
+    daily,
+  };
+}
+
+/**
+ * v4 satır kimliği göçü — TYT Geometri/Kimya ve AYT Kimya bölünmeleri.
+ *
+ * Bölünen satırların eski verisi bu tabloyla yeni satırlara taşınır. Kaynak
+ * kimlikler iki kümeden gelir: (a) v3 müfredatındaki kanonik satırlar,
+ * (b) o satırların `mergedFrom` kaynakları — arşivde duran eski alt konular.
+ * (b) sayesinde arşivdeki veri de kaybolmadan yeni satıra döner.
+ */
+export const ROW_REMAP_V4: Readonly<Record<string, string>> = {
+  // TYT Geometri — Özel Üçgenler (1 → 2)
+  "TYT|Geometri|Özel Üçgenler|Dik üçgen": "TYT|Geometri|Özel Üçgenler|Dik Üçgen",
+  "TYT|Geometri|Özel Üçgenler|İkizkenar üçgen":
+    "TYT|Geometri|Özel Üçgenler|İkizkenar ve Eşkenar Üçgen",
+  "TYT|Geometri|Özel Üçgenler|Eşkenar üçgen":
+    "TYT|Geometri|Özel Üçgenler|İkizkenar ve Eşkenar Üçgen",
+  // TYT Geometri — Özel Dörtgenler (1 → 2)
+  "TYT|Geometri|Özel Dörtgenler|Paralelkenar":
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen",
+  "TYT|Geometri|Özel Dörtgenler|Yamuk":
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen",
+  // "Eşkenar dörtgen ve deltoid" tek kayıttır, ikiye bölünemez: adında ilk
+  // geçen konu (eşkenar dörtgen) esas alınır.
+  "TYT|Geometri|Özel Dörtgenler|Eşkenar dörtgen ve deltoid":
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen",
+  "TYT|Geometri|Özel Dörtgenler|Dikdörtgen ve kare":
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid",
+  // TYT Geometri — Çember ve Daire (1 → 3)
+  "TYT|Geometri|Çember ve Daire|Çemberde açı": "TYT|Geometri|Çember ve Daire|Çemberde Açılar",
+  "TYT|Geometri|Çember ve Daire|Çemberde uzunluk": "TYT|Geometri|Çember ve Daire|Çemberde Uzunluk",
+  "TYT|Geometri|Çember ve Daire|Dairede çevre ve alan": "TYT|Geometri|Çember ve Daire|Dairede Alan",
+  // TYT Geometri — Analitik Geometri (1 → 2)
+  "TYT|Geometri|Analitik Geometri|Noktanın analitiği":
+    "TYT|Geometri|Analitik Geometri|Noktanın Analitiği",
+  "TYT|Geometri|Analitik Geometri|Doğrunun analitiği":
+    "TYT|Geometri|Analitik Geometri|Doğrunun Analitiği",
+  // TYT Kimya — Atom ve Periyodik Sistem (1 → 2)
+  "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller":
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun Yapısı ve Modelleri",
+  "TYT|Kimya|Atom ve Periyodik Sistem|Periyodik sistem ve periyodik özellikler":
+    "TYT|Kimya|Atom ve Periyodik Sistem|Periyodik Sistem",
+  // TYT Kimya — Kimyasal Türler Arası Etkileşimler (1 → 2)
+  "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)":
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü Etkileşimler",
+  "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Zayıf etkileşimler (hidrojen bağı, van der Waals)":
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Zayıf Etkileşimler",
+  // TYT Kimya — Karışımlar (1 → 2)
+  "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim":
+    "TYT|Kimya|Karışımlar|Çözeltiler",
+  // AYT Kimya — Sıvı Çözeltiler (1 → 2)
+  "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri": "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim",
+  "AYT|Kimya|Sıvı Çözeltiler|Çözünürlük, koligatif özellikler":
+    "AYT|Kimya|Sıvı Çözeltiler|Çözünürlük",
+  // AYT Kimya — Denge (3 ayrı ana konu → tek ana konu, 3 alt konu)
+  "AYT|Kimya|Kimyasal Denge|Denge sabiti, Le Chatelier":
+    "AYT|Kimya|Kimyasal Denge|Kimyasal Denge",
+  "AYT|Kimya|Asit-Baz Dengesi|Kuvvetli-zayıf asit/baz, pH, tampon (hidroliz hesabı yok)":
+    "AYT|Kimya|Kimyasal Denge|Asit-Baz Dengesi",
+  "AYT|Kimya|Çözünürlük Dengesi|Kçç, ortak iyon":
+    "AYT|Kimya|Kimyasal Denge|Çözünürlük Dengesi",
+};
+
+/**
+ * v4'te bölünen satırlar: eski satır → [birincil hedef, ...diğer hedefler].
+ *
+ * Eski satır tek bir birleşik konuyu temsil ettiği için, o satırda "Bitti" gibi
+ * bir durum varsa bölünen parçalar da çalışılmış sayılır: durum ve tarihler boş
+ * hedeflere kopyalanır. Soru sayıları KOPYALANMAZ (çift sayım olurdu); not ve
+ * kaynak metni de kopyalanmaz (kullanıcı metni çoğaltılmaz).
+ */
+export const SPLIT_SEEDS_V4: Readonly<Record<string, readonly string[]>> = {
+  "TYT|Geometri|Özel Üçgenler|Dik üçgen": [
+    "TYT|Geometri|Özel Üçgenler|Dik Üçgen",
+    "TYT|Geometri|Özel Üçgenler|İkizkenar ve Eşkenar Üçgen",
+  ],
+  "TYT|Geometri|Özel Dörtgenler|Paralelkenar": [
+    "TYT|Geometri|Özel Dörtgenler|Yamuk, Paralelkenar, Eşkenar Dörtgen",
+    "TYT|Geometri|Özel Dörtgenler|Dikdörtgen, Kare, Deltoid",
+  ],
+  "TYT|Geometri|Çember ve Daire|Çemberde açı": [
+    "TYT|Geometri|Çember ve Daire|Çemberde Açılar",
+    "TYT|Geometri|Çember ve Daire|Çemberde Uzunluk",
+    "TYT|Geometri|Çember ve Daire|Dairede Alan",
+  ],
+  "TYT|Geometri|Analitik Geometri|Noktanın analitiği": [
+    "TYT|Geometri|Analitik Geometri|Noktanın Analitiği",
+    "TYT|Geometri|Analitik Geometri|Doğrunun Analitiği",
+  ],
+  "TYT|Kimya|Atom ve Periyodik Sistem|Atomun yapısı ve modeller": [
+    "TYT|Kimya|Atom ve Periyodik Sistem|Atomun Yapısı ve Modelleri",
+    "TYT|Kimya|Atom ve Periyodik Sistem|Periyodik Sistem",
+  ],
+  "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü etkileşimler (iyonik, kovalent, metalik)": [
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Güçlü Etkileşimler",
+    "TYT|Kimya|Kimyasal Türler Arası Etkileşimler|Zayıf Etkileşimler",
+  ],
+  "TYT|Kimya|Karışımlar|Homojen-heterojen karışımlar, çözeltiler, derişim": [
+    "TYT|Kimya|Karışımlar|Çözeltiler",
+    "TYT|Kimya|Karışımlar|Karışımların Ayrıştırılması",
+  ],
+  "AYT|Kimya|Sıvı Çözeltiler|Derişim birimleri": [
+    "AYT|Kimya|Sıvı Çözeltiler|Çözelti ve Derişim",
+    "AYT|Kimya|Sıvı Çözeltiler|Çözünürlük",
+  ],
+};
+
+/**
+ * v4'te ana konu anahtarı değişen kayıtlar (`sınav|ders|konu` → yeni anahtar).
+ *
+ * AYT Kimya'da `Asit-Baz Dengesi` ve `Çözünürlük Dengesi` ana konuları
+ * `Kimyasal Denge` altında alt konu oldu; günlük kayıtları, yanlış kayıtları ve
+ * donmuş plandaki görevler yeni anahtara taşınır ki anlatım geçmişi kopmasın.
+ */
+export const TOPIC_REMAP_V4: Readonly<Record<string, string>> = {
+  "AYT|Kimya|Asit-Baz Dengesi": "AYT|Kimya|Kimyasal Denge",
+  "AYT|Kimya|Çözünürlük Dengesi": "AYT|Kimya|Kimyasal Denge",
+};
+
+/** `sınav|ders|konu` → konu adı (göç tablosunun değerinden). */
+const remappedTopicName = (key: string): string => key.split("|")[2];
+
+type RemapV4State = {
+  topics?: TopicRow[];
+  archivedTopics?: TopicRow[];
+  daily?: DailyRow[];
+  wrongs?: WrongRow[];
+  frozenPlan?: FrozenPlan;
+};
+
+/**
+ * v4 göçünü uygular: satır kimliklerini yeniden yazar, arşivden dönen kayıtları
+ * aktif satırla birleştirir, bölünen satırların durumunu kardeş satırlara taşır
+ * ve ana konu anahtarı değişen başvuruları (günlük, yanlış, donmuş plan) yeni
+ * anahtara çeker.
+ *
+ * Idempotenttir: göç sonrası eski kimlik kalmaz; ikinci çağrı veriyi değiştirmez
+ * (birleştirme yalnız kimliği DEĞİŞEN kayıtlar için yapılır ve arşiv kaydı
+ * birleştikten sonra arşivden çıkar).
+ */
+export function remapRowsV4<T extends RemapV4State>(state: T): T {
+  // Bu geçişte kimliği değişen hedef kimlikler.
+  const changed = new Set<string>();
+  const remapList = (rows?: TopicRow[]): TopicRow[] | undefined => {
+    if (!rows) return rows;
+    const out: TopicRow[] = [];
+    const index = new Map<string, number>();
+    for (const row of rows) {
+      const to = ROW_REMAP_V4[row.id];
+      if (!to) {
+        // Hedef kimlik listede zaten varsa göç eden kayıt ona birleşir.
+        if (!index.has(row.id)) index.set(row.id, out.length);
+        out.push(row);
+        continue;
+      }
+      changed.add(to);
+      const next = { ...row, id: to, subtopic: to.split("|")[3] };
+      const at = index.get(to);
+      if (at == null) {
+        index.set(to, out.length);
+        out.push(next);
+      } else {
+        out[at] = combineRemappedRows(out[at], next);
+      }
+    }
+    return out;
+  };
+
+  const topics = remapList(state.topics);
+  const archivedAll = remapList(state.archivedTopics);
+  let archived = archivedAll;
+
+  // Arşivden yeni satıra dönen kayıt, aktif satırda aynı kimlik varsa
+  // `mergeTopicsWithArchive` tarafından düşürülürdü (aktif kayıt kazanır);
+  // veri kaybını önlemek için burada açıkça birleştirilir.
+  if (topics && archived) {
+    const at = new Map(topics.map((t, i) => [t.id, i]));
+    const rest: TopicRow[] = [];
+    for (const row of archived) {
+      const i = at.get(row.id);
+      if (i == null || !changed.has(row.id)) {
+        rest.push(row);
+        continue;
+      }
+      topics[i] = combineRemappedRows(topics[i], row);
+    }
+    archived = rest;
+  }
+
+  // Bölünen satırın durumu boş kardeş satırlara taşınır (soru sayıları hariç).
+  if (topics) {
+    const index = new Map(topics.map((t, i) => [t.id, i]));
+    for (const targets of Object.values(SPLIT_SEEDS_V4)) {
+      if (!changed.has(targets[0])) continue;
+      const srcAt = index.get(targets[0]);
+      const src = srcAt == null ? undefined : topics[srcAt];
+      if (srcAt == null || !src || src.status === "Başlamadım") continue;
+      for (const id of targets.slice(1)) {
+        const at = index.get(id);
+        if (at == null || !isEmptyTopicRow(topics[at])) continue;
+        topics[at] = {
+          ...topics[at],
+          status: src.status,
+          lastStudy: src.lastStudy,
+          reviewDate: src.reviewDate,
+          ...(src.reviewSource ? { reviewSource: src.reviewSource } : {}),
+        };
+      }
+    }
+  }
+
+  const remapTopicName = (exam: string | undefined, subject: string, topic: string): string => {
+    if (!topic) return topic;
+    const key = exam ? `${exam}|${subject}|${topic}` : `AYT|${subject}|${topic}`;
+    const to = TOPIC_REMAP_V4[key];
+    return to ? remappedTopicName(to) : topic;
+  };
+
+  /**
+   * Günlük kaydın 4 parçalı kimliğini yeni satıra çeker. Kimlik göç tablosunda
+   * yoksa (ör. v1/v2 döneminden kalmış alt konu adı) yalnız ana konu parçası
+   * eşlenir: ana konu birleşmesinden sonra eski anahtara işaret eden kimlik
+   * çözülemez ve anlatım geçmişi sessizce kaybolurdu.
+   */
+  const remapTopicId = (id: string): string => {
+    const direct = ROW_REMAP_V4[id];
+    if (direct) return direct;
+    const [exam, subject, topic, ...rest] = id.split("|");
+    if (!exam || !subject || !topic || rest.length === 0) return id;
+    const to = TOPIC_REMAP_V4[`${exam}|${subject}|${topic}`];
+    return to ? `${to}|${rest.join("|")}` : id;
+  };
+
+  const daily = state.daily?.map((d) => {
+    const topic = remapTopicName(undefined, d.subject, d.topic);
+    const topicId = d.topicId ? remapTopicId(d.topicId) : d.topicId;
+    const refs = d.topicRefs?.map((r) => TOPIC_REMAP_V4[r] ?? r);
+    const refsChanged = !!refs && refs.some((r, i) => r !== d.topicRefs?.[i]);
+    if (topic === d.topic && topicId === d.topicId && !refsChanged) return d;
+    return {
+      ...d,
+      ...(topic !== d.topic ? { topic } : {}),
+      ...(topicId !== d.topicId ? { topicId } : {}),
+      ...(refsChanged ? { topicRefs: refs } : {}),
+    };
+  });
+
+  const wrongs = state.wrongs?.map((w) => {
+    const topic = remapTopicName(w.exam || undefined, w.subject, w.topic);
+    return topic === w.topic ? w : { ...w, topic };
+  });
+
+  let frozenPlan = state.frozenPlan;
+  if (frozenPlan) {
+    let frozenChanged = false;
+    const next: FrozenPlan = {};
+    for (const [date, day] of Object.entries(frozenPlan)) {
+      if (!day) {
+        next[date] = day;
+        continue;
+      }
+      let dayChanged = false;
+      const slots = (day.slots ?? []).map((slot) => {
+        if (!slot.topic) return slot;
+        const topic = remapTopicName(slot.exam || undefined, slot.subject, slot.topic);
+        if (topic === slot.topic) return slot;
+        dayChanged = true;
+        return { ...slot, topic };
+      });
+      if (dayChanged) frozenChanged = true;
+      next[date] = dayChanged ? { ...day, slots } : day;
+    }
+    if (frozenChanged) frozenPlan = next;
+  }
+
+  return {
+    ...state,
+    topics,
+    archivedTopics: archived,
+    daily,
+    wrongs,
+    frozenPlan,
   };
 }
 
@@ -264,9 +794,9 @@ export function mergedGroupSpecs(): MergedGroupSpec[] {
 const sameStringArray = (a: string[], b: string[]): boolean =>
   a.length === b.length && a.every((v, i) => v === b[i]);
 
-/** Onaylı birleştirme kümesinin beklenen büyüklüğü (v2: 47 grup / 119 kaynak). */
-const EXPECTED_MERGED_GROUPS = 47;
-const EXPECTED_MERGED_SOURCES = 119;
+/** Onaylı birleştirme kümesinin beklenen büyüklüğü (v4: 39 grup / 99 kaynak). */
+const EXPECTED_MERGED_GROUPS = 39;
+const EXPECTED_MERGED_SOURCES = 99;
 
 export type MergedGroupsCheck =
   | { ok: true; specs: MergedGroupSpec[] }
@@ -558,6 +1088,16 @@ export interface AppState {
   frozenPlanFrom: string;
   backup: DataSnapshot | null;
   lastAiComment: { at: string; text: string } | null;
+  /**
+   * İzlenen videolar — konu takibinden TAMAMEN bağımsız.
+   *
+   * Anahtar video kimliğidir (`v001`), değer işaretlendiği tarihtir. Aynı video
+   * birden fazla satırda görünse de tek kayıt vardır; tüm görünümler aynı
+   * durumu okur. Konu durumu, soru sayısı, tekrar tarihi ve plan motoru bu
+   * alanı OKUMAZ.
+   */
+  watchedVideos: Record<string, string>;
+  toggleVideoWatched: (videoId: string) => void;
   updateTopic: (id: string, patch: Partial<TopicRow>) => void;
   addWrong: (row?: Partial<WrongRow>) => void;
   updateWrong: (id: string, patch: Partial<WrongRow>) => void;
@@ -982,6 +1522,15 @@ export const useAppStore = create<AppState>()(
       frozenPlanFrom: "",
       backup: null,
       lastAiComment: null,
+      watchedVideos: {},
+      toggleVideoWatched: (videoId) =>
+        set((s) => {
+          if (!videoId) return s;
+          const next = { ...s.watchedVideos };
+          if (next[videoId]) delete next[videoId];
+          else next[videoId] = todayISO();
+          return { watchedVideos: next };
+        }),
       updateTopic: (id, patch) =>
         set({
           topics: get().topics.map((t) => {
@@ -1648,14 +2197,26 @@ export const useAppStore = create<AppState>()(
           return { ok: false, error: "Yedekte konu listesi bulunamadı." };
         }
         const s = get();
-        const incomingArchive = data.archivedTopics ?? [];
 
         // Journal v1 ise DOĞRULAMADAN ÖNCE v2'ye yükseltilir; aksi hâlde 53
-        // gruplu yedek, 47 gruplu müfredatla karşılaştırılıp reddedilirdi.
-        // Yükseltme idempotenttir; v2 journal'a dokunmaz.
+        // gruplu yedek, güncel gruplu müfredatla karşılaştırılıp reddedilirdi.
+        // Yükseltmeler idempotenttir; güncel journal'a dokunmaz.
         const up = upgradeStateV1ToV2({ migration: data.migration, topics: data.topics });
-        const incomingTopics = up.state.topics ?? data.topics;
-        const incomingJournal = up.state.migration;
+        // v2 → v3 → v4 (emekli gruplar) ve satır kimliği göçleri.
+        const up3 = upgradeStateV2ToV3(up.state);
+        const up4 = upgradeStateV3ToV4(up3.state);
+        const remapped = remapRowsV4(
+          remapRowsV3({
+            topics: up4.state.topics ?? data.topics,
+            archivedTopics: data.archivedTopics ?? [],
+            daily: data.daily ?? [],
+            wrongs: data.wrongs ?? [],
+            frozenPlan: s.frozenPlan,
+          }),
+        );
+        const incomingTopics = remapped.topics ?? data.topics;
+        const incomingArchive = remapped.archivedTopics ?? [];
+        const incomingJournal = up4.state.migration;
 
         // 0) Curriculum birleştirme tanımı sağlam değilse FAIL-CLOSED:
         //    tespit ve journal doğrulaması yapılamaz → hiçbir import kabul edilmez.
@@ -1722,7 +2283,9 @@ export const useAppStore = create<AppState>()(
         // temizlenir. Deneme/yanlış analizi gibi sentetik görevler muaftır.
         const known = new Set(merged.topics.map((t) => `${t.exam}|${t.subject}|${t.topic}`));
         const topicKind = (k: string) => k === "Konu anlatımı" || k === "Soru çözümü" || k === "Tekrar";
-        const planIntact = Object.values(s.frozenPlan).every((day) =>
+        // Ana konu adı değişen görevler (v4) yeni anahtara çekilmiş hâliyle denetlenir.
+        const currentPlan = remapped.frozenPlan ?? s.frozenPlan;
+        const planIntact = Object.values(currentPlan).every((day) =>
           (day?.slots ?? []).every(
             (slot) =>
               slot.life ||
@@ -1736,10 +2299,11 @@ export const useAppStore = create<AppState>()(
           backup: snapshot(s),
           topics: merged.topics,
           archivedTopics: merged.archivedTopics,
-          wrongs: data.wrongs ?? [],
+          wrongs: remapped.wrongs ?? data.wrongs ?? [],
           tytExams: data.tytExams ?? [],
           aytExams: data.aytExams ?? [],
-          daily: data.daily ?? [],
+          daily: remapped.daily ?? [],
+          watchedVideos: data.watchedVideos ?? {},
           settings: nextSettings,
           carry: data.carry ?? [],
           // Eski sürüm yedeklerinde bu alanlar yoktur; güvenli varsayılan boş
@@ -1749,7 +2313,7 @@ export const useAppStore = create<AppState>()(
           branchMockHistory: data.branchMockHistory ?? {},
           // Pencere yalnız ayarlar değiştiğinde veya plandaki bir konu yeni
           // veride yoksa geçersizdir (bkz. `keepPlan`).
-          frozenPlan: keepPlan ? s.frozenPlan : {},
+          frozenPlan: keepPlan ? currentPlan : {},
           frozenPlanFrom: keepPlan ? s.frozenPlanFrom : "",
           // Journal dosyadan taşınır (gerekirse v2'ye yükseltilmiş hâliyle).
           migration: incomingJournal,
@@ -1785,6 +2349,7 @@ export const useAppStore = create<AppState>()(
           useAppStore.setState((s) => ({
             topics: s.topics,
             archivedTopics: s.archivedTopics,
+            daily: s.daily,
             migration: s.migration,
           }));
         }
@@ -1805,6 +2370,7 @@ export const useAppStore = create<AppState>()(
         frozenPlanFrom: s.frozenPlanFrom,
         backup: s.backup,
         lastAiComment: s.lastAiComment,
+        watchedVideos: s.watchedVideos,
       }),
       merge: (persisted, current) => {
         const p =
@@ -1826,14 +2392,40 @@ export const useAppStore = create<AppState>()(
               | "frozenPlanFrom"
               | "backup"
               | "lastAiComment"
+              | "watchedVideos"
             >
           >) ?? {};
         // Eski yedeklerde `archivedTopics` yoktur; boş arşivle güvenle devam edilir.
         // Journal v1 ise ÖNCE v2'ye yükseltilir: onarım hem aktif hem arşivden
         // dönen kayda uygulanmalı ve `migration` v2 olarak yazılmalıdır.
         const upgraded = upgradeStateV1ToV2({ migration: p.migration, topics: p.topics ?? [] });
-        hydrateV2Write = upgraded.upgraded;
-        const merged = mergeTopicsWithArchive(upgraded.state.topics ?? [], p.archivedTopics ?? []);
+        // v2 → v3 → v4: emekli birleştirme grupları düşürülür (idempotent).
+        const up3 = upgradeStateV2ToV3(upgraded.state);
+        const up4 = upgradeStateV3ToV4(up3.state);
+        // Satır kimliği göçleri: adı değişen, bölünen ve birleşen satırların
+        // verisi yeni satırlara taşınır; ana konu anahtarı değişen başvurular
+        // (günlük, yanlış, donmuş plan) yeni anahtara çekilir.
+        const remapped = remapRowsV4(
+          remapRowsV3({
+            topics: up4.state.topics ?? [],
+            archivedTopics: p.archivedTopics ?? [],
+            daily: p.daily ?? [],
+            wrongs: p.wrongs ?? [],
+            frozenPlan: p.frozenPlan ?? {},
+          }),
+        );
+        const needsRowRemap =
+          (p.topics ?? []).some(
+            (t) => !!ROW_REMAP_V3[t.id] || !!ROW_REMAP_V4[t.id] || DISSOLVED_ROWS_V3.includes(t.id),
+          ) ||
+          (p.daily ?? []).some(
+            (d) =>
+              (!!d.topicId && (!!ROW_REMAP_V3[d.topicId] || !!ROW_REMAP_V4[d.topicId])) ||
+              TOPIC_REMAP_V4[`AYT|${d.subject}|${d.topic}`] !== undefined ||
+              (d.topicRefs ?? []).some((r) => !!TOPIC_REMAP_V4[r]),
+          );
+        hydrateV2Write = upgraded.upgraded || up3.upgraded || up4.upgraded || needsRowRemap;
+        const merged = mergeTopicsWithArchive(remapped.topics ?? [], remapped.archivedTopics ?? []);
         // Ham kayıtta tarih VARSA ve hedeften farklıysa onarım gerekir. Alan hiç
         // yoksa ya da `settings` yoksa yazma yapılmaz (eksik alan zaten
         // `sanitizeSettings` ile bellekte tamamlanır; diskte kalması zararsızdır).
@@ -1847,14 +2439,17 @@ export const useAppStore = create<AppState>()(
           ...p,
           topics: merged.topics,
           archivedTopics: merged.archivedTopics,
+          daily: remapped.daily ?? [],
+          watchedVideos: p.watchedVideos ?? {},
           settings: sanitizeSettings(p.settings),
           carry: p.carry ?? [],
           analyzedWrongs: p.analyzedWrongs ?? {},
           branchMockHistory: p.branchMockHistory ?? {},
-          migration: upgraded.state.migration,
+          wrongs: remapped.wrongs ?? [],
+          migration: up4.state.migration,
           // Eski kayıtlarda `frozenPlan` yoktur; boş pencere güvenlidir ve
           // uygulama açılışında `ensurePlan` ile doldurulur.
-          frozenPlan: p.frozenPlan ?? {},
+          frozenPlan: remapped.frozenPlan ?? p.frozenPlan ?? {},
           frozenPlanFrom: p.frozenPlanFrom ?? "",
           backup: p.backup ?? null,
         };

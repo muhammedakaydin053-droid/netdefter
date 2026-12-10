@@ -8,7 +8,14 @@
  */
 import manifest from "@/data/videos.json";
 
-export type VideoType = "direct" | "shared" | "partial" | "inside" | "unmatched" | "umbrella";
+export type VideoType =
+  | "direct"
+  | "shared"
+  | "partial"
+  | "inside"
+  | "unmatched"
+  | "umbrella"
+  | "topic";
 
 export interface VideoEntry {
   id: string;
@@ -19,6 +26,8 @@ export interface VideoEntry {
   type: VideoType;
   /** Bağlı alt konu kimlikleri; eşleşmeyen girdide boş. */
   rowIds: string[];
+  /** Yalnız `topic` türünde: ana konu kimliği (`sınav|ders|konu`). */
+  topicKey?: string;
   note: string;
 }
 
@@ -33,6 +42,11 @@ export const VIDEOS: readonly VideoEntry[] = VIDEO_MANIFEST.entries;
 /** Bir alt konuya bağlı videolar (manifest sırasıyla). */
 export function videosForRow(rowId: string): VideoEntry[] {
   return VIDEOS.filter((v) => v.rowIds.includes(rowId));
+}
+
+/** Ana konu düzeyindeki videolar (ör. Full Tekrar) — `topicKey` ile bağlı. */
+export function videosForTopic(topicKey: string): VideoEntry[] {
+  return VIDEOS.filter((v) => v.type === "topic" && v.topicKey === topicKey);
 }
 
 export interface ManifestStats {
@@ -52,6 +66,7 @@ export function manifestStats(): ManifestStats {
     inside: 0,
     unmatched: 0,
     umbrella: 0,
+    topic: 0,
   };
   for (const v of VIDEOS) byType[v.type] += 1;
   return {
@@ -66,9 +81,13 @@ export function manifestStats(): ManifestStats {
  * Manifest bütünlüğü: kimlik tekilliği, geçerli alt konu kimlikleri ve
  * eşleşmeyen girdilerin kimliksiz olması. Hata listesi boşsa manifest sağlamdır.
  */
-export function validateVideoManifest(liveRowIds: Iterable<string>): string[] {
+export function validateVideoManifest(
+  liveRowIds: Iterable<string>,
+  liveTopicKeys: Iterable<string> = [],
+): string[] {
   const errors: string[] = [];
   const live = new Set(liveRowIds);
+  const topics = new Set(liveTopicKeys);
   const seen = new Set<string>();
   for (const v of VIDEOS) {
     if (seen.has(v.id)) errors.push(`${v.id}: kimlik tekrar ediyor`);
@@ -76,10 +95,17 @@ export function validateVideoManifest(liveRowIds: Iterable<string>): string[] {
     for (const id of v.rowIds) {
       if (!live.has(id)) errors.push(`${v.id}: ${id} müfredatta yok`);
     }
-    if (v.type === "unmatched" && v.rowIds.length > 0) {
+    if (v.type === "unmatched" && (v.rowIds.length > 0 || v.topicKey)) {
       errors.push(`${v.id}: eşleşmeyen girdi kimlik taşıyor`);
     }
-    if (v.type !== "unmatched" && v.rowIds.length === 0) {
+    if (v.type === "topic") {
+      if (v.rowIds.length > 0) errors.push(`${v.id}: topic girdisi alt konu kimliği taşıyamaz`);
+      if (!v.topicKey) errors.push(`${v.id}: topic girdisi ana konu kimliği taşımıyor`);
+      else if (topics.size > 0 && !topics.has(v.topicKey)) {
+        errors.push(`${v.id}: ${v.topicKey} ana konusu müfredatta yok`);
+      }
+    }
+    if (v.type !== "unmatched" && v.type !== "topic" && v.rowIds.length === 0) {
       errors.push(`${v.id}: ${v.type} girdi kimliksiz`);
     }
   }

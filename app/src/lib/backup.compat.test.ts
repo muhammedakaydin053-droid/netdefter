@@ -66,7 +66,7 @@ describe("kabul edilen yedekler", () => {
     const second = S.useAppStore.getState();
     assert.equal(second.topics.length, first.topics.length);
     assert.equal(second.archivedTopics.length, first.archivedTopics.length);
-    assert.equal(Object.keys(second.migration.groups).length, 47);
+    assert.equal(Object.keys(second.migration.groups).length, 39);
     assert.deepEqual(second.topics, first.topics, "v2 round-trip veriyi değiştirdi");
   });
 });
@@ -110,7 +110,7 @@ describe("reddedilen yedekler", () => {
   it("bilinmeyen journal sürümü reddedilir", () => {
     reset();
     const data = v1Backup();
-    data.migration = { ...data.migration, migrationVersion: 3 };
+    data.migration = { ...data.migration, migrationVersion: 4 };
     const res = S.useAppStore.getState().importData(data);
     assert.equal(res.ok, false);
     assert.match(res.error, /journal/i);

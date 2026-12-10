@@ -1690,9 +1690,10 @@ describe("gerçek uygulama entegrasyonu (17.11.2026 – 16.02.2027)", () => {
     assert.ok(bio! >= "2026-12-01", `AYT Biyoloji çok erken: ${bio}`);
   });
 
-  it("188 öğretilebilir konunun çoğu dönemde işlenir, öğrenilme koşulu korunur", () => {
+  it("186 öğretilebilir konunun çoğu dönemde işlenir, öğrenilme koşulu korunur", () => {
     const teachable = expectedLeftTopics();
-    assert.equal(teachable, 188, `öğretilebilir konu 188 olmalı, ${teachable} bulundu`);
+    // 188 ana konu − 2 günlük pratik (Paragraf, Problemler) = 186.
+    assert.equal(teachable, 186, `öğretilebilir konu 186 olmalı, ${teachable} bulundu`);
     // Faz 5B: AYT kotası TYT ilk turunu beklediği için dönem sonuna (16.02)
     // kadar işlenen konu sayısı 160'tan ~139'a indi; tam yıl simülasyonunda
     // 184 konunun tamamı işlenir.
