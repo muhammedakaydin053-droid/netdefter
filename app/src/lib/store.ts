@@ -33,6 +33,12 @@ import {
   type FrozenPlan,
   type PlanInputs,
 } from "@/lib/smart/frozen";
+import {
+  archivePastDays,
+  mergePlanHistory,
+  sanitizePlanHistory,
+  type PlanHistory,
+} from "@/lib/smart/plan-history";
 import type { BackupData } from "@/lib/backup";
 
 /** Kümülatif başarı oranı; veri yoksa `null`. */
@@ -1050,6 +1056,8 @@ export interface DataSnapshot {
   analyzedWrongs: Record<string, string>;
   /** `exam|subject` → son branş denemesi tarihi. */
   branchMockHistory: Record<string, string>;
+  /** Kalıcı program geçmişi (varsa). Eski yedeklerde alan yoktur; yerel geçmiş korunur. */
+  planHistory?: PlanHistory;
   /** Migration journal'ı (varsa) — geri yükleme zincirinde korunur. */
   migration?: MigrationState;
 }
@@ -1086,6 +1094,12 @@ export interface AppState {
    * pencerenin gerçekten yeniden kurulması `frozenPlan: {}` ile yapılır.
    */
   frozenPlanFrom: string;
+  /**
+   * Kalıcı program geçmişi: `tarih` → o günün OLUŞTURULDUĞU andaki `slots`/`life`
+   * kopyası. Dondurulmuş pencere geçmişi 7 günle sınırlı olduğu için eski günler
+   * buraya taşınır; yeniden hesaplanmaz, SRS/konu verisini etkilemez.
+   */
+  planHistory: PlanHistory;
   backup: DataSnapshot | null;
   lastAiComment: { at: string; text: string } | null;
   /**
@@ -1259,6 +1273,7 @@ function snapshot(s: AppState): DataSnapshot {
     carry: s.carry,
     analyzedWrongs: s.analyzedWrongs,
     branchMockHistory: s.branchMockHistory,
+    planHistory: s.planHistory,
     migration: s.migration,
   };
 }
@@ -1366,6 +1381,14 @@ export function migratePersistedState(persisted: unknown, fromVersion: number): 
   // PERSIST_VERSION artırılmaz; sürüm artışı ancak zorunlu bir şema dönüşümünde
   // (mevcut alanların yeniden yazılması) yapılmalıdır.
   if (programStartMoved) {
+    // Temizlemeden ÖNCE arşivlenmemiş geçmiş günler kalıcı arşive taşınır; aksi
+    // hâlde takvim kaydırması kullanıcının son günlerini sessizce silerdi.
+    // (Yalnız `date < bugün` günler taşınır; gelecek plan yine atılır.)
+    p.planHistory = archivePastDays(
+      sanitizePlanHistory(p.planHistory),
+      (p.frozenPlan as Record<string, never>) ?? {},
+      todayISO(),
+    );
     // Eski pariteyle üretilmiş gelecek planlar korunmamalı: pencere ve çıpası
     // TEK BİRİM olarak temizlenir (bkz. `updateSettings`, `replanProgram`).
     p.frozenPlan = {};
@@ -1520,6 +1543,7 @@ export const useAppStore = create<AppState>()(
       branchMockHistory: {},
       frozenPlan: {},
       frozenPlanFrom: "",
+      planHistory: {},
       backup: null,
       lastAiComment: null,
       watchedVideos: {},
@@ -2006,10 +2030,18 @@ export const useAppStore = create<AppState>()(
           const safePatch: Partial<ScheduleSettings> = { ...patch };
           delete safePatch.examDate;
           const invalidate = planAffectingChange(safePatch);
+          // Pencere geçersiz kılınmadan ÖNCE geçmiş günler kalıcı arşive taşınır;
+          // aksi hâlde arşivlenmemiş son günler sessizce silinirdi. Yalnız
+          // `date < bugün` günler arşivlenir (bkz. `archivePastDays`), yani
+          // bugünün ve gelecek günlerin davranışı değişmez.
+          const planHistory = invalidate
+            ? archivePastDays(s.planHistory, s.frozenPlan, todayISO())
+            : s.planHistory;
           return {
             settings: { ...s.settings, ...safePatch, examDate: EXAM_TARGETS.tyt },
             frozenPlan: invalidate ? {} : s.frozenPlan,
             frozenPlanFrom: invalidate ? "" : s.frozenPlanFrom,
+            planHistory,
           };
         }),
       missYesterday: () => {
@@ -2047,8 +2079,12 @@ export const useAppStore = create<AppState>()(
         // hâlde her gün geçişinde gelecekteki görevler yeniden üretilip kayardı.
         const from = frozenWindowStart(inputs);
         const next = ensureFrozen(inputs, s.frozenPlan, from);
-        if (next === s.frozenPlan && s.frozenPlanFrom === from) return;
-        set({ frozenPlan: next, frozenPlanFrom: from });
+        // Pencere geçmişi yalnız `KEEP_PAST_DAYS` gün tutar; budanmadan ÖNCE
+        // (eski `frozenPlan` üzerinden) kalıcı arşive kopyalanır. Arşiv yalnızca
+        // ekleme yapar: aynı gün ikinci kez yazılmaz.
+        const planHistory = archivePastDays(s.planHistory, s.frozenPlan, todayISO());
+        if (next === s.frozenPlan && s.frozenPlanFrom === from && planHistory === s.planHistory) return;
+        set({ frozenPlan: next, frozenPlanFrom: from, planHistory });
       },
       markWrongsAnalyzed: (ids, date) =>
         set((s) => {
@@ -2113,21 +2149,26 @@ export const useAppStore = create<AppState>()(
           );
           // Henüz üretilmemiş günler normal akışla eklenir (mevcut günlere dokunmaz).
           const next = ensureFrozen(inputs, reflowed, from);
-          return { settings, frozenPlan: next, frozenPlanFrom: from };
+          const planHistory = archivePastDays(s.planHistory, s.frozenPlan, today);
+          return { settings, frozenPlan: next, frozenPlanFrom: from, planHistory };
         }),
 
       /** Programı bugünden yeniden planlar: konu/deneme verisi korunur, takvim yeniden çapalanır. */
       replanProgram: (from) =>
-        set({
-          settings: { ...get().settings, programStart: from ?? todayISO() },
-          // Takvim yeniden çapalanınca eski dondurulmuş pencere geçersizdir.
+        set((s) => ({
+          settings: { ...s.settings, programStart: from ?? todayISO() },
+          // Takvim yeniden çapalanınca eski dondurulmuş pencere geçersizdir;
+          // geçmiş günler silinmez, kalıcı arşive taşınır.
+          planHistory: archivePastDays(s.planHistory, s.frozenPlan, todayISO()),
           frozenPlan: {},
           frozenPlanFrom: "",
-        }),
+        })),
       resetAll: () => {
         const s = get();
+        // Arşiv önce alınır: yedek anlık görüntüsü de dün dâhil geçmişi taşısın.
+        const planHistory = archivePastDays(s.planHistory, s.frozenPlan, todayISO());
         set({
-          backup: snapshot(s),
+          backup: snapshot({ ...s, planHistory }),
           topics: seedTopics(),
           // Arşiv kullanıcı verisidir; sıfırlama yalnızca aktif çalışma
           // durumunu temizler, geçmiş kayıtları silmez.
@@ -2143,6 +2184,8 @@ export const useAppStore = create<AppState>()(
           analyzedWrongs: {},
           branchMockHistory: {},
           // Takvim bugüne çapalanır; eski dondurulmuş pencere geçersizdir.
+          // Geçmiş planlar kullanıcı verisidir: arşive taşınır, silinmez.
+          planHistory,
           frozenPlan: {},
           frozenPlanFrom: "",
           lastAiComment: null,
@@ -2150,8 +2193,13 @@ export const useAppStore = create<AppState>()(
         });
       },
       restoreBackup: () => {
-        const b = get().backup;
+        const s = get();
+        const b = s.backup;
         if (!b) return;
+        // Pencere temizlenmeden önce arşivlenmemiş geçmiş günler taşınır; yedeğin
+        // geçmişi varsa birleştirilir (aynı tarihte snapshot kazanır), yoksa/boşsa
+        // yerel arşiv korunur. Diğer alanların geri alma davranışı değişmez.
+        const localHistory = archivePastDays(s.planHistory, s.frozenPlan, todayISO());
         // Yedek v1 journal taşıyorsa geri yükleme de v2'ye yükseltir.
         const up = upgradeStateV1ToV2({ migration: b.migration, topics: b.topics });
         const merged = mergeTopicsWithArchive(up.state.topics ?? b.topics, b.archivedTopics ?? []);
@@ -2172,6 +2220,8 @@ export const useAppStore = create<AppState>()(
           // Journal varsa taşınır (gerekirse v2'ye yükseltilmiş hâliyle).
           migration: up.state.migration,
           // Yedekteki veriyle program yeniden kurulur; eski pencere geçersizdir.
+          // Eski (alan taşımayan/boş) yedeklerde geçmiş yoktur: eldeki arşiv korunur.
+          planHistory: mergePlanHistory(localHistory, b.planHistory),
           frozenPlan: {},
           frozenPlanFrom: "",
         });
@@ -2311,6 +2361,14 @@ export const useAppStore = create<AppState>()(
           // taşınmaz (yeni yedek üzerine eski durum sızmaz).
           analyzedWrongs: data.analyzedWrongs ?? {},
           branchMockHistory: data.branchMockHistory ?? {},
+          // Önce MEVCUT penceredeki arşivlenmemiş geçmiş günler taşınır; aksi
+          // hâlde `keepPlan=false` ile pencere temizlenirken kaybolurlardı.
+          // Sonra yedeğin geçmişi birleştirilir (aynı tarihte yedek kazanır).
+          // Alan yoksa/boşsa yerel geçmiş aynen korunur.
+          planHistory: mergePlanHistory(
+            archivePastDays(s.planHistory, currentPlan, todayISO()),
+            data.planHistory,
+          ),
           // Pencere yalnız ayarlar değiştiğinde veya plandaki bir konu yeni
           // veride yoksa geçersizdir (bkz. `keepPlan`).
           frozenPlan: keepPlan ? currentPlan : {},
@@ -2368,6 +2426,7 @@ export const useAppStore = create<AppState>()(
         migration: s.migration,
         frozenPlan: s.frozenPlan,
         frozenPlanFrom: s.frozenPlanFrom,
+        planHistory: s.planHistory,
         backup: s.backup,
         lastAiComment: s.lastAiComment,
         watchedVideos: s.watchedVideos,
@@ -2390,6 +2449,7 @@ export const useAppStore = create<AppState>()(
               | "migration"
               | "frozenPlan"
               | "frozenPlanFrom"
+              | "planHistory"
               | "backup"
               | "lastAiComment"
               | "watchedVideos"
@@ -2451,6 +2511,9 @@ export const useAppStore = create<AppState>()(
           // uygulama açılışında `ensurePlan` ile doldurulur.
           frozenPlan: remapped.frozenPlan ?? p.frozenPlan ?? {},
           frozenPlanFrom: p.frozenPlanFrom ?? "",
+          // Eski persist kayıtlarında alan yoktur; boş geçmiş güvenlidir ve
+          // `ensurePlan` ilk açılışta son 7 günü buraya taşır.
+          planHistory: sanitizePlanHistory(p.planHistory),
           backup: p.backup ?? null,
         };
       },

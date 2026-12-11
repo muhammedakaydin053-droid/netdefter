@@ -20,7 +20,7 @@
     "test:notes": "node --experimental-strip-types --test src/lib/notes/*.test.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test:plan": "node --experimental-strip-types --test src/lib/smart/engine.plan.test.ts src/lib/smart/task-limit.test.ts src/lib/smart/review-balance.test.ts src/lib/smart/mock-model.test.ts src/lib/smart/program-simulation.test.ts src/lib/smart/frozen.test.ts src/lib/store.frozen.test.ts src/lib/store.intraday.test.ts src/lib/smart/engine.mock.test.ts src/lib/smart/engine.resolver.test.ts src/lib/smart/ayt-gate.test.ts src/lib/smart/progression.test.ts src/lib/smart/q4-practice.test.ts"
+    "test:plan": "node --experimental-strip-types --test src/lib/smart/engine.plan.test.ts src/lib/smart/task-limit.test.ts src/lib/smart/review-balance.test.ts src/lib/smart/mock-model.test.ts src/lib/smart/program-simulation.test.ts src/lib/smart/frozen.test.ts src/lib/smart/plan-history.test.ts src/lib/store.frozen.test.ts src/lib/store.intraday.test.ts src/lib/smart/engine.mock.test.ts src/lib/smart/engine.resolver.test.ts src/lib/smart/ayt-gate.test.ts src/lib/smart/progression.test.ts src/lib/smart/q4-practice.test.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.4",

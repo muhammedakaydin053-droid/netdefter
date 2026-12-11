@@ -26,10 +26,11 @@ import {
 import { examNetNote } from "@/lib/calc";
 import { lecturedKeys } from "@/lib/topic-link";
 import { buildDailyPlan, planPace, weeklyBlueprint } from "@/lib/smart/engine";
-import { frozenTimeline, frozenWeekGrid } from "@/lib/smart/frozen";
+import { frozenDaySlots, frozenTimeline, frozenWeekGrid } from "@/lib/smart/frozen";
+import { historyRange, latestHistoryDate } from "@/lib/smart/plan-history";
 import { phaseFor } from "@/data/sequence";
 import { PLANNING_BANDS_NOTE, SOURCES, SOURCES_CHECKED_AT, TARGETS } from "@/data/targets";
-import { formatDate, formatNet, todayISO } from "@/lib/utils";
+import { addDaysISO, formatDate, formatNet, todayISO } from "@/lib/utils";
 import { programStartNotice } from "@/lib/start-notice";
 import { EXAM_TARGETS, type PlanSlot, type ScheduleSettings } from "@/lib/smart/types";
 
@@ -76,7 +77,10 @@ function ProgramPage() {
   const replanProgram = useAppStore((s) => s.replanProgram);
   const [replanOpen, setReplanOpen] = useState(false);
   const frozenPlan = useAppStore((s) => s.frozenPlan);
+  const planHistory = useAppStore((s) => s.planHistory);
   const ensurePlan = useAppStore((s) => s.ensurePlan);
+  // Geçmiş görünümü: yalnız program başlangıcı ile DÜN arası seçilebilir.
+  const [historyPick, setHistoryPick] = useState("");
   const { analyzedWrongIds, branchMockSubject } = buildDailyPlan(
     topics,
     daily,
@@ -102,6 +106,19 @@ function ProgramPage() {
     settings.weeklyHours,
     settings.mockWeekdays.join(","),
   ]);
+  // Gün değişince dün geçmişe düşer; arşivleme sayfa açıkken de çalışsın diye
+  // dakikada bir gün kontrol edilir (yeniden yükleme gerekmez).
+  useEffect(() => {
+    let last = todayISO();
+    const id = window.setInterval(() => {
+      const now = todayISO();
+      if (now !== last) {
+        last = now;
+        ensurePlan();
+      }
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, [ensurePlan]);
   // Yalnızca kullanıcının bugün "Yanlış analizi" günlük kaydıyla GERÇEKTEN
   // tamamladığı yanlışlar işaretlenir. Görev üretmek/yerleştirmek tek başına
   // yeterli değildir; bu yüzden `analyzedWrongIds` artık tamamlanmış görevlerin
@@ -128,6 +145,33 @@ function ProgramPage() {
   const tytReady = tytMockReady(topics, tytExams, daily);
   const aytStatus = aytMockStatus(topics, tytExams, aytExams, daily);
   const weekGrid = frozenWeekGrid(frozenPlan, pace.from, pace.start);
+  // Alt sınır: program başlangıcı ile arşivdeki en eski günün ERKEN olanı;
+  // üst sınır daima dün. Yeniden planlama `programStart`'ı bugüne çekse bile
+  // geçmiş görünür kalır, bugün/gelecek kilitli kalır.
+  const { min: historyMin, max: historyMax, available: historyAvailable } = historyRange(
+    settings.programStart,
+    planHistory,
+    todayISO(),
+  );
+  const historyLatest = latestHistoryDate(planHistory);
+  const historyDate = historyAvailable
+    ? historyPick && historyPick >= historyMin && historyPick <= historyMax
+      ? historyPick
+      : historyLatest && historyLatest >= historyMin && historyLatest <= historyMax
+        ? historyLatest
+        : historyMax
+    : "";
+  const historyDay = historyDate ? planHistory[historyDate] : undefined;
+  // TÜM ÇALIŞMA görevleri: hafta ızgarasındaki `WEEK_MAX_SLOTS` sınırı burada
+  // UYGULANMAZ. `frozenDaySlots` yalnız `slots`'u döndürür; kahvaltı/öğle/spor
+  // gibi `life` blokları çalışma görevi sayılmaz (arşivde saklanmaya devam eder).
+  const historySlots = frozenDaySlots(historyDay);
+  const shiftHistory = (delta: number) => {
+    if (!historyDate) return;
+    const next = addDaysISO(historyDate, delta);
+    if (next < historyMin || next > historyMax) return;
+    setHistoryPick(next);
+  };
   const phaseId = phaseFor(pace.timeline, todayISO()).id;
   const sunday = new Date().getDay() === 0;
   const beforeStart = settings.programStart > todayISO();
@@ -388,6 +432,96 @@ function ProgramPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="rounded-[var(--radius-xl)] border border-border bg-surface p-5">
+        <h2 className="text-lg font-semibold">Program geçmişi</h2>
+        <p className="mt-1 text-sm text-muted">
+          Geçmiş günler, plan oluşturulduğu andaki hâliyle saklanır; sonradan yeniden
+          hesaplanmaz. Kaydı olmayan gün için tahmini plan üretilmez.
+        </p>
+        {historyAvailable ? (
+          <>
+            <div className="mt-3 flex flex-wrap items-end gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => shiftHistory(-1)}
+                disabled={!historyDate || historyDate <= historyMin}
+              >
+                ← Önceki gün
+              </Button>
+              <label className="flex flex-col gap-1 text-xs text-muted">
+                <span>Tarih</span>
+                <Input
+                  type="date"
+                  className="w-44"
+                  value={historyDate}
+                  min={historyMin}
+                  max={historyMax}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    if (v >= historyMin && v <= historyMax) setHistoryPick(v);
+                  }}
+                />
+              </label>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => shiftHistory(1)}
+                disabled={!historyDate || historyDate >= historyMax}
+              >
+                Sonraki gün →
+              </Button>
+              {historyLatest ? (
+                <Button variant="ghost" size="sm" onClick={() => setHistoryPick(historyLatest)}>
+                  En son kayıt
+                </Button>
+              ) : null}
+            </div>
+            <p className="mt-3 text-sm text-muted">
+              {formatDate(historyDate)}
+              {historyDay ? ` · ${historySlots.length} görev · arşiv ${formatDate(historyDay.archivedAt.slice(0, 10))}` : ""}
+            </p>
+            {!historyDay ? (
+              <p className="mt-2 rounded-[var(--radius-md)] border border-border bg-bg-elevated px-3 py-2 text-sm text-muted">
+                Bu tarih için kayıtlı plan bulunamadı. Geçmiş, gün geçtikçe arşivlenir;
+                arşivlenmemiş günler için plan yeniden üretilmez.
+              </p>
+            ) : (
+              <ol className="mt-3 space-y-2">
+                {historySlots.map((s) => (
+                  <li
+                    key={s.id}
+                    className="rounded-[var(--radius-md)] border border-border bg-surface px-3 py-2"
+                  >
+                    <span className={`tabular-nums font-medium${s.unplaced ? " text-warn" : ""}`}>
+                      {s.ranges?.length ? s.ranges.join(" · ") : `${s.start}–${s.end}`}
+                      {s.unplaced ? " (eski saat)" : ""}
+                    </span>
+                    <span className="ml-2">
+                      {s.exam ? `${s.exam} ${s.subject} — ${topicLabel(s)}` : topicLabel(s)}
+                    </span>
+                    <span className="ml-2 text-xs text-muted">
+                      {kindLabel(s)} · {s.minutes} dk
+                      {s.targetQ ? ` · ${s.targetQ} soru` : ""} · {s.priority}
+                    </span>
+                    {s.unplaced ? (
+                      <span className="ml-2 text-xs font-medium text-warn">
+                        · yeni zaman ayarlarına sığmadı
+                      </span>
+                    ) : null}
+                    {s.reason ? <div className="text-xs text-muted">{s.reason}</div> : null}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </>
+        ) : (
+          <p className="mt-3 text-sm text-muted">
+            Henüz geçmiş gün yok: program {formatDate(settings.programStart)} tarihinde başlıyor.
+          </p>
+        )}
       </section>
 
       <section className="rounded-[var(--radius-xl)] border border-border bg-surface p-5">

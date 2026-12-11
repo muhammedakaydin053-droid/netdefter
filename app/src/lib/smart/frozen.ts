@@ -537,10 +537,19 @@ export function frozenTimeline(day: FrozenDay | undefined): PlanSlot[] {
   return day ? sortSlotsForDisplay(mergeTopicSlots([...day.slots, ...day.life])) : [];
 }
 
+/**
+ * Bir günün TÜM görevleri (birleştirilmiş, görünüm sırasında). Hafta ızgarasının
+ * aksine `WEEK_MAX_SLOTS` sınırı UYGULANMAZ: geçmiş görünümünde hiçbir görev
+ * gizlenmez. `PlanHistoryDay` bu şekle yapısal olarak uyduğu için geçmiş
+ * günlerde de kullanılır.
+ */
+export function frozenDaySlots(day: FrozenDay | undefined): PlanSlot[] {
+  return day ? sortSlotsForDisplay(mergeTopicSlots(day.slots)) : [];
+}
+
 /** Bugünün planı için günün birleştirilmiş görevleri (canlı `smart-panels` ile aynı kural). */
 export function frozenTodaySlots(plan: FrozenPlan, today = todayISO()): PlanSlot[] {
-  const day = plan[today];
-  return day ? sortSlotsForDisplay(mergeTopicSlots(day.slots)) : [];
+  return frozenDaySlots(plan[today]);
 }
 
 export interface FrozenWeekDay {

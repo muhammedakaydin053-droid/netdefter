@@ -11,6 +11,7 @@
  */
 import type { TopicRow, WrongRow, TytExam, AytExam, DailyRow, MigrationState } from "@/lib/types";
 import type { CarryItem, ScheduleSettings } from "@/lib/smart/types";
+import type { PlanHistory } from "@/lib/smart/plan-history";
 import { isCompleteExam } from "./calc.ts";
 
 /** Zarfın kimliği — yanlış dosyaları erken reddetmek için. */
@@ -37,6 +38,11 @@ export interface BackupData {
    * bağımsızdır. Eski yedeklerde YOKTUR; yoksa boş kabul edilir.
    */
   watchedVideos?: Record<string, string>;
+  /**
+   * Kalıcı program geçmişi (`tarih` → o günün plan anlık görüntüsü). Eski
+   * yedeklerde YOKTUR; ayrıştırma boş döner ve içe aktarma bozulmaz (yerel arşiv korunur).
+   */
+  planHistory?: PlanHistory;
   /**
    * 7 grup birleştirmesinin journal'ı. Varsa kayıpsız taşınır; şema burada
    * doğrulanır, veriyle çapraz kontrol `store.importData` tarafındadır.
@@ -108,6 +114,7 @@ export function toBackupData(s: BackupData): BackupData {
     analyzedWrongs: s.analyzedWrongs ?? {},
     branchMockHistory: s.branchMockHistory ?? {},
     watchedVideos: s.watchedVideos ?? {},
+    planHistory: asPlanHistory(s.planHistory),
     ...(s.migration ? { migration: s.migration } : {}),
   };
 }
@@ -172,6 +179,37 @@ function migrationShapeError(raw: unknown): string | null {
     if (!isObject(rec.result)) return `${key}: result nesne değil`;
   }
   return null;
+}
+
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Gerçek takvim günü kontrolü — `2026-13-99` gibi değerler elenir. */
+function isDateKey(s: string): boolean {
+  if (!DATE_KEY.test(s)) return false;
+  const d = new Date(s + "T00:00:00Z");
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+/**
+ * Ham `planHistory` alanını doğrular: yalnız `YYYY-MM-DD` anahtarları ve
+ * `slots` dizisi taşıyan günler alınır. Alan yoksa/bozuksa boş nesne —
+ * eski yedek uyumluluğu.
+ */
+function asPlanHistory(v: unknown): PlanHistory {
+  if (!isObject(v)) return {};
+  const out: PlanHistory = {};
+  for (const [date, day] of Object.entries(v)) {
+    if (!isDateKey(date) || !isObject(day) || !Array.isArray(day.slots)) continue;
+    out[date] = {
+      date,
+      slots: day.slots.filter((s): s is Record<string, unknown> => isObject(s)) as unknown as PlanHistory[string]["slots"],
+      life: Array.isArray(day.life)
+        ? (day.life.filter((s): s is Record<string, unknown> => isObject(s)) as unknown as PlanHistory[string]["life"])
+        : [],
+      archivedAt: typeof day.archivedAt === "string" ? day.archivedAt : "",
+    };
+  }
+  return out;
 }
 
 function asArray<T>(v: unknown): T[] {
@@ -253,6 +291,7 @@ export function parseBackup(raw: string): ParseResult {
       analyzedWrongs: asRecord(data.analyzedWrongs),
       branchMockHistory: asRecord(data.branchMockHistory),
       watchedVideos: asRecord(data.watchedVideos),
+      planHistory: asPlanHistory(data.planHistory),
       ...(migration ? { migration } : {}),
     },
   };
