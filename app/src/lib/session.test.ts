@@ -17,6 +17,7 @@ let server: ViteDevServer;
 let S: any;
 let SS: any;
 let B: any;
+let C: any;
 
 const T0 = "2026-11-17";
 
@@ -72,6 +73,7 @@ before(async () => {
   S = await server.ssrLoadModule("/src/lib/store.ts");
   SS = await server.ssrLoadModule("/src/lib/sessions.ts");
   B = await server.ssrLoadModule("/src/lib/backup.ts");
+  C = await server.ssrLoadModule("/src/lib/calc.ts");
 });
 
 after(async () => {
@@ -883,5 +885,77 @@ describe("tam sayı zorunluluğu — O-1", () => {
     st().addSession({ id: "x1", topicId: id, kind: "Soru çözümü", questions: 4.5, correct: 4, wrong: 0 });
     assert.equal(topicOf(id).total, null);
     assert.equal(daily().length, 0);
+  });
+});
+
+describe("sıfır sayaç ve onarım — boş/net hesabı", () => {
+  it("yanlış 0 girilen oturum kümülatifte 0 kalır; boş ve net hesaplanır", () => {
+    const id = reset();
+    assert.equal(
+      st().addSession({ id: "z1", topicId: id, kind: "Soru çözümü", questions: 20, correct: 19, wrong: 0, date: T0 }),
+      true,
+    );
+    const t = topicOf(id);
+    assert.equal(t.total, 20);
+    assert.equal(t.correct, 19);
+    assert.equal(t.wrong, 0, "açıkça girilen 0 yanlış bilinmiyor sayılmamalı");
+    const c = C.topicCounts(t);
+    assert.equal(c.blank, 1);
+    assert.equal(c.net, 19);
+    assert.equal(c.success, 0.95);
+    assert.equal(c.invalid, false);
+  });
+
+  it("doğru 0 girilen oturum da 0 olarak saklanır", () => {
+    const id = reset();
+    st().addSession({ id: "z2", topicId: id, kind: "Soru çözümü", questions: 10, correct: 0, wrong: 4, date: T0 });
+    const t = topicOf(id);
+    assert.equal(t.correct, 0);
+    assert.equal(t.wrong, 4);
+    assert.equal(C.topicCounts(t).blank, 6);
+  });
+
+  it("oturum silinince kümülatif 'veri yok' hâline döner, geçersiz ara durum kalmaz", () => {
+    const id = reset();
+    st().addSession({ id: "z3", topicId: id, kind: "Soru çözümü", questions: 20, correct: 19, wrong: 0, date: T0 });
+    assert.equal(st().removeSession("z3"), true);
+    const t = topicOf(id);
+    assert.equal(t.total, 0, "kümülatif 0'a iner (silinen sorular geri alındı)");
+    assert.equal(t.correct, null);
+    assert.equal(t.wrong, null);
+    assert.equal(C.topicCounts(t).invalid, false, "0 toplam + boş sayaç geçerlidir");
+  });
+
+  it("oturum soru sayısı boşaltılınca sayaçlar da temizlenir (geçersiz kalmaz)", () => {
+    const id = reset();
+    st().addSession({ id: "z4", topicId: id, kind: "Soru çözümü", questions: 20, correct: 19, wrong: 0, date: T0 });
+    assert.equal(st().updateSession("z4", { questions: null, correct: null, wrong: null }), true);
+    const t = topicOf(id);
+    assert.equal(t.total, 0);
+    assert.equal(t.correct, null);
+    assert.equal(t.wrong, null);
+    assert.equal(C.topicCounts(t).invalid, false);
+  });
+
+  it("normalizeCounts3 toplam 0/boşken sayaçları boşaltır", () => {
+    assert.deepEqual(SS.normalizeCounts3({ total: 0, correct: 0, wrong: null }), {
+      total: 0, correct: null, wrong: null,
+    });
+    assert.deepEqual(SS.normalizeCounts3({ total: null, correct: 3, wrong: 1 }), {
+      total: null, correct: null, wrong: null,
+    });
+    assert.deepEqual(SS.normalizeCounts3({ total: 20, correct: 19, wrong: 0 }), {
+      total: 20, correct: 19, wrong: 0,
+    });
+    assert.deepEqual(SS.normalizeCounts3({ total: 5, correct: 9, wrong: 0 }), {
+      total: 5, correct: 5, wrong: 0,
+    });
+  });
+
+  it("sessionQuestions boş girilince soru sayısını türetir", () => {
+    assert.equal(SS.sessionQuestions(null, 19, 0, 1), 20);
+    assert.equal(SS.sessionQuestions(25, 19, 0, 1), 20, "boş varsa türetilen değer kazanır");
+    assert.equal(SS.sessionQuestions(25, 19, 0, null), 25);
+    assert.equal(SS.sessionQuestions(null, null, null, null), null);
   });
 });

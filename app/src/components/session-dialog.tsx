@@ -3,7 +3,7 @@ import { topicLabel } from "@/lib/topic-label";
 import { Button } from "@/components/ui/button";
 import { Input, NumInput } from "@/components/ui/input";
 import { useAppStore } from "@/lib/store";
-import { SESSION_KINDS, sessionInputFromForm } from "@/lib/sessions";
+import { SESSION_KINDS, sessionInputFromForm, sessionQuestions } from "@/lib/sessions";
 import { STUDY_TYPES, type StudyType, type TopicRow } from "@/lib/types";
 import { todayISO, uid } from "@/lib/utils";
 
@@ -34,6 +34,7 @@ export function SessionDialog({
   const [questions, setQuestions] = useState<number | null>(null);
   const [correct, setCorrect] = useState<number | null>(null);
   const [wrong, setWrong] = useState<number | null>(null);
+  const [blank, setBlank] = useState<number | null>(null);
   const [minutes, setMinutes] = useState<number | null>(null);
   const [note, setNote] = useState("");
   const [date, setDate] = useState(() => todayISO());
@@ -48,6 +49,7 @@ export function SessionDialog({
     setQuestions(null);
     setCorrect(null);
     setWrong(null);
+    setBlank(null);
     setMinutes(null);
     setNote("");
     setDate(todayISO());
@@ -56,12 +58,31 @@ export function SessionDialog({
 
   if (!open || !topic) return null;
 
-  const clamped = questions != null && correct != null && wrong != null && correct + wrong > questions;
+  // Boş girildiyse soru sayısı doğru + yanlış + boş'tan türetilir.
+  const blankNeedsCounts = blank != null && (correct == null || wrong == null);
+  const effectiveQuestions = sessionQuestions(questions, correct, wrong, blank);
+  const clamped =
+    effectiveQuestions != null &&
+    correct != null &&
+    wrong != null &&
+    correct + wrong > effectiveQuestions;
 
   const submit = () => {
     if (!topic) return;
+    if (blankNeedsCounts) {
+      setError("Boş girmek için doğru ve yanlış sayılarını da gir (0 olabilir).");
+      return;
+    }
     const ok = addSession(
-      sessionInputFromForm(formId, topic.id, { kind, questions, correct, wrong, minutes, note, date }),
+      sessionInputFromForm(formId, topic.id, {
+        kind,
+        questions: effectiveQuestions,
+        correct,
+        wrong,
+        minutes,
+        note,
+        date,
+      }),
     );
     if (ok) {
       onClose();
@@ -117,6 +138,10 @@ export function SessionDialog({
           <label className="flex flex-col gap-1 text-xs text-muted">
             Yanlış
             <NumInput value={wrong} max={questions ?? undefined} onChange={setWrong} />
+          </label>
+          <label className="flex flex-col gap-1 text-xs text-muted">
+            Boş (isteğe bağlı)
+            <NumInput value={blank} onChange={setBlank} />
           </label>
           <label className="flex flex-col gap-1 text-xs text-muted">
             Dakika (isteğe bağlı)

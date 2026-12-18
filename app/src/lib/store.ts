@@ -11,6 +11,8 @@ import {
   deltaOf,
   freeBase,
   isBoundSession,
+  mergeCount,
+  normalizeCounts3,
   sessionApplied,
   sessionInputInvalid,
   topicLocked,
@@ -1482,11 +1484,15 @@ export function removeDailyEntry(
     const remaining = s.daily.filter((d) => d.id !== id);
     const all = [...s.topics, ...s.archivedTopics];
     const dec = (t: TopicRow): TopicRow => {
+      // Delta sonrası üçlü normalize edilir: toplam 0/boş kalırsa sayaçlar da
+      // boşa çekilir ("Toplam 0 iken doğru/yanlış girilmiş" ara durumu oluşmaz).
       const next: TopicRow = {
         ...t,
-        total: addCounts(t.total, -a.total),
-        correct: addCounts(t.correct, -a.correct),
-        wrong: addCounts(t.wrong, -a.wrong),
+        ...normalizeCounts3({
+          total: addCounts(t.total, -a.total),
+          correct: addCounts(t.correct, -a.correct),
+          wrong: addCounts(t.wrong, -a.wrong),
+        }),
         // `lastStudy` KALAN kayıtlardan yeniden hesaplanır; silinen son kayıt
         // eski tarihi bırakmaz (Faz 5E.2). Kayıt kalmadıysa `""`.
         lastStudy: lastStudyFromDaily(t, remaining, all),
@@ -1842,11 +1848,22 @@ export const useAppStore = create<AppState>()(
         set({
           topics: s.topics.map((t) => {
             if (t.id !== topic.id) return t;
+            // Oturumun AÇIKÇA girdiği alan (0 dahil) kümülatife yazılır; boş
+            // bırakılan alan mevcut değeri korur. Soru sayısı yok/0 olan oturum
+            // veri taşımaz, kümülatife dokunmaz. Sonra üçlü normalize edilir:
+            // toplam 0/boş kalırsa sayaçlar da boşa çekilir (onarılamaz ara
+            // durum oluşmaz, bkz. `normalizeCounts3`).
+            const hasData = (row.questions ?? 0) > 0;
+            const merged = hasData
+              ? normalizeCounts3({
+                  total: mergeCount(t.total, row.questions, applied.total),
+                  correct: mergeCount(t.correct, row.correct, applied.correct),
+                  wrong: mergeCount(t.wrong, row.wrong, applied.wrong),
+                })
+              : { total: t.total, correct: t.correct, wrong: t.wrong };
             const next = {
               ...t,
-              total: addCounts(t.total, applied.total),
-              correct: addCounts(t.correct, applied.correct),
-              wrong: addCounts(t.wrong, applied.wrong),
+              ...merged,
               // `lastStudy` YALNIZ ileri taşınır; geriye alınmaz.
               lastStudy: t.lastStudy && t.lastStudy > date ? t.lastStudy : date,
             };
@@ -1934,9 +1951,13 @@ export const useAppStore = create<AppState>()(
             if (t.id !== topic.id) return t;
             const next = {
               ...t,
-              total: addCounts(t.total, delta.total),
-              correct: addCounts(t.correct, delta.correct),
-              wrong: addCounts(t.wrong, delta.wrong),
+              // Delta sonrası üçlü normalize edilir: toplam 0/boş kalırsa
+              // sayaçlar da boşa çekilir (onarılamaz ara durum oluşmaz).
+              ...normalizeCounts3({
+                total: addCounts(t.total, delta.total),
+                correct: addCounts(t.correct, delta.correct),
+                wrong: addCounts(t.wrong, delta.wrong),
+              }),
               lastStudy: t.lastStudy && t.lastStudy > date ? t.lastStudy : date,
             };
             if (!next.reviewDate) {

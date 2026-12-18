@@ -291,7 +291,22 @@ function KonularPage() {
               onChange={(v) => updateTopic(t.id, { wrong: v })}
             />
           </td>
-          <td className="px-2 py-1.5 tabular-nums text-muted">{d.blank ?? "—"}</td>
+          <td className="w-16 px-1 py-1.5">
+            <IntNumInput
+              value={d.blank}
+              label="Boş"
+              title={
+                t.correct == null || t.wrong == null
+                  ? "Boş girmek için önce doğru ve yanlış sayılarını gir."
+                  : "Boş = Toplam − Doğru − Yanlış. Değiştirince soru sayısı buna göre ayarlanır."
+              }
+              disabled={lockedIds.has(t.id) || t.correct == null || t.wrong == null}
+              className="h-8 text-xs"
+              onChange={(v) =>
+                updateTopic(t.id, { total: (t.correct ?? 0) + (t.wrong ?? 0) + (v ?? 0) })
+              }
+            />
+          </td>
           <td className="px-2 py-1.5 font-medium tabular-nums">{formatNet(d.net)}</td>
           <td className="px-2 py-1.5 tabular-nums">{formatPct(d.pct)}</td>
           <td className="px-1 py-1.5">
@@ -355,6 +370,16 @@ function KonularPage() {
                 >
                   <Lock className="size-3.5" />
                   Kilitli
+                </Button>
+              )}
+              {issue != null && !lockedIds.has(t.id) && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  title={`Geçersiz soru verisi: ${issue}. Soru/doğru/yanlış alanlarını birlikte temizler.`}
+                  onClick={() => updateTopic(t.id, { total: null, correct: null, wrong: null })}
+                >
+                  Sıfırla
                 </Button>
               )}
             </div>

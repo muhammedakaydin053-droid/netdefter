@@ -89,6 +89,13 @@ version; `ARSIV-BILGISI.txt` records the source commit and the SHA-256.
   imports, no JSON) so `node --test` loads it directly. `splitBudget`,
   `slotsPerDay` and `capacity` are the only place the "how much fits in a day"
   question is answered. Do not re-derive it inline in `engine.ts`.
+- **Cumulative counts: `null` = bilinmiyor, `0` = girildi.** `addCounts` sıfır
+  deltayı yutar (`null + 0 = null`), bu yüzden oturumdan gelen alanlar
+  `sessions.ts` içindeki `mergeCount` ile yazılır. `addSession`,
+  `updateSession` ve `removeDailyEntry` sonrası üçlü `normalizeCounts3` ile
+  kapatılır: toplam yok/0 ise doğru/yanlış da boşaltılır. Aksi hâlde
+  "Toplam 0 iken doğru/yanlış girilmiş" geçersiz durumu doğar ve satır elle
+  onarılamaz hâle gelir (Konular'daki "Sıfırla" düğmesi bu yüzden var).
 
 ## The planning bug class that keeps coming back
 

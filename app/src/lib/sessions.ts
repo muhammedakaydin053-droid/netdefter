@@ -233,8 +233,60 @@ export function addCounts(current: number | null, delta: number): number | null 
   return n(current) + delta;
 }
 
+/**
+ * Oturumun BİLDİĞİ alanı kümülatife işler.
+ *
+ * `addCounts` sıfır deltayı yutar (`null + 0 = null`); oturumda "0 yanlış"
+ * açıkça girildiğinde bu, yanlışın bilinmediği anlamına gelmez. Bu yüzden alan
+ * `null` değilse taban 0 kabul edilir; alan girilmediyse mevcut değer korunur.
+ */
+export function mergeCount(
+  current: number | null,
+  provided: number | null,
+  applied: number,
+): number | null {
+  if (provided == null) return current;
+  return n(current) + applied;
+}
+
+/**
+ * Kümülatif üçlüyü tutarlı biçime getirir: toplam yok/0 iken sayaçlar anlamsızdır
+ * (boşa çekilir), aksi hâlde sayaçlar toplamı aşmaz. Oturum ekleme/düzenleme/silme
+ * sonrası çağrılır; "Toplam 0 iken doğru/yanlış girilmiş" gibi onarılamaz ara
+ * durumların oluşmasını engeller.
+ */
+export function normalizeCounts3(t: {
+  total: number | null;
+  correct: number | null;
+  wrong: number | null;
+}): { total: number | null; correct: number | null; wrong: number | null } {
+  const total = t.total == null ? null : Math.max(0, t.total);
+  if (total == null) return { total: null, correct: null, wrong: null };
+  if (total === 0) return { total: 0, correct: null, wrong: null };
+  const correct = t.correct == null ? null : Math.min(Math.max(0, t.correct), total);
+  let wrong = t.wrong == null ? null : Math.min(Math.max(0, t.wrong), total);
+  if (correct != null && wrong != null && correct + wrong > total) {
+    wrong = Math.max(0, total - correct);
+  }
+  return { total, correct, wrong };
+}
+
 /** Oturum türleri (UI seçer; kümülatif düzenlemesinden TAHMİN EDİLMEZ). */
 export const SESSION_KINDS: StudyType[] = ["Konu anlatımı", "Soru çözümü", "Tekrar", "Yanlış analizi"];
+
+/**
+ * Formdaki soru sayısı: "Boş" girildiyse doğru + yanlış + boş'tan türetilir,
+ * aksi hâlde doğrudan girilen soru sayısı kullanılır.
+ */
+export function sessionQuestions(
+  questions: number | null,
+  correct: number | null,
+  wrong: number | null,
+  blank: number | null,
+): number | null {
+  if (blank == null) return questions;
+  return (correct ?? 0) + (wrong ?? 0) + blank;
+}
 
 /** `addSession` girdisi. `id` form açılışında üretilir (idempotans için). */
 export interface SessionInput {
