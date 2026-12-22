@@ -21,7 +21,7 @@ import { initialReviewDate, srsIntervalDays } from "@/lib/smart/srs";
 import { overallCoverage, pickBranchSubject } from "@/lib/smart/mock-plan";
 import { chooseMock } from "@/lib/smart/mock-model";
 import { gateKeys, lecturedKeys } from "@/lib/topic-link";
-import type { AytExam, DailyRow, TopicRow, TytExam, WrongRow } from "@/lib/types";
+import type { AytExam, DailyRow, Status, TopicRow, TytExam, WrongRow } from "@/lib/types";
 import { addDaysISO, todayISO, uid } from "@/lib/utils";
 import type {
   CarryItem,
@@ -69,6 +69,35 @@ const ONGOING = [
   { exam: "TYT" as const, subject: "Türkçe", topic: "Paragraf", label: "paragraf pratiği" },
   { exam: "TYT" as const, subject: "Matematik", topic: "Problemler", label: "problem pratiği" },
 ];
+
+/**
+ * Sağlık durumuna göre gerekçeli soru hedefi — TEK KURAL.
+ *
+ * Tekrar (`dueReviews`) ve pratik (`addTask`) görevleri aynı hedefi kullanır.
+ * Veri yokken ("bos") hedef 15'tir; 0 hedef, 55 dakikalık görevi anlamsız
+ * kılıyor ve sıfır sorulu oturum konuya veri yazmadığı için görev her gün
+ * yeniden üretiliyordu.
+ */
+export function suggestedQuestionTarget(health: Health): number {
+  return health === "kritik" ? 30 : health === "zayif" ? 25 : 15;
+}
+
+/**
+ * Grup durumu — TÜM alt satırlardan türetilir (tek kaynak).
+ *
+ * `aggregateHealth` (sağlık) ve `rankTopics` (planlama) aynı kuralı kullanır.
+ * İlk satıra bakmak, "Bitti + Başlamadım" karma grubunda konuyu bitmiş
+ * sayıyordu; `planPace` ise tüm satırları istediği için program "1 konu kaldı"
+ * derken hiçbir yeni konu adayı üretilmiyordu.
+ */
+export function aggregateStatus(rows: readonly { status: Status }[]): Status {
+  if (!rows.length) return "Başlamadım";
+  if (rows.some((t) => t.status === "Tekrar Gerekli")) return "Tekrar Gerekli";
+  if (rows.some((t) => t.status === "Çalışıyorum")) return "Çalışıyorum";
+  if (rows.every((t) => t.status === "Bitti")) return "Bitti";
+  if (rows.every((t) => t.status === "Başlamadım")) return "Başlamadım";
+  return "Çalışıyorum";
+}
 
 function daysBetween(a: string, b: string) {
   if (!a || !b) return 999;
@@ -390,15 +419,7 @@ export function aggregateHealth(
     if (c.total != null && c.total > 0 && c.correct == null) known = false;
   }
   const lastStudy = rows.map((t) => t.lastStudy).filter(Boolean).sort().at(-1) ?? "";
-  const status = rows.some((t) => t.status === "Tekrar Gerekli")
-    ? "Tekrar Gerekli"
-    : rows.some((t) => t.status === "Çalışıyorum")
-      ? "Çalışıyorum"
-      : rows.every((t) => t.status === "Bitti")
-        ? "Bitti"
-        : rows.every((t) => t.status === "Başlamadım")
-          ? "Başlamadım"
-          : "Çalışıyorum";
+  const status = aggregateStatus(rows);
   const key = `${exam}|${subject}|${topic}`;
   const trendRows =
     trendByKey != null
@@ -433,8 +454,18 @@ export function rankTopics(topics: TopicRow[], daily: DailyRow[], wrongs: WrongR
   const aggs = topicAggregates(topics);
   // Trend kayıtları tek kez çözümlenir; her konu ve ön koşul sorgusu bunu kullanır.
   const trendByKey = practiceRowsByKey(topics, daily);
+  // Grup satırları tek kez gruplanır: "bitti" ve "durum" TÜM alt satırlardan
+  // türetilir (tek kaynak `aggregateStatus`). İlk satıra bakmak, karma
+  // durumlu grupta (Bitti + Başlamadım) konuyu yanlışlıkla bitmiş sayıyordu.
+  const rowsByKey = new Map<string, TopicRow[]>();
+  for (const t of topics) {
+    const key = `${t.exam}|${t.subject}|${t.topic}`;
+    const list = rowsByKey.get(key);
+    if (list) list.push(t);
+    else rowsByKey.set(key, [t]);
+  }
   const finished = new Set(
-    topics.filter((t) => t.status === "Bitti").map((t) => `${t.exam}|${t.subject}|${t.topic}`),
+    [...rowsByKey.entries()].filter(([, rows]) => aggregateStatus(rows) === "Bitti").map(([key]) => key),
   );
   const unlock = aytUnlocks(topics, { daily });
   return aggs.map((a) => {
@@ -442,7 +473,7 @@ export function rankTopics(topics: TopicRow[], daily: DailyRow[], wrongs: WrongR
     const freq = frequencyScore(a.exam, a.subject, a.topic);
     const recency = a.total ? daysBetween(topics.filter((t) => t.exam === a.exam && t.topic === a.topic).map((t) => t.lastStudy).filter(Boolean).sort().at(-1) ?? "", today) : 40;
     const lastStudy = topics.filter((t) => t.exam === a.exam && t.subject === a.subject && t.topic === a.topic).map((t) => t.lastStudy).filter(Boolean).sort().at(-1) ?? "";
-    const status = topics.find((t) => t.exam === a.exam && t.subject === a.subject && t.topic === a.topic)?.status ?? "Başlamadım";
+    const status = aggregateStatus(rowsByKey.get(`${a.exam}|${a.subject}|${a.topic}`) ?? []);
     const started = status !== "Başlamadım" || a.total > 0;
     const weakness = health === "kritik" ? 1 : health === "zayif" ? 0.75 : health === "orta" ? 0.45 : health === "bos" ? 0.55 : 0.15;
     const wrongBoost = Math.min(1, a.wrong / 20);
@@ -586,7 +617,7 @@ export function dueReviews(
     const weak = r.health === "kritik" || r.health === "zayif";
     if (!overdue && !weak) continue;
     if (r.health === "iyi" && daysBetween(last, today) < srsIntervalDays(success, 3)) continue;
-    const suggestedQ = r.health === "kritik" ? 30 : r.health === "zayif" ? 25 : 15;
+    const suggestedQ = suggestedQuestionTarget(r.health);
     const reasonBits = [
       overdue ? (due < today ? `tekrar tarihi geçti (${due})` : "bugünün tekrarı") : "zayıf performans",
       r.success != null ? `başarı ${Math.round(r.success * 100)}%` : "soru verisi sınırlı",
@@ -1595,12 +1626,26 @@ export function buildDailyPlan(
     // pratik planlanabilmeli. Aksi hâlde konu kalıcı kilitlenir ve sert sıra
     // kuralı yüzünden aynı dersin sonraki konuları da açılamaz.
     if (!isNew && r.status === "Bitti" && !kindOverride && (r.total ?? 0) > 0) return false;
+    const kind = (kindOverride ?? (isNew ? "Konu anlatımı" : "Soru çözümü")) as PlanSlot["kind"];
     tasks.push({
       exam: r.exam,
       subject: r.subject,
       topic: r.topic,
-      kind: (kindOverride ?? (isNew ? "Konu anlatımı" : "Soru çözümü")) as PlanSlot["kind"],
-      targetQ: opts?.targetQ ?? (r.health === "bos" ? 0 : r.health === "kritik" ? 25 : 18),
+      kind,
+      // Veri yokken pratik hedefi 0 bırakılmaz: 0 sorulu görev yine 55 dk
+      // tüketiyor ve sıfır sorulu oturum konuya veri yazmadığı için görev her
+      // gün yeniden üretiliyordu. Hedef, tekrar görevleriyle aynı kuraldan
+      // (`suggestedQuestionTarget`) gelir. Anlatım görevinde soru hedefi
+      // anlamsızdır; 0 kalır.
+      targetQ:
+        opts?.targetQ ??
+        (r.health === "bos"
+          ? kind === "Soru çözümü"
+            ? suggestedQuestionTarget(r.health)
+            : 0
+          : r.health === "kritik"
+            ? 25
+            : 18),
       minutes: opts?.minutes ?? TOPIC_MINUTES,
       priority: r.priority > 0.7 ? "yüksek" : r.priority > 0.45 ? "orta" : "düşük",
       reason: opts?.reason ?? (r.reasons[0] || "Öncelik sırası"),

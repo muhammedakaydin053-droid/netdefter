@@ -2279,3 +2279,122 @@ describe("sınav kimliği mükerrer görev kontrolünde", () => {
     assert.deepEqual(polinom(slots), ["Soru çözümü TYT", "Tekrar AYT"], "TYT bloğu AYT'yi bastırdı");
   });
 });
+
+/**
+ * A1 + B1 — pratik hedefi ve grup durumu.
+ *
+ * A1: veri yokken ("bos") pratik görevi 0 soru hedefiyle üretilmez; hedef
+ * tekrar görevleriyle aynı kuraldan (`suggestedQuestionTarget`) gelir.
+ * B1: grup durumu ilk satıra değil TÜM alt satırlara göre hesaplanır.
+ */
+describe("A1 + B1 — pratik hedefi ve grup durumu", () => {
+  const DATE = "2026-12-21";
+
+  const mk = (
+    exam: string,
+    subject: string,
+    topic: string,
+    subtopic: string,
+    status: string,
+    extra: Record<string, unknown> = {},
+  ) => ({
+    id: `${exam}|${subject}|${topic}|${subtopic}`,
+    exam,
+    subject,
+    topic,
+    subtopic,
+    status,
+    total: null,
+    correct: null,
+    wrong: null,
+    lastStudy: "",
+    reviewDate: "",
+    source: "",
+    note: "",
+    ...extra,
+  });
+
+  it("A1: veri yokken pratik hedefi pozitif ve tekrar kuralıyla aynı", () => {
+    assert.equal(E.suggestedQuestionTarget("bos"), 15);
+    assert.equal(E.suggestedQuestionTarget("zayif"), 25);
+    assert.equal(E.suggestedQuestionTarget("kritik"), 30);
+  });
+
+  it("A1: 'Bitti' ama soru yok konu 15 hedefli, 55 dk pratik alır", () => {
+    const topics = seed().map((t: any) => ({
+      ...t,
+      status: "Bitti",
+      total: 20,
+      correct: 19,
+      wrong: 1,
+      lastStudy: "2026-12-10",
+      reviewDate: "2027-06-01",
+    }));
+    const target = topics.map((t: any) =>
+      t.exam === "TYT" && t.subject === "Matematik" && t.topic === "Polinomlar"
+        ? { ...t, total: null, correct: null, wrong: null }
+        : t,
+    );
+    const slots = E.buildDailyPlan(target, [], [], [], [], S, [], DATE, undefined).slots;
+    const pr = slots.filter(
+      (s: any) => !s.life && s.kind === "Soru çözümü" && s.exam === "TYT" && s.topic === "Polinomlar",
+    );
+    assert.equal(pr.length, 1, "pratik görevi üretilmedi");
+    assert.equal(pr[0].targetQ, 15, "0 hedefli görev döngü üretir");
+    assert.equal(pr[0].minutes, 55);
+
+    // Gerçek soru kaydı pratik borcunu giderir: aynı konu ertesi gün pratik
+    // görevi olarak yeniden üretilmez (0 hedefli görevin sonsuz döngüsü yok).
+    const solved = target.map((t: any) =>
+      t.exam === "TYT" && t.subject === "Matematik" && t.topic === "Polinomlar"
+        ? { ...t, total: 15, correct: 11, wrong: 4 }
+        : t,
+    );
+    const next = E.buildDailyPlan(solved, [], [], [], [], S, [], DATE, undefined).slots;
+    const repeat = next.filter(
+      (s: any) => !s.life && s.kind === "Soru çözümü" && s.exam === "TYT" && s.topic === "Polinomlar",
+    );
+    assert.equal(repeat.length, 0, "soru çözüldükten sonra pratik görevi tekrar üretildi");
+  });
+
+  it("B1: karma grup (Bitti + Başlamadım) Çalışıyorum; satır sırası fark etmez", () => {
+    const rows = [mk("TYT", "Biyoloji", "Hücre Bölünmeleri", "Mitoz", "Bitti"), mk("TYT", "Biyoloji", "Hücre Bölünmeleri", "Mayoz", "Başlamadım")];
+    assert.equal(E.aggregateStatus(rows), "Çalışıyorum");
+    assert.equal(E.aggregateStatus([...rows].reverse()), "Çalışıyorum");
+    const ranked = E.rankTopics(rows, [], [], DATE);
+    assert.equal(ranked[0].status, "Çalışıyorum", "grup ilk satıra göre Bitti sayıldı");
+  });
+
+  it("B1: hepsi Bitti → Bitti, hepsi Başlamadım → Başlamadım", () => {
+    assert.equal(E.aggregateStatus([{ status: "Bitti" }, { status: "Bitti" }]), "Bitti");
+    assert.equal(E.aggregateStatus([{ status: "Başlamadım" }, { status: "Başlamadım" }]), "Başlamadım");
+  });
+
+  it("B1: Tekrar Gerekli önceliği korunur", () => {
+    assert.equal(E.aggregateStatus([{ status: "Bitti" }, { status: "Tekrar Gerekli" }]), "Tekrar Gerekli");
+    assert.equal(E.aggregateStatus([{ status: "Çalışıyorum" }, { status: "Tekrar Gerekli" }]), "Tekrar Gerekli");
+  });
+
+  it("B1: TYT ve AYT aynı adlı konular birbirini etkilemez", () => {
+    const rows = [
+      mk("TYT", "Matematik", "Polinomlar", "a", "Bitti"),
+      mk("TYT", "Matematik", "Polinomlar", "b", "Başlamadım"),
+      mk("AYT", "Matematik", "Polinomlar", "a", "Bitti"),
+    ];
+    const ranked = E.rankTopics(rows, [], [], DATE);
+    const tyt = ranked.find((r: any) => r.exam === "TYT" && r.topic === "Polinomlar");
+    const ayt = ranked.find((r: any) => r.exam === "AYT" && r.topic === "Polinomlar");
+    assert.equal(tyt.status, "Çalışıyorum");
+    assert.equal(ayt.status, "Bitti");
+  });
+
+  it("B1: karma grup planPace'te kalan konu sayılır (sıfırlanmaz)", () => {
+    const topics = [
+      mk("TYT", "Matematik", "Temel Kavramlar", "a", "Bitti", { total: 20, correct: 15, wrong: 5, lastStudy: "2026-12-01" }),
+      mk("TYT", "Matematik", "Polinomlar", "a", "Bitti", { total: 20, correct: 15, wrong: 5, lastStudy: "2026-12-01" }),
+      mk("TYT", "Matematik", "Polinomlar", "b", "Başlamadım"),
+    ];
+    const pace = E.planPace(topics, S, DATE, []);
+    assert.equal(pace.tytLeft, 1, "karma grup kalan sayılmadı");
+  });
+});
